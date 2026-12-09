@@ -33,6 +33,6 @@ Sin cambios en el servidor Deno, Postgres, Realtime, Auth, repo de datos ni Noti
 
 ## Impact
 
-- `juegos/karts.html`, `juegos/karts-salto.js` (nuevo), `server/karts_salto_test.ts` (nuevo),
-  `tests/e2e/e2e-karts.js`, `tests/e2e/e2e-karts-vivo.js`, `docs/frontend-standards.md`.
+- `juegos/karts.html`, `juegos/karts-salto.js` (nuevo), `server/juegos/karts_salto_test.ts` (nuevo),
+  `tests/e2e/juegos/e2e-karts.js`, `tests/e2e/juegos/e2e-karts-vivo.js`, `docs/frontend-standards.md`.
 - Acciones externas: ninguna. Matriz de acceso: no toca datos de alumnos y alumnas.

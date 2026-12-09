@@ -1,8 +1,8 @@
 ## Contexto
 
-Los grupos viven en `stald_grupos` (Postgres, cambio `ingles-grupos`); `server/grupos.ts` los lee con caché de 60 s y
+Los grupos viven en `stald_grupos` (Postgres, cambio `ingles-grupos`); `server/clases/grupos.ts` los lee con caché de 60 s y
 los usa también para el grupo vigente del alumno o alumna (`grupoDe`, `grupoInfo`). La vista del admin
-(`ingles/admin.js`, `ingles/tablero.js`) arma casi todo en el navegador a partir de `/ingles/data`,
+(`clases/ingles/admin.js`, `clases/ingles/tablero.js`) arma casi todo en el navegador a partir de `/ingles/data`,
 `/ingles/actividades`, `/ingles/alumnos`, `/ingles/grupos` y `/juegos/admin/resumen`; solo el tablero
 (`/ingles/resumen`) calcula indicadores en el servidor.
 
@@ -46,9 +46,9 @@ los usa también para el grupo vigente del alumno o alumna (`grupoDe`, `grupoInf
   - `opcionesGrupo` (selector de grupo, alta y mover: un grupo oculto solo sale con el interruptor encendido o si es
     el grupo actual de esa persona);
   - `renderAdminWeek` (conteo «N con intentos»);
-  - `retroAlumnos` y `retroGrupal` de `ingles/presentacion.js` (guion de la clase y diapositiva de retroalimentación
+  - `retroAlumnos` y `retroGrupal` de `clases/ingles/presentacion.js` (guion de la clase y diapositiva de retroalimentación
     del Meet: bloques por alumno o alumna, errores comunes, promedios y entregas);
-  - `renderNicksAdmin` de `ingles/rpg-ingles.js` (cambio `rpg-fase2-ingles`, llegó con el merge de `main`): la lista
+  - `renderNicksAdmin` de `clases/ingles/rpg-ingles.js` (cambio `rpg-fase2-ingles`, llegó con el merge de `main`): la lista
     «👥 Todos los nicks». **Excepción:** la cola «⏳ Por revisar» sigue mostrando a todos, para que ninguna petición de
     nick de un alumno o alumna quede sin moderar (es una tarea de seguridad, no de avance);
   - `renderJuegosAdmin` (ranking y su contador). Las tarjetas de partidas multijugador no se filtran: son partidas

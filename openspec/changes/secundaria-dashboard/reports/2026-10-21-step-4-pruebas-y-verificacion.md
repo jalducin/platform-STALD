@@ -5,7 +5,7 @@
 - Agente: Claude (sesión principal) + subagentes `verificador-pruebas` y `revisor-solo-lectura`
 
 ## Comandos ejecutados
-- `npx -y deno test --allow-env --allow-read server/secundaria_tablero_test.ts server/gamificacion_test.ts`.
+- `npx -y deno test --allow-env --allow-read server/clases/secundaria_tablero_test.ts server/clases/gamificacion_test.ts`.
   TDD: las pruebas de reglas fallaron primero y después pasaron.
 - `npx -y deno test -A server/`, `npx -y deno check server/main.ts` y `npx -y deno lint server/`.
 - E2E con una copia temporal del repo de datos (clon de solo lectura en el scratchpad), puertos 8901/8902:

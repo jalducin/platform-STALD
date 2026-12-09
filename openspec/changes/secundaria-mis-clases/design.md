@@ -2,7 +2,7 @@
 
 El módulo de Secundaria reutiliza el motor de actividades (`handleActividades` con `AMBITO_SECUNDARIA`). La lista
 del alumno trae `hoy`, `semana` (la que contiene hoy) e `items` con `fechaLimite`, estado y oportunidades. La vista
-(`ingles/secundaria.js`) pintaba una sola tarjeta «📝 Mis exámenes».
+(`clases/secundaria/secundaria.js`) pintaba una sola tarjeta «📝 Mis exámenes».
 
 ## Goals / Non-Goals
 

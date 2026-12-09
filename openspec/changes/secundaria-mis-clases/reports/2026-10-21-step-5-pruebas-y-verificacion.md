@@ -5,17 +5,17 @@
 - Agente: Claude Code (Opus 5.5); suite completa con el subagente `verificador-pruebas`
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/secundaria_clases_test.ts server/secundaria_test.ts server/profe_test.ts server/semana_test.ts`
+- `npx -y deno test -A server/clases/secundaria_clases_test.ts server/clases/secundaria_test.ts server/clases/profe_test.ts server/clases/semana_test.ts`
 - `npx -y deno test -A server/` (subagente `verificador-pruebas`)
-- `npx -y deno check server/main.ts server/validar_semana.ts server/secundaria_clases_test.ts` · `npx -y deno lint server/`
-- `npx -y deno run --allow-read server/validar_semana.ts <copia> 2026-10-05 --secundaria` y `… 2026-10-19 --secundaria`
-- `npx -y deno run --allow-read server/validar_semana.ts tests/fixtures/datos 2026-10-26 --secundaria`
+- `npx -y deno check server/main.ts server/clases/validar_semana.ts server/clases/secundaria_clases_test.ts` · `npx -y deno lint server/`
+- `npx -y deno run --allow-read server/clases/validar_semana.ts <copia> 2026-10-05 --secundaria` y `… 2026-10-19 --secundaria`
+- `npx -y deno run --allow-read server/clases/validar_semana.ts tests/fixtures/datos 2026-10-26 --secundaria`
 - `CHROME=… bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 8891 --puerto-web 8892 --hoy 2026-10-27 secundaria-clases`
 - `CHROME=… bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 8891 --puerto-web 8892 examen-secundaria secundaria-clases autoguardado`
 - Verificación manual con curl contra un servidor local (puerto 8893, `HOY_FIJO=2026-10-27`)
 
 ## Resultados de pruebas
-- Dirigidas: 44 pasaron, 0 fallaron (8 nuevas en `server/secundaria_clases_test.ts`, primero en rojo: 6 fallaban)
+- Dirigidas: 44 pasaron, 0 fallaron (8 nuevas en `server/clases/secundaria_clases_test.ts`, primero en rojo: 6 fallaban)
 - Suite completa: 906 pasaron, 0 fallaron, 6 omitidas (las que necesitan `DATA_DIR`)
 - check y lint: sin errores (145 archivos)
 - Validador `--secundaria` con datos reales: 2026-10-05 → 0 errores, 0 avisos; 2026-10-19 → 0 errores, 4 avisos

@@ -6,12 +6,12 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/en_vivo_test.ts`: sobre y secuencias, fuera de orden, repetidos, ritmo con coalescencia, latencia
+- [x] 1.1 `server/juegos/en_vivo_test.ts`: sobre y secuencias, fuera de orden, repetidos, ritmo con coalescencia, latencia
   con pérdida, presencia y desconexión, reconexión con espera creciente, respaldo a 5 s, miembros, 8 personas,
   interpolación, extrapolación acotada, ángulos y el contrato `EnVivo.conectar` / `EnVivo.simulado`
-- [x] 1.2 `server/mesas_test.ts` y `server/karts_vivo_test.ts`: mesa de Karts de 8 con 3 asientos (1+2, 2+1, 3+0,
+- [x] 1.2 `server/juegos/mesas_test.ts` y `server/juegos/karts_vivo_test.ts`: mesa de Karts de 8 con 3 asientos (1+2, 2+1, 3+0,
   8+0), la 9.ª persona `sala_llena` y el tiempo validado con el reloj
-- [x] 1.3 `tests/e2e/e2e-karts-vivo.js` (8 contextos, canal simulado con `tests/e2e/lib/vivo-relevo.js`): ver el kart del
+- [x] 1.3 `tests/e2e/juegos/e2e-karts-vivo.js` (8 contextos, canal simulado con `tests/e2e/lib/vivo-relevo.js`): ver el kart del
   otro moverse y cerca de su posición real, nombre y personaje, minimapa, clasificación en vivo, mensajes/s, fps con
   CPU ×4, podio del servidor con 8 tiempos, desconexión que desvanece, respaldo sin canal y canal que no conecta;
   capturas 390×844 y 844×390
@@ -21,7 +21,7 @@
 
 - [x] 2.1 `juegos/en-vivo.js`: motor, contrato `conectar`, `simulado`, `interpolador`, `transporteSupabase`,
   `transporteMarco`, `puente` y `redSimulada`; nota del Paso 0 en el encabezado
-- [x] 2.2 `juegos/mesas.js` y `server/salas.ts`: `karts: { max: 8, asientos: 3, min: 1 }`
+- [x] 2.2 `juegos/mesas.js` y `server/juegos/salas.ts`: `karts: { max: 8, asientos: 3, min: 1 }`
 - [x] 2.3 `juegos/app/salas.js`: `prepararVivo` (canal de la sala con `vivo`, doble de prueba con `vivoSimulado=1`)
 - [x] 2.4 `juegos/app/arcade.js`: `inicio` de Karts con `yo`, `humanos` y `vivo`; puente filtrado por participantes;
   en horizontal, la pista a la vista
@@ -34,7 +34,7 @@
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
 - [x] 3.1 `e2e-karts.js` (sala con 1 persona + 2 fantasmas igual que antes), `e2e-partidas.js`, `e2e-categorias.js`,
-  `server/salas_test.ts` y `server/carreras_test.ts` siguen válidas sin cambios de expectativa
+  `server/juegos/salas_test.ts` y `server/juegos/carreras_test.ts` siguen válidas sin cambios de expectativa
 
 ## 4. Ejecutar pruebas y verificar estado (OBLIGATORIO)
 

@@ -7,13 +7,13 @@
 
 ### 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/brigada_motor_test.ts`: física determinista (correr con inercia, salto variable, escalones,
+- [x] 1.1 `server/juegos/brigada_motor_test.ts`: física determinista (correr con inercia, salto variable, escalones,
   plataformas, agacharse), apuntado de 8 y 4 direcciones, armas (cadencia, munición, abanico, láser que atraviesa,
   globo de área), enemigos (aparecen con la cámara, disparan, Escudobot), rescates y premios, vehículo, corazones,
   vidas, burbuja y revivir, puntos de control y reintento, cámara compartida con liga, jefes con patrón de semilla
   (misma semilla → misma partida), estrellas, puntos, `puntosMaximos`, escalado por personajes, avance válido e
   inválido, y las 4 misiones terminadas por el piloto automático (1, 4 y 8 personajes, varias semillas)
-- [x] 1.2 `server/brigada_test.ts`: catálogo (tope 1000), progreso `brigada` (forma exacta, versión, récord imposible,
+- [x] 1.2 `server/juegos/brigada_test.ts`: catálogo (tope 1000), progreso `brigada` (forma exacta, versión, récord imposible,
   misión bloqueada, 409 `version_vieja`)
 
 ### 2. Motor y misiones (sin DOM)
@@ -25,8 +25,8 @@
 
 ### 3. Servidor
 
-- [x] 3.1 `server/brigada.ts` (avance y reglas del motor) y cambios marcados `// brigada` en `server/progreso.ts`
-  (`JUEGOS_PROGRESO`, validación) y `server/juegos.ts` (`CATALOGO`)
+- [x] 3.1 `server/juegos/brigada.ts` (avance y reglas del motor) y cambios marcados `// brigada` en `server/juegos/progreso.ts`
+  (`JUEGOS_PROGRESO`, validación) y `server/juegos/juegos.ts` (`CATALOGO`)
 
 ### 4. Juego
 
@@ -41,7 +41,7 @@
 ### 6. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
 - [x] 6.1 Pruebas del servidor y E2E existentes que cuenten juegos de Arcade o progreso; E2E nueva
-  `tests/e2e/e2e-brigada.js` (misión con toques reales, mando y control físico, teclado, rescate, jefe vencido, fin con
+  `tests/e2e/juegos/e2e-brigada.js` (misión con toques reales, mando y control físico, teclado, rescate, jefe vencido, fin con
   estrellas y avance guardado, capturas y fps con CPU ×4) en `tests/e2e/correr.sh`
 
 ### 7. Ejecutar pruebas y verificar estado (OBLIGATORIO)
@@ -68,19 +68,19 @@
 
 ### 11. Pruebas que fallan primero (TDD)
 
-- [x] 11.1 `server/brigada_red_test.ts`: foto cuantizada (8 personajes, 24 enemigos, 16 proyectiles < 1700 B), entrada
+- [x] 11.1 `server/juegos/brigada_red_test.ts`: foto cuantizada (8 personajes, 24 enemigos, 16 proyectiles < 1700 B), entrada
   con contadores de presiones, misión en red de 4 y de 8 con `EnVivo.redSimulada` (latencia, pérdida y desorden): los
   mismos enemigos en todos, jefe vencido visto por todos, personaje propio predicho cerca del autoritativo,
   desconexión con IA y regreso, caída del anfitrión; envíos por segundo medidos
-- [x] 11.2 `server/brigada_test.ts`: sala de 1 a 8 (sin bots y con compañeros), mesa igual en servidor y página,
+- [x] 11.2 `server/juegos/brigada_test.ts`: sala de 1 a 8 (sin bots y con compañeros), mesa igual en servidor y página,
   misión de la sala, personaje por asiento, resultado válido, implausible, una vez por persona, estado
   confirmado/disputa e invitado, puntos de ranking del servidor
 
 ### 12. Red y servidor
 
 - [x] 12.1 `juegos/brigada-red.js`: foto, entrada, anfitrión e invitado
-- [x] 12.2 `server/brigada.ts` (opciones, reporte, resultado y puntos) y cambios marcados `// brigada` en
-  `server/salas.ts` (JUEGOS_PARTIDA, MESAS, personaje, /respuesta, vista) y `server/juegos.ts` (puntos de sala)
+- [x] 12.2 `server/juegos/brigada.ts` (opciones, reporte, resultado y puntos) y cambios marcados `// brigada` en
+  `server/juegos/salas.ts` (JUEGOS_PARTIDA, MESAS, personaje, /respuesta, vista) y `server/juegos/juegos.ts` (puntos de sala)
 
 ### 13. Juego y página en sala
 
@@ -91,7 +91,7 @@
 
 ### 14. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 14.1 `tests/e2e/e2e-brigada.js` con sala de 4 contextos en el canal simulado (mismos enemigos, jefe vencido,
+- [x] 14.1 `tests/e2e/juegos/e2e-brigada.js` con sala de 4 contextos en el canal simulado (mismos enemigos, jefe vencido,
   desconexión, podio en todos), chequeo ligero con 8 contextos, fps del anfitrión con 8 personajes y CPU ×4, respaldo y
   capturas
 

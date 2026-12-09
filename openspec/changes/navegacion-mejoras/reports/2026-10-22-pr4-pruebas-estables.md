@@ -9,7 +9,7 @@
 - **`ingles-diseno-profe` «🌍 Mundos» (4.1).** `correr.sh` ya borra la ruta real de la copia y superpone el plan de
   ejemplo (`fix-e2e-rpg`), pero ese plan tenía 3 semanas. `Gamificacion.mapaRuta` asigna los mundos por número de
   semana (1–2 Taller, 3 Fábrica, …, 8 Proyecto Integrador) y por título (Minto, Skills): solo había clases en 2 de 9.
-- **`server/salas_grandes_test.ts:243` «dibuja» (4.2).** No es reloj, orden ni tiempo real: es el azar del secreto.
+- **`server/juegos/salas_grandes_test.ts:243` «dibuja» (4.2).** No es reloj, orden ni tiempo real: es el azar del secreto.
   La prueba buscaba `"<traducción>"` como texto en todo el JSON y la respuesta trae la llave `"reloj": <ms>`. Cuando la
   palabra del turno 0 era «clock / reloj» (1 de 186 palabras), fallaba sin fuga. Diagnóstico: 40 de 40 respuestas
   traían la llave `reloj` y es la única palabra del vocabulario que coincide con una llave; el secreto
@@ -18,7 +18,7 @@
 
 ## Comandos ejecutados
 
-- `npx -y deno test -A server/salas_grandes_test.ts --filter "dibuja: la palabra"` × 30 (script de repetición en el
+- `npx -y deno test -A server/juegos/salas_grandes_test.ts --filter "dibuja: la palabra"` × 30 (script de repetición en el
   scratchpad de la sesión).
 - `npx -y deno test -A server/` × 30.
 - `npx -y deno test -A server/`, `npx -y deno check server/main.ts`, `npx -y deno lint server/` (agente
@@ -33,7 +33,7 @@
 
 - Dibuja sola: **30/30** corridas en verde (cada una corre el caso al azar y el caso fijo «reloj»).
 - Suite completa × 30: Dibuja **30/30** en verde. La suite quedó 29/30: en la corrida 10 falló una sola vez
-  `server/en_vivo_test.ts` «conectar: ritmo por evento a hz…», que usa reloj real (`setTimeout`, 3 s) y coincidió con
+  `server/juegos/en_vivo_test.ts` «conectar: ritmo por evento a hz…», que usa reloj real (`setTimeout`, 3 s) y coincidió con
   otra suite completa corriendo en paralelo. Es ajena a este cambio; queda anotada como siguiente candidata.
 - Suite unitaria una vez: 1077 pasaron, 0 fallaron, 6 omitidas (las de `DATA_DIR`). `deno check` y `deno lint` OK.
 - OpenSpec `validate --strict`: válido.

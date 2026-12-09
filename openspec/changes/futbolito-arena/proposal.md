@@ -46,8 +46,8 @@ _Ninguna._
 
 - Superficies: `juegos.html` (menú y Partidas), páginas nuevas `juegos/futbolito-arena.html`,
   `juegos/arena-motor.js` y `juegos/arena-red.js`; `juegos/mesas.js`, `juegos/app/menu.js`, `juegos/app/salas.js`,
-  `juegos/app/arcade.js`, `juegos/app/arranque.js`; servidor Deno (`server/salas.ts`, `server/juegos.ts`,
-  `server/arena.ts` nuevo). Supabase Realtime solo a través de `juegos/en-vivo.js`.
+  `juegos/app/arcade.js`, `juegos/app/arranque.js`; servidor Deno (`server/juegos/salas.ts`, `server/juegos/juegos.ts`,
+  `server/juegos/arena.ts` nuevo). Supabase Realtime solo a través de `juegos/en-vivo.js`.
 - Archivos compartidos con otros agentes: cambios pequeños marcados `// futbolito-arena`. No se toca nada de `karts*`.
 - Sin datos personales en el canal (ids de asiento y números del partido). En la arena se ve el apodo corto que ya
   muestra la sala. No se escribe en tablas `stald_`.

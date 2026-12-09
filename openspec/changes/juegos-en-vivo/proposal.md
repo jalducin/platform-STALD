@@ -43,7 +43,7 @@ sentido). Con 8 navegadores a 10 Hz: 70.3 mensajes/s recibidos por cada uno, sin
 ## Impact
 
 - **Superficies:** `juegos.html` (scripts y `?v=`), `juegos/en-vivo.js` (nuevo), `juegos/karts.html`,
-  `juegos/app/salas.js`, `juegos/app/arcade.js`, `juegos/mesas.js` y `server/salas.ts` (mesa). No toca `index.html`,
+  `juegos/app/salas.js`, `juegos/app/arcade.js`, `juegos/mesas.js` y `server/juegos/salas.ts` (mesa). No toca `index.html`,
   `ingles.html`, `secundaria.html`, Postgres `stald_*`, Notion, `supabase/` (legado de Fidello) ni `.env`.
 - **Supabase:** sin cambios de configuración ni migraciones (Paso 0). Consumo de Realtime: una sala de Karts de 8
   manda ≈ 80–90 mensajes/s (10 Hz × 8 + latidos y pings) y cada navegador recibe ≈ 70/s.
@@ -51,7 +51,7 @@ sentido). Con 8 navegadores a 10 Hz: 70.3 mensajes/s recibidos por cada uno, sin
   números; nunca correos ni otros datos personales. El nombre que se pinta sale de la sala, no del mensaje.
   **Matriz de acceso:** solo quien está en la sala recibe el topic (403 a los demás, como hoy); cada página ignora
   mensajes de ids que no están en su sala; el tiempo de cada quien lo sigue validando el servidor.
-- **Pruebas:** `server/en_vivo_test.ts` (módulo con red simulada y el contrato), `server/mesas_test.ts`,
-  `server/karts_vivo_test.ts`, E2E `e2e-karts-vivo.js` (8 contextos) con canal simulado (relevo local con latencia y
+- **Pruebas:** `server/juegos/en_vivo_test.ts` (módulo con red simulada y el contrato), `server/juegos/mesas_test.ts`,
+  `server/juegos/karts_vivo_test.ts`, E2E `e2e-karts-vivo.js` (8 contextos) con canal simulado (relevo local con latencia y
   pérdida) y verificación manual contra Supabase real.
 - **Acciones externas** (usuario, tras el merge): prueba del profe con varios celulares antes de archivar.

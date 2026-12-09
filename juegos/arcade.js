@@ -50,7 +50,7 @@
   const VEL_KART = 250; // velocidad punta base (px/s)
   const VUELTAS = 3; // karts-pistas-grandes: por omisión; cada pista define las suyas (`vueltas`, ver vueltasDe). karts-3-vueltas: 3
   // Pistas (openspec: karts-pistas-mesoamericanas): las definiciones viven en juegos/karts-pistas.js, que se carga
-  // antes que este archivo. PISTAS = las de sala (las 8 desde juegos-en-vivo, igual que MAPAS_SALA de server/carreras.ts);
+  // antes que este archivo. PISTAS = las de sala (las 8 desde juegos-en-vivo, igual que MAPAS_SALA de server/juegos/carreras.ts);
   // pistaPorId encuentra todas (también las de la Copa Mesoamericana).
   const TODAS_PISTAS = (raiz.KartsPistas && raiz.KartsPistas.PISTAS) || [];
   const PISTAS = TODAS_PISTAS.filter(p => p.sala);
@@ -97,7 +97,7 @@
   // Tiempo de referencia (ms) de una carrera completa (sus vueltas a 200 px/s).
   const refKarts = id => { const p = pistaPorId(id); return p ? Math.round(muestrearPista(p).largo * vueltasDe(id) / (VEL_KART * 0.8) * 1000) : 0; };
   // Mínimo y límite de una carrera de sala en la pista (karts-pistas-grandes): 25 % y 2.5 veces la referencia (el
-  // límite en decenas de segundo). Los usa también el servidor (server/carreras.ts importa este archivo). null sin pista.
+  // límite en decenas de segundo). Los usa también el servidor (server/juegos/carreras.ts importa este archivo). null sin pista.
   function limitesKarts(id) {
     if (!pistaPorId(id)) return null;
     const ref = refKarts(id);
@@ -107,7 +107,7 @@
 
   // ---------- Partidas (salas) ----------
   // karts: el mayor límite y el menor mínimo de las pistas (cada sala usa los de su pista: limitesKarts).
-  const LIMITE_SALA = { plataformas: 240000, karts: LIM_KARTS.length ? Math.max(...LIM_KARTS.map(l => l.limiteMs)) : 340000 }; // igual que server/carreras.ts (sin karts-pistas.js, como en Axo: un valor fijo)
+  const LIMITE_SALA = { plataformas: 240000, karts: LIM_KARTS.length ? Math.max(...LIM_KARTS.map(l => l.limiteMs)) : 340000 }; // igual que server/juegos/carreras.ts (sin karts-pistas.js, como en Axo: un valor fijo)
   const MIN_SALA = { plataformas: 6000, karts: LIM_KARTS.length ? Math.min(...LIM_KARTS.map(l => l.minMs)) : 30000 };
   // Límite de la carrera de sala de este juego y mapa (karts: el de la pista).
   const limiteSala = (juego, mapa) => (juego === 'karts' && limitesKarts(mapa) ? limitesKarts(mapa).limiteMs : LIMITE_SALA[juego]);
@@ -139,7 +139,7 @@
   // Puntos de partida por lugar en una carrera de sala (karts-salida-y-puntos): estrictamente decrecientes en los 8
   // lugares posibles (500, 440, 380, 320, 260, 200, 140, 80); no terminar = 0 (lo decide podioCarrera).
   const puntosLugar = lugar => Math.max(20, 500 - 60 * (lugar - 1));
-  // Podio de una carrera suelta de sala (karts y Axo), igual en la página y en el servidor (server/carreras.ts).
+  // Podio de una carrera suelta de sala (karts y Axo), igual en la página y en el servidor (server/juegos/carreras.ts).
   // filas: [{ id, ms (null = no terminó), t? (hora del servidor al recibirlo), avance? (‰, solo si no terminó) }].
   // Con el reloj común (juegos/reloj-sala.js), ms = hora en que cruzó la meta − salida común: el orden es el de
   // llegada. Empate: quien lo reportó antes y luego el id. Quien no terminó va después, por su avance (sin dato, al

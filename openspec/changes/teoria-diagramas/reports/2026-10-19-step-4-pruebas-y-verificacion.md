@@ -5,14 +5,14 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/diagrama_test.ts` (antes de implementar: falla al no existir `server/diagrama.ts`, como se esperaba)
-- `npx -y deno test -A server/diagrama_test.ts server/semana_test.ts`
+- `npx -y deno test -A server/clases/diagrama_test.ts` (antes de implementar: falla al no existir `server/clases/diagrama.ts`, como se esperaba)
+- `npx -y deno test -A server/clases/diagrama_test.ts server/clases/semana_test.ts`
 - `npx -y deno test -A server/`
-- `npx -y deno check server/main.ts server/validar_semana.ts`
+- `npx -y deno check server/main.ts server/clases/validar_semana.ts`
 - `npx -y deno lint server/`
 - `bash tests/e2e/correr.sh --datos <clon temporal de platform-STALD-data> --puerto-api 8861 --puerto-web 8862 <fase inglés + teoria-diagramas>`
 - `bash tests/e2e/correr.sh … --hoy 2026-10-19 ruta-profe profe-diseno` (diagnóstico de las dos fallas ajenas)
-- `npx -y deno run --allow-read server/validar_semana.ts <copia de tests/fixtures/datos> 2026-09-21` (válida y con 3 diagramas rotos)
+- `npx -y deno run --allow-read server/clases/validar_semana.ts <copia de tests/fixtures/datos> 2026-09-21` (válida y con 3 diagramas rotos)
 - `npx -y @fission-ai/openspec@1.4.1 validate --strict`
 
 ## Resultados de pruebas

@@ -4,20 +4,20 @@
 
 ## 1. Servidor
 
-- [x] 1.1 Pruebas que fallan (`server/profe_test.ts`): con ruta propia, `semana` del grupo y `semanaPropia` de la
+- [x] 1.1 Pruebas que fallan (`server/clases/profe_test.ts`): con ruta propia, `semana` del grupo y `semanaPropia` de la
   ruta; el domingo, `semanaSiguiente` y `semanaSiguientePropia`; sin ruta propia, sin `semanaPropia`
-- [x] 1.2 `listarActividades` (`server/actividades.ts`): semanas del grupo siempre y las propias aparte
+- [x] 1.2 `listarActividades` (`server/clases/actividades.ts`): semanas del grupo siempre y las propias aparte
 
 ## 2. Frontend
 
-- [x] 2.1 `ingles/comun.js`: `renderWeekCard` con prefijo de ids opcional; título genérico «Mi ruta de Inglés»
-- [x] 2.2 `ingles/profe.js`: bloques «👥 Inglés con el grupo» y «🎓 Mis clases · <plan>» en Esta semana; título desde
+- [x] 2.1 `clases/ingles/comun.js`: `renderWeekCard` con prefijo de ids opcional; título genérico «Mi ruta de Inglés»
+- [x] 2.2 `clases/ingles/profe.js`: bloques «👥 Inglés con el grupo» y «🎓 Mis clases · <plan>» en Esta semana; título desde
   `plan.titulo`; etiqueta «🎓 Mis clases»; Plan del mes con campos opcionales y semana actual de la ruta propia
 - [x] 2.3 `index.html`: tarjeta «Mi ruta»; subir `?v=` de los JS tocados en `ingles.html`
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 3.1 `server/profe_test.ts` (fixture con semanas del grupo + semanas propias)
+- [x] 3.1 `server/clases/profe_test.ts` (fixture con semanas del grupo + semanas propias)
 - [x] 3.2 `e2e-ruta-profe` y `e2e-profe-diseno`: adaptativas, con y sin ruta propia
 
 ## 4. Pruebas y verificación de estado (OBLIGATORIO)

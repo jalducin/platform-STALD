@@ -4,12 +4,12 @@
 
 ## 1. Servidor con TDD
 
-- [x] 1.1 Pruebas que fallan en `server/futbolito_billar_test.ts`: crear sala de `futbolito` y `billar`; mesa 1 vs 1
+- [x] 1.1 Pruebas que fallan en `server/juegos/futbolito_billar_test.ts`: crear sala de `futbolito` y `billar`; mesa 1 vs 1
   (1 persona + bot empieza; sin bots, 409 `faltan_jugadores`; la tercera persona, `sala_llena`); jugadas válidas
   (tiro y rendirse) guardadas solo con sus campos; inválidas → 400 `jugada_invalida`; `turno_tomado`; tras `final`,
-  409 `partida_terminada`; catálogo con título y tope 1000; `server/mesas_test.ts` con la tabla nueva
-- [x] 1.2 `server/salas.ts`: `JUEGOS_PARTIDA`, `MESAS`, `validarJugada` y `partida_terminada` (comentario
-  `// futbolito-billar`); `server/juegos.ts`: `CATALOGO`; `juegos/mesas.js`: renglones iguales
+  409 `partida_terminada`; catálogo con título y tope 1000; `server/juegos/mesas_test.ts` con la tabla nueva
+- [x] 1.2 `server/juegos/salas.ts`: `JUEGOS_PARTIDA`, `MESAS`, `validarJugada` y `partida_terminada` (comentario
+  `// futbolito-billar`); `server/juegos/juegos.ts`: `CATALOGO`; `juegos/mesas.js`: renglones iguales
 
 ## 2. Motores deterministas (sin DOM) con pruebas Deno
 
@@ -38,7 +38,7 @@
 
 - [x] 4.1 Conteo del menú robusto (igual a `JUEGOS.length` de la página, con Futbolito y Billar) en `e2e-juegos`,
   `e2e-fusion`, `e2e-clasicos` y `e2e-karts`
-- [x] 4.2 E2E nuevas `tests/e2e/e2e-futbolito.js` y `tests/e2e/e2e-billar.js` en la fase `base` de `correr.sh`:
+- [x] 4.2 E2E nuevas `tests/e2e/juegos/e2e-futbolito.js` y `tests/e2e/juegos/e2e-billar.js` en la fase `base` de `correr.sh`:
   individual con toques reales (CDP), sala con 1 persona + bot y con 2 personas, revancha, capturas a 390 px y en
   horizontal
 

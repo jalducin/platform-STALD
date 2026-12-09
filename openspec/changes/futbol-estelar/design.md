@@ -3,16 +3,16 @@
 - 🕹️ Arcade carga cada juego en un iframe del mismo origen (`jugarArcade(id)` en `juegos/app/arcade.js`): el juego
   avisa `listo`, la página le manda `inicio { progreso }`, guarda lo que el juego manda con `guardar` en
   `/juegos/progreso/<id>` (versión `v`, escrituras encadenadas) y registra cada `puntos` en `/juegos/partida` (tope por
-  juego en `CATALOGO`, `server/juegos.ts`). El avance tiene forma exacta por juego en `server/progreso.ts` (≤ 4096 B).
+  juego en `CATALOGO`, `server/juegos/juegos.ts`). El avance tiene forma exacta por juego en `server/juegos/progreso.ts` (≤ 4096 B).
 - Karts Turbo (`juegos/karts.html`) es la referencia de controles: capa de acciones (`KartsEntrada.registrar`), toques
   con *touch events* no pasivos por `identifier`, joystick flotante, botones grandes, selector recordado en
   `localStorage`, `Mando.crear` (`juegos/mando.js`) para el «🎮 Mando clásico» y el control físico, tutorial al
   empezar y distribución distinta en vertical y en horizontal. Su vista pseudo-3D sostuvo 60 fps con CPU ×4.
-- Las salas (`server/salas.ts`, `juegos/app/salas.js`) escriben cada jugada en el repo de datos (0.3–1.5 s) y avisan
-  por Supabase Realtime (`server/realtime.ts`, canal secreto por sala): sirven para turnos, no para tiempo real.
+- Las salas (`server/juegos/salas.ts`, `juegos/app/salas.js`) escriben cada jugada en el repo de datos (0.3–1.5 s) y avisan
+  por Supabase Realtime (`server/juegos/realtime.ts`, canal secreto por sala): sirven para turnos, no para tiempo real.
 - El público son alumnos y alumnas en celular (sobre todo) y en PC. Sin build: HTML + JS clásico + canvas.
 - Trabajo en paralelo: sprint 24b creó `juegos/emocion.js` (ya en `main`; el juego lo carga y lo usa como dice
-  «Emoción sonora» en docs/frontend-standards.md); sprint 25 tocó `server/salas.ts`, `tablero-ui.js` y Cálculo. Este
+  «Emoción sonora» en docs/frontend-standards.md); sprint 25 tocó `server/juegos/salas.ts`, `tablero-ui.js` y Cálculo. Este
   cambio no toca esos archivos.
 
 ## Goals / Non-Goals
@@ -29,7 +29,7 @@
 **Non-Goals:**
 - En línea en tiempo real en este sprint (ver §12).
 - Licencias reales: ningún equipo, jugador, escudo, estadio o marca real.
-- Cambiar `server/salas.ts`, `juegos/mando.js` (API estable), `juegos/futbolito.html` ni el ranking.
+- Cambiar `server/juegos/salas.ts`, `juegos/mando.js` (API estable), `juegos/futbolito.html` ni el ranking.
 - Partidos completos de 90 minutos reales, árbitro visible, tarjetas rojas, lesiones o cambios durante el partido.
 
 ## Decisions
@@ -209,7 +209,7 @@ un balón con buena legibilidad. Si un celular tiene controles conectados, el mo
 **Torneo de sillón:** 4 u 8 equipos, cada uno de una persona o de la IA; llave de eliminación directa; los partidos
 IA–IA se resuelven con `resultadoRapido`; los empates, en penales (simulados entre IA).
 
-### 8. Universo ficticio (`herramientas/generar-futbol.ts` → `juegos/datos/futbol.json`)
+### 8. Universo ficticio (`herramientas/juegos/generar-futbol.ts` → `juegos/datos/futbol.json`)
 
 - Script determinista (semilla fija, sin `Math.random`): 3 ligas de 8 clubes: **Liga Volcán** (Primera, media
   72–80), **Liga del Pacífico** (Segunda, 64–72) y **Liga Norte** (Tercera, 56–64); **Copa Continental de Clubes**
@@ -241,7 +241,7 @@ IA–IA se resuelven con `resultadoRapido`; los empates, en penales (simulados e
   tabla se reconstruye simulando los demás partidos con la semilla. Los jugadores se guardan como referencia al
   universo (`u<club>-<n>`) o a un generado (`g<semilla>`) más su ajuste de media y su carta.
 
-Forma exacta en `server/progreso.ts` (`futbol`):
+Forma exacta en `server/juegos/progreso.ts` (`futbol`):
 
 ```
 { stats { partidos, ganados, empatados, perdidos, gf, gc, copas },
@@ -264,8 +264,8 @@ sonido) viven en `localStorage`, no en el servidor.
   sentido ofrecer dos «⚽» en la misma categoría ni crear salas nuevas de un juego retirado.
 - Se queda como **juego retirado** (`JUEGOS_RETIRADOS` en `juegos/app/menu.js`): `juegoPorId('futbolito')` lo sigue
   encontrando, así una sala de Futbolito que ya existía (enlace, revancha o recarga) se abre y se termina igual,
-  y el ranking y el historial siguen con su título. `juegos/futbolito.html`, `futbolito-motor.js`, `server/futbolito.ts`,
-  el soporte de salas de `server/salas.ts` y `CATALOGO.futbolito` no cambian.
+  y el ranking y el historial siguen con su título. `juegos/futbolito.html`, `futbolito-motor.js`, `server/juegos/futbolito.ts`,
+  el soporte de salas de `server/juegos/salas.ts` y `CATALOGO.futbolito` no cambian.
 - Alternativa descartada: borrar los archivos (rompería salas en curso y enlaces guardados) o dejar las dos tarjetas
   (confunde y parte el ranking de futbol en dos).
 - La pantalla de categorías cuenta sola (sprint 22): Arcade pasa de 6 a 6 juegos (sale Futbolito, entra Fútbol
@@ -279,7 +279,7 @@ sonido) viven en `localStorage`, no en el servidor.
   fuera de lugar on/off, faltas y penal, tanda de penales, cartas que cambian atributos, Difícil vence a Fácil,
   tabla y ascensos, calendario de 14 jornadas, mercado y ojeador deterministas, universo regenerado igual al JSON,
   y `server` (catálogo y forma del avance, incluido el límite de 4096 B con una carrera llena).
-- E2E `tests/e2e/e2e-futbol.js`: menú y modos, toques reales (CDP) en el celular (mover + pase + tiro, multitáctil),
+- E2E `tests/e2e/juegos/e2e-futbol.js`: menú y modos, toques reales (CDP) en el celular (mover + pase + tiro, multitáctil),
   mando clásico y control físico simulado, teclado, dos controles locales simulados, partido rápido que termina, gol,
   carrera guardada y recuperada, torneo de 4, ranking, capturas a 390×844, 844×390 y escritorio, y fps.
 - fps con CPU ×4 (`Emulation.setCPUThrottlingRate`) como en Karts; meta 60, mínimo aceptable 50.

@@ -10,6 +10,17 @@ plataforma, sin Notion), Juegos y Secundaria (tablero de clases estilo RPG con X
 - Crear cuenta de Juegos (para quien no está en las clases; enlace para compartir): https://jalducin.github.io/platform-STALD/juegos.html?registro=1 (también `index.html?juegos=1` o «🆕 Registrarme en Juegos» en la entrada de Juegos)
 - Inglés: https://jalducin.github.io/platform-STALD/ingles.html
 
+## Carpetas: juegos, clases y lo compartido
+
+| Área | Páginas y scripts | Servidor | Pruebas E2E | Herramientas |
+|---|---|---|---|---|
+| Juegos | `juegos.html`, `juegos/` | `server/juegos/` | `tests/e2e/juegos/` | `herramientas/juegos/` |
+| Clases (Inglés y Secundaria) | `ingles.html`, `secundaria.html`, `clases/ingles/`, `clases/secundaria/` | `server/clases/` | `tests/e2e/clases/` | `herramientas/clases/` |
+| Compartido (portal, sesión, almacén) | `index.html`, `comun/`, `estilos/` | `server/` (`main.ts`, `auth.ts`, `store.ts`…) | `tests/e2e/plataforma/` | `herramientas/` |
+
+Las páginas se quedan en la raíz para que las ligas no cambien. Juegos y clases no se importan entre sí; solo usan lo
+compartido (lo revisa `server/areas_test.ts`; cambio `separar-juegos-y-clases`).
+
 Flujo de trabajo: Spec-Driven Development con OpenSpec (`/opsx:new` → `/opsx:ff` → `/opsx:apply` →
 `/opsx:verify` → `/opsx:archive`). Todo cambio empieza como un cambio en `openspec/changes/`.
 
@@ -77,5 +88,5 @@ Los grupos de clase y los datos vivos de Inglés (alumnos, resultados y avance) 
 registro de alumnos y alumnas (`alumnos.json`) es la única fuente de identidad de Inglés: Inglés ya no lee Notion. Es
 el mismo proyecto *Portafolio*, con tablas `stald_*`, protegidas con RLS y accesibles solo desde el servidor. El
 contenido (actividades, exámenes y semanas) sigue en el repo. Juegos (salas, partidas, ranking, perfiles) pasa a
-Postgres al migrarse con `herramientas/migrar-ingles.ts --juegos`. Si Postgres no responde, el servidor responde 503
+Postgres al migrarse con `herramientas/clases/migrar-ingles.ts --juegos`. Si Postgres no responde, el servidor responde 503
 en lugar de mostrar datos viejos. Detalle en [docs/data-model.md](docs/data-model.md).

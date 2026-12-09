@@ -7,7 +7,7 @@ actividades y exámenes por pasos, como la misión de Secundaria. La vista del p
 ## What Changes
 
 - **Actividades y exámenes por pasos** (vista de alumnos y alumnas): `openItem` usa la clase de
-  `ingles/secundaria-clase.js` (1 Teoría → 2 Video → 3 Ejercicios → 4 Libreta, videos de YouTube incrustados con
+  `clases/secundaria/secundaria-clase.js` (1 Teoría → 2 Video → 3 Ejercicios → 4 Libreta, videos de YouTube incrustados con
   `youtube-nocookie`, libreta con «✅ Ya la hice») mediante `claseEnPasos()`.
   - En Inglés la etiqueta es el tipo («📘 Actividad», «📝 Examen», «🔁 Refuerzo», «🎥 Reto del Meet»), no «Misión»,
     y el mundo es el de Inglés.
@@ -16,7 +16,7 @@ actividades y exámenes por pasos, como la misión de Secundaria. La vista del p
     (`/practica/comprobar`) sigue solo en Secundaria. «Lo siguiente →» omite los Meets sin reto, y el nivel del
     resultado incluye la XP de las misiones evaluadas.
   - El admin (vista previa) sigue con la vista de lista; la ruta del profe pasa a pasos en `ingles-diseno-profe`.
-- **Diseño RPG de toda la vista** (`ingles/rpg-ingles.css`, solo `body.vista-alumno` fuera de Secundaria). Aplica a
+- **Diseño RPG de toda la vista** (`clases/ingles/rpg-ingles.css`, solo `body.vista-alumno` fuera de Secundaria). Aplica a
   Inicio, Semana (Esta semana, Para ponerte al día, Todas mis tareas, con los Meets), ⚔️ Misiones, Material, Resultados y Perfil:
   - paneles con los tokens `--rpg-*` de `estilos/ui.css`;
   - cada fila de actividad como tarjeta;
@@ -33,7 +33,7 @@ actividades y exámenes por pasos, como la misión de Secundaria. La vista del p
 
 ## Impact
 
-- `ingles.html` (`?v=`), `ingles/reproductor.js`, `ingles/secundaria-clase.js` y `ingles/rpg-ingles.css`.
+- `ingles.html` (`?v=`), `clases/ingles/reproductor.js`, `clases/secundaria/secundaria-clase.js` y `clases/ingles/rpg-ingles.css`.
 - E2E nueva `ingles-alumno-diseno`; `e2e-secundaria-clase.js` actualizada.
 - Matriz de acceso: sin cambios, porque es solo presentación. Alumnos y alumnas ven lo suyo, y el admin conserva su
   vista previa.

@@ -4,26 +4,26 @@
 
 ## 1. Reglas compartidas (TDD)
 
-- [x] 1.1 Pruebas que fallan de la fórmula y el resumen (`server/revision_test.ts`, parte de `comun/revision-datos.js`)
+- [x] 1.1 Pruebas que fallan de la fórmula y el resumen (`server/clases/revision_test.ts`, parte de `comun/revision-datos.js`)
 - [x] 1.2 `comun/revision-datos.js`: `FORMULA_FINAL`, `finalDe`, `resumenSemana`, `misionesDeSemana`
 
 ## 2. Servidor (TDD)
 
-- [x] 2.1 Pruebas que fallan del servidor (`server/revision_test.ts`): semana, estados, qué pide cada clase, guardar y
+- [x] 2.1 Pruebas que fallan del servidor (`server/clases/revision_test.ts`): semana, estados, qué pide cada clase, guardar y
   leer, validaciones, 404, matriz 403, revisión vacía, campo `revision` de la alumna, prefijo en Postgres
-- [x] 2.2 `server/revision.ts`: `GET` y `PUT /profe/revision`; `revisiones/` en `PREFIJOS_INGLES` (`server/db.ts`);
-  `todosLosElementos` en `server/actividades.ts`
-- [x] 2.3 `revision` en la lista de la alumna (`server/actividades.ts`) y la ruta en `server/main.ts`
+- [x] 2.2 `server/clases/revision.ts`: `GET` y `PUT /profe/revision`; `revisiones/` en `PREFIJOS_INGLES` (`server/db.ts`);
+  `todosLosElementos` en `server/clases/actividades.ts`
+- [x] 2.3 `revision` en la lista de la alumna (`server/clases/actividades.ts`) y la ruta en `server/main.ts`
 
 ## 3. Página
 
-- [x] 3.1 `ingles/secundaria-revision.js` y estilos: pestaña «📋 Revisión» perezosa, semanas, tarjetas por día, resumen,
-  guardar, misiones con enlace a «📥 Entregas»; `ingles/secundaria.js` (pestaña y carga perezosa)
-- [x] 3.2 La alumna: «✅ Revisado por el profe» en su fila y en la clase (`ingles/secundaria.js`,
-  `ingles/secundaria-clase.js`, también en el resultado); `?v=` en `ingles.html`
+- [x] 3.1 `clases/secundaria/secundaria-revision.js` y estilos: pestaña «📋 Revisión» perezosa, semanas, tarjetas por día, resumen,
+  guardar, misiones con enlace a «📥 Entregas»; `clases/secundaria/secundaria.js` (pestaña y carga perezosa)
+- [x] 3.2 La alumna: «✅ Revisado por el profe» en su fila y en la clase (`clases/secundaria/secundaria.js`,
+  `clases/secundaria/secundaria-clase.js`, también en el resultado); `?v=` en `ingles.html`
 - [x] 3.3 La alumna en su tablero: final de cada clase revisada y promedio final por materia en «📚 Mis materias», aviso
   «📝 El profe revisó N clases» en «🏠 Inicio» (`comun/secundaria-datos.js` con pruebas en
-  `server/secundaria_tablero_test.ts`, `ingles/secundaria-inicio.js`, `ingles/secundaria.css`)
+  `server/clases/secundaria_tablero_test.ts`, `clases/secundaria/secundaria-inicio.js`, `clases/secundaria/secundaria.css`)
 
 ## 4. Verificación (OBLIGATORIO)
 

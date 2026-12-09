@@ -38,7 +38,7 @@ llegan tarde al Meet quieren ver la partida de sus compañeros y compañeras, y 
 
 ## Impact
 
-- **Superficies:** servidor Deno (`server/salas.ts`, cambios marcados `// espectador`), `juegos.html` (solo `?v=`),
+- **Superficies:** servidor Deno (`server/juegos/salas.ts`, cambios marcados `// espectador`), `juegos.html` (solo `?v=`),
   `juegos/app/salas.js`, `salas-mesa.js`, `arcade.js`, `arranque.js`, `nucleo.js`, `juegos/app/juegos.css`,
   `juegos/app/naipes.js` (Conquián visto por espectador), `juegos/en-vivo.js` (modo solo escucha), `juegos/karts.html`,
   `juegos/futbol.html`, `juegos/futbolito-arena.html`, `juegos/brigada.html`, `juegos/brigada-red.js` y
@@ -56,8 +56,8 @@ llegan tarde al Meet quieren ver la partida de sus compañeros y compañeras, y 
   | Persona registrada sin espectar | no (403 `no_en_sala`) | no | no |
   | Sin cuenta de Juegos o sin sesión | no (rechazo de acceso de siempre) | no | no |
 
-  Se verifica con `server/espectador_test.ts` (tabla de juegos con secretos) y la E2E `tests/e2e/e2e-espectador.js`.
-- **Coordinación:** sprint 38 (pistas de Karts, `karts-pistas.js`) y sprint 39 (Brigada Xalli, `server/salas.ts`,
+  Se verifica con `server/juegos/espectador_test.ts` (tabla de juegos con secretos) y la E2E `tests/e2e/juegos/e2e-espectador.js`.
+- **Coordinación:** sprint 38 (pistas de Karts, `karts-pistas.js`) y sprint 39 (Brigada Xalli, `server/juegos/salas.ts`,
   `juegos/mesas.js`, `juegos/app/*.js`). Cambios marcados `// espectador`. Brigada Xalli llegó a `main` durante el
   cambio: se mezcló `origin/main` y quedó conectada (`ESPECTADOR_EN_VIVO` en el servidor y `ESPECTAR_EN_VIVO` en la
   página, el gancho para juegos en vivo nuevos).

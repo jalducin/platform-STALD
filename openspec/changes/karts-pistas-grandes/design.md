@@ -7,9 +7,9 @@
 - `juegos/karts.html` pinta una textura del piso del tamaño de la caja del trazado (+220 px) y la proyecta en Mode-7;
   la carrera se simula en ese mapa 2D. Cajas, monedas, lava y adornos se colocan por fracción de la vuelta o al azar
   con semilla; el escenario (≤ 360 adornos) se recorre completo en cada cuadro y se descarta por distancia (1 600 px).
-- Salas: `LIMITE_SALA.karts` = 300 s y `MIN_SALA.karts` = 15 s, iguales en `server/carreras.ts`
+- Salas: `LIMITE_SALA.karts` = 300 s y `MIN_SALA.karts` = 15 s, iguales en `server/juegos/carreras.ts`
   (`CARRERAS.karts`), que además compara el tiempo con su reloj (±3 s / −20 s).
-- Progreso de Karts (`server/progreso.ts`, forma exacta): `{ copas, records, piezas, equipo, copaEnCurso }`.
+- Progreso de Karts (`server/juegos/progreso.ts`, forma exacta): `{ copas, records, piezas, equipo, copaEnCurso }`.
 
 ## Goals / Non-Goals
 
@@ -80,7 +80,7 @@
   permanente (337 px/s) se baja de ≈ 60 % de la referencia, así que el mínimo no rechaza a nadie legítimo.
 - `LIMITE_SALA.karts` = el límite mayor (340 s) para lo que no conoce la pista; `karts.html` y la página de la sala
   usan el de la pista.
-- **Servidor**: `server/carreras.ts` importa `juegos/karts-pistas.js` y `juegos/arcade.js` (como `server/personajes.ts`
+- **Servidor**: `server/juegos/carreras.ts` importa `juegos/karts-pistas.js` y `juegos/arcade.js` (como `server/juegos/personajes.ts`
   importa `juegos/personajes.js`) y valida con `limitesKarts(mapa)` de la sala: una sola fuente de verdad, sin copiar
   números. Plataformas no cambia. `validarCarrera(juego, crudo, inicio, ahora, mapa)`.
 
@@ -108,9 +108,9 @@
 - Medición: fps con CPU ×4 en cada una de las 8 pistas (E2E), y con 8 karts en vivo (`e2e-karts-vivo`).
 
 ### 7. Pruebas
-- Deno (`server/karts_pistas_test.ts`): largo 3× (±10 %), radio ≥ el original, sin encimarse, separación en el
-  minimapa, mecánicas sobre el camino, conteos de mecánicas, `vueltas`, límites por pista; `server/carreras_test.ts`
-  con los límites nuevos; `server/progreso_test.ts` con la forma versionada y la anterior.
+- Deno (`server/juegos/karts_pistas_test.ts`): largo 3× (±10 %), radio ≥ el original, sin encimarse, separación en el
+  minimapa, mecánicas sobre el camino, conteos de mecánicas, `vueltas`, límites por pista; `server/juegos/carreras_test.ts`
+  con los límites nuevos; `server/juegos/progreso_test.ts` con la forma versionada y la anterior.
 - E2E: vuelta completa con el piloto de prueba en pistas escaladas. Para no tardar 1 min por vuelta, el gancho de
   prueba `__karts.rapido(n)` corre n pasos de física por cuadro (la misma física y las mismas reglas, solo más pasos;
   el reloj de la carrera sigue siendo el real). Solo existe con `?prueba=1`.

@@ -2,10 +2,10 @@
 - [x] 0.1 `feature/contenido-en-bloque`
 
 ## 1. Pruebas (OBLIGATORIO)
-- [x] 1.1 `server/contenido_test.ts`: un caso por escenario, en rojo primero
+- [x] 1.1 `server/clases/contenido_test.ts`: un caso por escenario, en rojo primero
 
 ## 2. Implementación
-- [x] 2.1 `server/contenido.ts` (lector de tar, `ContenidoStore`, respaldo)
+- [x] 2.1 `server/clases/contenido.ts` (lector de tar, `ContenidoStore`, respaldo)
 - [x] 2.2 `server/main.ts`: `baseStore` usa `ContenidoStore`
 
 ## 3. Pruebas y verificación de estado (OBLIGATORIO) — EL AGENTE EJECUTA

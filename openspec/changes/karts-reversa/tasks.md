@@ -4,9 +4,9 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/karts_reversa_test.ts`: velocidad de reversa (frena, retrocede a ≈ 38 %, aceleración suave),
+- [x] 1.1 `server/juegos/karts_reversa_test.ts`: velocidad de reversa (frena, retrocede a ≈ 38 %, aceleración suave),
   «freno parado», volante invertido y cruce de meta (adelante, atrás, ida y vuelta repetida, inicio, saltos).
-- [x] 1.2 `tests/e2e/e2e-karts.js`: botón «⏪ REVERSA» con toques reales (Botones, Joystick y Sensor), mando (B parado),
+- [x] 1.2 `tests/e2e/juegos/e2e-karts.js`: botón «⏪ REVERSA» con toques reales (Botones, Joystick y Sensor), mando (B parado),
   teclado (↓ parado y R), reversa sobre la meta sin contar vuelta, y capturas a 390×844 y 844×390.
 - [x] 1.3 Correr y confirmar que fallan antes de implementar.
 

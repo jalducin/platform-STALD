@@ -1,5 +1,5 @@
 /* Salto de Karts (openspec: karts-salto). Script clásico sin DOM: lo cargan juegos/karts.html y las pruebas de Deno
-   (server/karts_salto_test.ts). Un brinquito arcade:
+   (server/juegos/karts_salto_test.ts). Un brinquito arcade:
    - dura 0.4 s en el aire, sube 14 px (la rampa sube 22) y al caer se aplasta un instante;
    - 0.6 s de enfriamiento después de caer (no se puede spamear);
    - en el aire el giro es suave (35 %), salvo que ya vengas derrapando;

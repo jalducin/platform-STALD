@@ -17,7 +17,7 @@ oculto (`overflow: hidden`).
    paginación («parte 1/3, 2/3, 3/3») sin tocar el contenido ni el conteo.
 4. **Tema propio de la presentación** en `.deck[data-tema]`, porque el profe proyecta. Por omisión sigue la página
    (`data-theme` o `prefers-color-scheme`), y la elección se recuerda con `localStorage`, envuelto en try/catch.
-5. **CSS aparte** (`ingles/presentacion.css`) para no mezclar el modo presentación con el resto de `ingles.css`, que
+5. **CSS aparte** (`clases/ingles/presentacion.css`) para no mezclar el modo presentación con el resto de `ingles.css`, que
    otros cambios editan en paralelo.
 
 ## Riesgos

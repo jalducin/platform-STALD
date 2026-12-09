@@ -31,7 +31,7 @@ HTTP de 60 s, al navegar entre páginas solo costaba una vez, pero cada visita n
 
 ## 2. Inglés sin el formulario mientras carga
 
-**Causa:** `#login` era visible por omisión y `#app` solo se ocultaba con `ingles/ingles.css`. Con sesión,
+**Causa:** `#login` era visible por omisión y `#app` solo se ocultaba con `clases/ingles/ingles.css`. Con sesión,
 `loadFor()` tarda lo que tarda `/ingles/data`, y mientras tanto se veía el formulario de correo. Además, Playwright
 podía ver `#app` antes de que llegara el CSS y `waitForSelector('#app', visible)` resolvía con el formulario aún
 visible. Los primeros fallos coincidieron con más CSS y scripts en `ingles.html` (PR #237).

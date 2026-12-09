@@ -4,10 +4,10 @@
    `lento` = tope fuera del camino, `agarre` 1 = asfalto, menos = resbala), colores del piso, `tema` (cielo de 360°),
    `decor` (adornos al azar: [nombre, ancho, alto, probabilidad acumulada]), `fijos` (adornos por tramo), `desc` y
    `mecanicas` (zonas deterministas sobre el camino). `sala: true` = se usa también en las partidas en sala (las 8
-   desde juegos-en-vivo, igual que MAPAS_SALA de server/carreras.ts).
+   desde juegos-en-vivo, igual que MAPAS_SALA de server/juegos/carreras.ts).
    karts-pistas-grandes: vueltas ≈ 3 veces más largas (escala ≈ 2.3× más tramos nuevos hacia el interior; radio mínimo ≥
    el de antes), `vueltas` por pista y mecánicas escaladas. Los récords se guardan con VERSION_PISTAS (progreso
-   `pistasV`); el servidor importa este archivo para validar los tiempos de las salas (server/carreras.ts).
+   `pistasV`); el servidor importa este archivo para validar los tiempos de las salas (server/juegos/carreras.ts).
    karts-3-vueltas: 3 vueltas por carrera en las 16 pistas (antes 2); la referencia, los límites de sala y los bots se
    recalculan solos en arcade.js a partir de `vueltas`. */
 (function (raiz) {
@@ -430,7 +430,7 @@
   // Récords válidos: de 10 s a 20 min. Una carrera más larga (pausa larga, pestaña oculta o atorado) no es récord:
   // antes el juego la anotaba y el servidor rechazaba todo el avance (progreso_invalido), copa en curso incluida.
   // karts-3-vueltas: de 15 a 20 min; con 3 vueltas debe quedar ≥ 2 veces el mayor límite de sala (≈ 8:50) y ≥ 5 veces la
-  // mayor referencia (≈ 3:30), para que una carrera lenta pero real siga siendo récord (server/karts_3_vueltas_test.ts).
+  // mayor referencia (≈ 3:30), para que una carrera lenta pero real siga siendo récord (server/juegos/karts_3_vueltas_test.ts).
   const RECORD_MIN_MS = 10_000, RECORD_MAX_MS = 1_200_000;
   const copaNueva = id => ({ copa: copaPorId(id).id, carrera: 0, puntos: new Array(KARTS_COPA).fill(0), dif: 95 });
   // Anota el récord de la pista si es válido y mejor. Devuelve true si es récord nuevo.

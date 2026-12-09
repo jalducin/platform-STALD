@@ -4,21 +4,21 @@
 
 ## 1. Validador
 
-- [x] 1.1 Pruebas que fallan (`server/profe_test.ts`): `--profe` acepta `disponibleDesde` antes del lunes y examen
+- [x] 1.1 Pruebas que fallan (`server/clases/profe_test.ts`): `--profe` acepta `disponibleDesde` antes del lunes y examen
   abierto; sigue rechazando `disponibleDesde` > `fechaLimite`; el modo normal mantiene ambos errores
-- [x] 1.2 `erroresApertura` por ámbito en `server/semana.ts`; comentario de uso en `server/validar_semana.ts`
+- [x] 1.2 `erroresApertura` por ámbito en `server/clases/semana.ts`; comentario de uso en `server/clases/validar_semana.ts`
 
 ## 2. Servidor
 
 - [x] 2.1 Pruebas que fallan: el profe lista y abre lo ya abierto de semanas futuras (examen incluido, sin «fuera de
   tiempo»); el grupo no adelanta semanas aunque `disponibleDesde` ya pasó
-- [x] 2.2 `visibleItems` (`server/actividades.ts`): en el ámbito `profe`, agrega los elementos de semanas futuras con
+- [x] 2.2 `visibleItems` (`server/clases/actividades.ts`): en el ámbito `profe`, agrega los elementos de semanas futuras con
   `abreYa(disponibleDesde, hoy)`
 
 ## 3. Frontend
 
-- [x] 3.1 `ingles/profe.js`: «Plan del mes» con botón (`accionItem`) en cada elemento abierto y aviso
-  «🔓 Tu ruta ya está abierta»; estilos en `ingles/ingles.css`; `?v=` en `ingles.html`
+- [x] 3.1 `clases/ingles/profe.js`: «Plan del mes» con botón (`accionItem`) en cada elemento abierto y aviso
+  «🔓 Tu ruta ya está abierta»; estilos en `clases/ingles/ingles.css`; `?v=` en `ingles.html`
 
 ## 4. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 

@@ -1,6 +1,6 @@
 // Motor de los clásicos rápidos (openspec: clasicos-rapidos): Gato, Conecta 4, Piedra-papel-tijera, Ahorcado en inglés y
 // Serpientes y escaleras. Sin DOM: lo usan juegos.html (vía juegos/clasicos-rapidos-ui.js) y las pruebas de Deno
-// (server/clasicos_rapidos_motor_test.ts). Incluye la reproducción determinista de cada sala a partir de las jugadas.
+// (server/juegos/clasicos_rapidos_motor_test.ts). Incluye la reproducción determinista de cada sala a partir de las jugadas.
 (function (g) {
   'use strict';
 

@@ -5,7 +5,7 @@
 - Agente: Claude (worktree aislado, rama `feature/golf`)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/golf_test.ts` (TDD: primero en rojo) y `npx -y deno test -A server/golf_motor_test.ts`
+- `npx -y deno test -A server/juegos/golf_test.ts` (TDD: primero en rojo) y `npx -y deno test -A server/juegos/golf_motor_test.ts`
 - `npx -y deno test -A server/` y `npx -y deno lint server/`
 - `CHROME=…/chromium-1228/chrome-win64/chrome.exe bash tests/e2e/correr.sh --datos <scratchpad/data> --puerto-api 9119 --puerto-web 9129 golf juegos billar mando`
   (el puerto 9029 pedido estaba ocupado por otro proceso `deno.exe` que no es de este cambio; no se tocó)
@@ -15,9 +15,9 @@
   los datos de prueba y `curl`) y `scratchpad/golf/reducido.js` (Playwright, `juegos/golf.html` suelto).
 
 ## Resultados de pruebas
-- TDD servidor: `server/golf_test.ts` empezó con 7 de 7 en rojo; tras implementar `server/salas.ts`,
-  `server/juegos.ts`, `server/progreso.ts` y `juegos/mesas.js`, 7/7 (más `mesas_test` y `progreso_test`: 19/19).
-- Motor (`server/golf_motor_test.ts`): 20/20 — solo `+ − * /` y `Math.sqrt`; 9 hoyos con par 2,2,3,3,3,3,3,4,5 y todas
+- TDD servidor: `server/juegos/golf_test.ts` empezó con 7 de 7 en rojo; tras implementar `server/juegos/salas.ts`,
+  `server/juegos/juegos.ts`, `server/juegos/progreso.ts` y `juegos/mesas.js`, 7/7 (más `mesas_test` y `progreso_test`: 19/19).
+- Motor (`server/juegos/golf_motor_test.ts`): 20/20 — solo `+ − * /` y `Math.sqrt`; 9 hoyos con par 2,2,3,3,3,3,3,4,5 y todas
   las mecánicas; rebote; arena; agua con castigo; pendiente y rampa; portal; molino (abre/cierra y no atrapa);
   compuerta; captura lenta sí / rápida no; recogida a par + 4; turnos, cambio de hoyo y fin; rendirse; resultados,
   estrellas y puntos; puntos de sala; animación = reproducción; determinismo (120 tiros al azar, dos veces y con

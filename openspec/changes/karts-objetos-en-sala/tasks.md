@@ -4,7 +4,7 @@
 
 ## 1. Lógica de ítems en red (TDD)
 
-- [x] 1.1 Prueba que falla: `server/karts_objetos_test.ts` (tablas por lugar y modo, codificar/decodificar el evento,
+- [x] 1.1 Prueba que falla: `server/juegos/karts_objetos_test.ts` (tablas por lugar y modo, codificar/decodificar el evento,
   simulación determinista de cáscara, bola y cohete desde el evento, choque del lado de la víctima, rayo por avance,
   repetidos y viejos, 1 ítem por segundo, gracia y peor caso dentro del límite de cada pista)
 - [x] 1.2 `juegos/karts-objetos.js`: tablas, `codificar`/`decodificar`, `registro`, `crear`/`avanzar`, `toca`,
@@ -19,7 +19,7 @@
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 3.1 `tests/e2e/e2e-karts-vivo.js`: cohete de A a B, cáscara, rayo, estrella, latencia y pérdida sin duplicados,
+- [x] 3.1 `tests/e2e/juegos/e2e-karts-vivo.js`: cohete de A a B, cáscara, rayo, estrella, latencia y pérdida sin duplicados,
   respaldo con tabla reducida, fps de 8 karts con ítems y capturas a 390×844
 
 ## 4. Pruebas y verificación de estado (OBLIGATORIO)

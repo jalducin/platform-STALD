@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/` (primero `server/karts_3_vueltas_test.ts` en rojo: 1 pasó, 8 fallaron)
+- `npx -y deno test -A server/` (primero `server/juegos/karts_3_vueltas_test.ts` en rojo: 1 pasó, 8 fallaron)
 - `npx -y deno lint server/` y `npx -y deno check server/main.ts`
 - `cd tests/calidad && npm run calidad` (y `calidad:detalle` sobre los archivos tocados)
 - `KARTS_SOLO=vueltas` y `KARTS_SOLO=ceremonia` con `tests/e2e/correr.sh … karts` (iteración)
@@ -13,7 +13,7 @@
 - Línea base: lo mismo sobre una copia de `origin/main` (`git archive`) para las fallas intermitentes
 
 ## Resultados de pruebas
-- Dirigidas (`server/karts_3_vueltas_test.ts`): 10 pasaron, 0 fallaron.
+- Dirigidas (`server/juegos/karts_3_vueltas_test.ts`): 10 pasaron, 0 fallaron.
 - Suite del servidor: 848 pasaron, 0 fallaron, 6 omitidas. Lint y `deno check`: sin errores.
 - Calidad: 317 avisos (los mismos de antes; los 2 ternarios anidados que metió el cambio se quitaron).
 - E2E (corrida completa tras el merge de 43a y 43c):

@@ -5,7 +5,7 @@ Cómo correr las pruebas del proyecto, qué cubren y qué cuidar. Cambio de orig
 | Tipo | Dónde | Quién las corre |
 |---|---|---|
 | Unitarias del servidor | `server/*_test.ts` | GitHub Actions en cada push a `main` y en cada PR (`.github/workflows/pruebas.yml`), y tú en local |
-| E2E (navegador) | `tests/e2e/e2e-*.js` | Solo en local, con `tests/e2e/correr.sh` |
+| E2E (navegador) | `tests/e2e/{clases,juegos,plataforma}/e2e-*.js` | Solo en local, con `tests/e2e/correr.sh` |
 | Análisis de calidad (reglas tipo SonarQube) | `tests/calidad/` | En local, con `npm run calidad` (ver [Análisis de calidad](#análisis-de-calidad)) |
 
 ## Unitarias (Deno)
@@ -17,7 +17,7 @@ deno lint server/
 ```
 
 - No necesitan llaves ni red propia: usan dobles (`server/test_datos.ts`, `server/test_postgrest.ts`).
-- 6 pruebas de `server/actividades_test.ts` se **omiten** si no hay `DATA_DIR`; para correrlas, apunta a una
+- 6 pruebas de `server/clases/actividades_test.ts` se **omiten** si no hay `DATA_DIR`; para correrlas, apunta a una
   **copia** del repo privado de datos: `DATA_DIR=<copia> deno test -A server/`. `correr.sh` las corre solo como la
   prueba `actividades-datos` (cambio `pruebas-fecha-fija`), así que no se quedan sin revisar.
 - El workflow **Pruebas** corre los tres comandos; si uno falla, el check del PR queda en rojo.
@@ -99,7 +99,7 @@ bash tests/e2e/correr.sh --datos <ruta> --pg
 - `stald_test_*` es **compartida** por todo el que pruebe contra ese proyecto: no corras dos baterías `--pg` a la
   vez. Si al empezar las tablas ya tienen filas, `correr.sh` se detiene sin tocarlas (otra corrida podría estar
   en curso); si sabes que son restos de una corrida cortada, repite con `--pg-vaciar`.
-- Antes de cada fase de Inglés vacía `stald_test_*`, migra la copia con `herramientas/migrar-ingles.ts` y crea
+- Antes de cada fase de Inglés vacía `stald_test_*`, migra la copia con `herramientas/clases/migrar-ingles.ts` y crea
   `grupo-1`. Al terminar las vacía e imprime cuántas filas quedan (debe ser 0).
 - Limpieza a mano, si una corrida se cortó de golpe (p. ej. se cerró la terminal): borra las filas de
   `stald_test_inscripciones`, `stald_test_grupos` y `stald_test_docs`, en ese orden.
@@ -271,7 +271,8 @@ falso `Authorization: Bearer prueba:<correo>`:
   sin token); llaman a `sinSesionEnFetch()`.
 
 ### Agregar una prueba
-1. Crea `tests/e2e/e2e-<nombre>.js` con `require('./lib/entorno')` en la primera línea.
+1. Crea `tests/e2e/<área>/e2e-<nombre>.js` (área: `clases`, `juegos` o `plataforma`) con `require('../lib/entorno')` en la
+   primera línea; `correr.sh` la encuentra en cualquiera de las tres carpetas.
 2. Abre las páginas con el ayudante `lib/navegador.js` (cambio `e2e-ayudantes`), no con un `newContext` +
    `addInitScript` propio. Sus opciones (`email`, `viejo`, `ingles`, `tiempo`, `init`, `viewport`, `contexto`, `out`,
    `etiqueta`, `dialogos`, `ruta`, `esperar`) están documentadas en el encabezado del archivo:
@@ -311,7 +312,7 @@ node calidad.mjs --detalle --contexto 2 --archivo juegos/golf.html   # con el c�
 node calidad.mjs --json salida.json              # resultado completo en JSON (para comparar antes y después)
 ```
 
-- **Qué revisa:** el JS del navegador (`juegos/`, `juegos/app/`, `ingles/`, `comun/` y los `<script>` de los HTML de la
+- **Qué revisa:** el JS del navegador (`juegos/`, `juegos/app/`, `clases/`, `comun/` y los `<script>` de los HTML de la
   raíz y de `juegos/`), el CSS (`estilos/`, archivos `.css` y `<style>`) y `server/*.ts`. No revisa `tests/`,
   `supabase/` ni `herramientas/`.
 - **Cómo:** `eslint.config.mjs` activa solo las reglas equivalentes de `eslint-plugin-sonarjs` (el mismo código que usa

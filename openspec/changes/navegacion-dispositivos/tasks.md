@@ -11,12 +11,12 @@
 ## 2. Implementación
 
 - [x] 2.1 Secundaria: `irPestanaSec(id, enfocar, historial)` con `pushState` al tocar una pestaña y `hashchange` que
-  regresa a la pestaña anterior (`ingles/secundaria.js`, `ingles/app.js`)
+  regresa a la pestaña anterior (`clases/secundaria/secundaria.js`, `clases/ingles/app.js`)
 - [x] 2.2 Objetivos de 44 px: `.home-link` y `a.link` de Inglés, botón del mapa de calor, `.check` y `.btn.sm` de
-  Juegos, `.btn.sm` con `pointer: coarse` (`ingles/ingles.css`, `juegos/app/juegos.css`, `estilos/stald.css`)
-- [x] 2.3 `scroll-padding-bottom` para que las barras fijas no tapen lo enfocado (`ingles/ingles.css`)
+  Juegos, `.btn.sm` con `pointer: coarse` (`clases/ingles/ingles.css`, `juegos/app/juegos.css`, `estilos/stald.css`)
+- [x] 2.3 `scroll-padding-bottom` para que las barras fijas no tapen lo enfocado (`clases/ingles/ingles.css`)
 - [x] 2.4 Diseño ancho: Inglés (alumnos y alumnas) con menú lateral ≥ 1100 px, Secundaria a 1100 px, hub de Juegos a
-  1080 px con más columnas ≥ 1200 px (`ingles/ingles.css`, `ingles/secundaria.css`, `juegos/app/juegos.css`)
+  1080 px con más columnas ≥ 1200 px (`clases/ingles/ingles.css`, `clases/secundaria/secundaria.css`, `juegos/app/juegos.css`)
 - [x] 2.6 Hallazgos de la revisión y de la suite: «Atrás» sin hash vuelve a Inicio; accesos a Misiones con
   `'agregar'`; selector de alumna con `location.assign`; Entregas repintada si llegó tras el esqueleto
   (`pintarEntregasPendientes`); E2E: 44 px en toda pantalla táctil, «atrás» pestaña por pestaña, flechas sin historial,

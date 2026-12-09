@@ -32,6 +32,6 @@ Superficies: `juegos.html` (Karts dentro de Juegos) vía `juegos/karts.html` y e
 
 ## Impact
 
-- `juegos/karts.html`, `juegos/karts-reversa.js` (nuevo), `server/karts_reversa_test.ts` (nuevo),
-  `tests/e2e/e2e-karts.js`, `docs/frontend-standards.md`.
+- `juegos/karts.html`, `juegos/karts-reversa.js` (nuevo), `server/juegos/karts_reversa_test.ts` (nuevo),
+  `tests/e2e/juegos/e2e-karts.js`, `docs/frontend-standards.md`.
 - Acciones externas: ninguna. Matriz de acceso: no toca datos de alumnos y alumnas.

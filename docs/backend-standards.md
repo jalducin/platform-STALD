@@ -8,27 +8,33 @@
 
 ## 0. Backend actual: Deno Deploy (`server/`)
 
+Organización (cambio `separar-juegos-y-clases`): `server/juegos/` (salas, partidas, jugadores, karts, brigada…),
+`server/clases/` (Inglés y Secundaria: actividades, alumnos, grupos, misiones, revisión, panel, gamificación…) y, en
+`server/`, lo compartido (`main.ts`, sesión, almacén, caché, interruptores, salud, motor de fechas). Cada prueba vive junto
+a su módulo; las que unen las dos áreas quedan en `server/`. Un módulo de juegos no importa uno de clases ni al revés
+(`server/areas_test.ts`).
+
 | Archivo | Rol |
 |---|---|
 | `server/main.ts` | Entrypoint: CORS y rutas `/ingles/data`, `/ingles/actividades…`, `/secundaria/actividades…`, `/data` (historial de Notion, sin consumidores) |
-| `server/secundaria_registro.ts` | Identidad de Secundaria desde `alumnos.json` (marca `secundaria` o clases exclusivas) y caída temporal a Notion (cambio `secundaria-sin-notion`) |
-| `server/actividades.ts` | Rutas de actividades y exámenes sobre el almacén JSON (caché de contenido de 60 s) |
+| `server/clases/secundaria_registro.ts` | Identidad de Secundaria desde `alumnos.json` (marca `secundaria` o clases exclusivas) y caída temporal a Notion (cambio `secundaria-sin-notion`) |
+| `server/clases/actividades.ts` | Rutas de actividades y exámenes sobre el almacén JSON (caché de contenido de 60 s) |
 | `server/cache.ts` | `crearMemo` y `unaALaVez`: cachés en memoria con single-flight (cambio `cache-estabilidad`) |
 | `server/http_cache.ts` | Política de caché HTTP por ruta, `ETag` y 304 (cambio `cache-estabilidad`) |
 | `server/interruptores.ts` | `GET /interruptores`: interruptores públicos del profe (`config/interruptores.json`), con caché de 60 s y falla cerrada (cambio `rpg-privacidad`) |
 | `server/motor.ts` | Lógica pura: selección por alumno e intento, calificación, mejor intento, refuerzo |
 | `server/store.ts` | `GitHubStore` (API de contenidos, escritura con `sha`) y `MemoryStore` (pruebas) |
-| `server/contenido.ts` | `ContenidoStore`: `contenido/**` en un solo paquete, con respaldo en Postgres (cambio `contenido-en-bloque`) |
+| `server/clases/contenido.ts` | `ContenidoStore`: `contenido/**` en un solo paquete, con respaldo en Postgres (cambio `contenido-en-bloque`) |
 | `server/rows.ts` | Extracción de filas de Notion (Secundaria) y filtrado por correo |
 | `server/auth.ts` | Sesión con Supabase Auth: `quienEs`, `GET /config` y `POST /auth/enlace` (cambio `plataforma-login`) |
 | `server/contrasena.ts` | Entrada con contraseña: `POST /auth/preparar`, `/auth/contrasena` y `/auth/restablecer` (cambio `acceso-con-contrasena`) |
-| `server/gamificacion.ts` | Nick de Juegos, perfil y ranking por grupo de Inglés (`/gamificacion/perfil`, `/gamificacion/ranking`) y su moderación (`/profe/nicks`, `/profe/ranking`); ver § «Ranking de Inglés» (cambio `rpg-fase2-ingles`) |
+| `server/clases/gamificacion.ts` | Nick de Juegos, perfil y ranking por grupo de Inglés (`/gamificacion/perfil`, `/gamificacion/ranking`) y su moderación (`/profe/nicks`, `/profe/ranking`); ver § «Ranking de Inglés» (cambio `rpg-fase2-ingles`) |
 | `server/interruptores.ts` | Interruptores del profe en `stald_docs`: se leen en cada petición, apagados por defecto (cambio `rpg-fase2-ingles`) |
 | `server/cache_ranking.ts` | Caché de 60 s del ranking por grupo y semana; la invalidan gamificación y `POST /juegos/nick` |
-| `server/resumen.ts` | `GET /ingles/resumen`: indicadores y mapa de calor del tablero del profe (cambio `ingles-pro`) |
-| `server/panel.ts` | `GET /ingles/panel` y la parte `panel` de `GET /ingles/data?incluir=panel`: panel del profe en una petición (cambio `panel-profe-peticiones`) |
-| `server/semana.ts` | `validarSemana`: revisa una semana completa antes de subirla (errores y avisos) |
-| `server/validar_semana.ts` | CLI del validador: `npx -y deno run --allow-read server/validar_semana.ts <dir-datos> <lunes> [--profe \| --secundaria]` (código 1 si hay errores; 2 si los argumentos no son válidos) |
+| `server/clases/resumen.ts` | `GET /ingles/resumen`: indicadores y mapa de calor del tablero del profe (cambio `ingles-pro`) |
+| `server/clases/panel.ts` | `GET /ingles/panel` y la parte `panel` de `GET /ingles/data?incluir=panel`: panel del profe en una petición (cambio `panel-profe-peticiones`) |
+| `server/clases/semana.ts` | `validarSemana`: revisa una semana completa antes de subirla (errores y avisos) |
+| `server/clases/validar_semana.ts` | CLI del validador: `npx -y deno run --allow-read server/clases/validar_semana.ts <dir-datos> <lunes> [--profe \| --secundaria]` (código 1 si hay errores; 2 si los argumentos no son válidos) |
 
 **Variables:** `NOTION_TOKEN` (opcional desde `secundaria-sin-notion`), `SUPER_ADMIN_EMAIL`, `GITHUB_TOKEN` (token fino, solo Contents del repo
 de datos) y `DATA_REPO`. Sesión: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_KEY` y, opcionales,
@@ -74,7 +80,7 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
 | `/ingles/resumen` | GET (`?grupo=`) | Solo admin: indicadores y mapa de calor de la semana (cambio `ingles-pro`) |
 | `/ingles/panel` | GET (`?grupo=`, `?ocultos=1`) | Solo admin: grupos, alumnos y alumnas sin correos, resumen y «Por revisar» en una respuesta (cambio `panel-profe-peticiones`) |
 
-**Rutas `/juegos/…`** (`server/juegos.ts`, cambio `juegos-plataforma`):
+**Rutas `/juegos/…`** (`server/juegos/juegos.ts`, cambio `juegos-plataforma`):
 
 | Ruta | Método | Respuesta |
 |---|---|---|
@@ -86,13 +92,13 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
 | `/juegos/invitados` | GET | Solo admin: correos, apodos, visitas y puntos de la semana, para análisis |
 | `/juegos/registro` | POST `{ email, nombre, acepto }` (sin sesión) | Cuenta de Juegos sin validar el correo: alta del invitado (`registrarInvitado`) y `{ token_hash, jugador }` (llave de un solo uso de `generarEnlace`, que la página canjea con `verifyOtp`); con `ROWS_FIXTURE`, `{ prueba: true }`. 409 `correo_de_clase` para alumnos, alumnas y admin (entran con su enlace); 400 `correo_invalido`/`apodo_invalido`/`debe_aceptar`; 429 `cupo_lleno`; 503 `auth_no_disponible` (cambio `registro-directo-juegos`) |
 | `/juegos/nick` | POST `{ nick }` | Nick del jugador (2 a 20 letras o números; vacío lo quita) en `juegos/nicks.json`; actualiza su entrada de la semana. Con nick, la identidad trae `nombre` = nick y `nombreReal` (cambio `nick-jugadores`). 400 `nick_invalido` |
-| `/juegos/progreso/<juego>` | GET · PUT `{ v, datos }` | Avance individual de los juegos de Arcade (`plataformas`, `karts`; cambio `juegos-plataformas-karts`; `dragon-run`, cambio `dragon-run-misiones`; `golf`, cambio `golf`; `futbol`, cambio `futbol-estelar`; `brigada`, cambio `brigada-xalli`, forma en `juegos/brigada-motor.js` vía `server/brigada.ts`; `server/progreso.ts`). Cada jugador lee y escribe solo el suyo (id de la sesión; no hay forma de leer el de otra persona, tampoco el admin). GET → `{ juego, v, datos, actualizado }` (`v: 0`, `datos: null` si no hay). PUT con escritura condicional: `v` debe ser la versión guardada (si no, 409 `version_vieja` con `{ v, datos }` actuales) y el `put` usa el sha leído (3 reintentos; 503 `conflicto_escritura`) → `{ ok, v: v + 1, actualizado }`. 400 `juego_sin_progreso`, `json_invalido`, `version_invalida` o `progreso_invalido` (forma exacta por juego, ver docs/data-model.md); 413 `progreso_grande` (> 4096 bytes); 405 otro método; 403 `no_registrado` |
+| `/juegos/progreso/<juego>` | GET · PUT `{ v, datos }` | Avance individual de los juegos de Arcade (`plataformas`, `karts`; cambio `juegos-plataformas-karts`; `dragon-run`, cambio `dragon-run-misiones`; `golf`, cambio `golf`; `futbol`, cambio `futbol-estelar`; `brigada`, cambio `brigada-xalli`, forma en `juegos/brigada-motor.js` vía `server/juegos/brigada.ts`; `server/juegos/progreso.ts`). Cada jugador lee y escribe solo el suyo (id de la sesión; no hay forma de leer el de otra persona, tampoco el admin). GET → `{ juego, v, datos, actualizado }` (`v: 0`, `datos: null` si no hay). PUT con escritura condicional: `v` debe ser la versión guardada (si no, 409 `version_vieja` con `{ v, datos }` actuales) y el `put` usa el sha leído (3 reintentos; 503 `conflicto_escritura`) → `{ ok, v: v + 1, actualizado }`. 400 `juego_sin_progreso`, `json_invalido`, `version_invalida` o `progreso_invalido` (forma exacta por juego, ver docs/data-model.md); 413 `progreso_grande` (> 4096 bytes); 405 otro método; 403 `no_registrado` |
 | `/juegos/jugadores` | GET | Solo admin: `{ semana, jugadores[], pendientes[], cuentasError }`. Jugadores = alumnos, alumnas e invitados con puntos y partidas de la semana; pendientes = cuentas de Supabase Auth (`listarCuentas`, 60 s en memoria) que no terminaron: `sin confirmar` o `sin apodo`. Con `ROWS_FIXTURE`, las cuentas salen de su clave `cuentas` (cambio `jugadores-admin`) |
 
 - **Semana:** de lunes a domingo, hora de CDMX.
 - **Total:** suma del mejor puntaje de cada juego.
 - **Id del jugador:** `admin`, `a-<slug>` (Inglés), `s-<slug>` (Secundaria) o `i-<hash>` (invitado).
-- **Partidas** (`server/salas.ts`, cambio `juegos-partidas`):
+- **Partidas** (`server/juegos/salas.ts`, cambio `juegos-partidas`):
   - **Escrituras que no se guardan** (cambio `errores-latentes`): crear, unirse, empezar y revancha revisan cada
     escritura condicional (3 intentos con el `sha` leído); si no se guardó, responden **503 `conflicto_escritura`**
     (como `respuesta` y `/juegos/progreso`) y no dejan estado a medias. Las páginas lo muestran como «No se pudo
@@ -105,7 +111,7 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
     `karts-salida-y-puntos`): con las dos, la página acota su desfase con el servidor sin el tiempo de procesamiento
     (`juegos/reloj-sala.js`).
   - `POST /juegos/sala/<código>/empezar`: solo el host; fija `inicio` = ahora + 5 s (Karts: + 8 s, para que todos los
-    aparatos tengan abierta la pista antes de la salida; `cuentaRegresiva` en `server/salas.ts`). Relee la sala en cada intento:
+    aparatos tengan abierta la pista antes de la salida; `cuentaRegresiva` en `server/juegos/salas.ts`). Relee la sala en cada intento:
     si otra petición ya la empezó responde esa sala (mismo `inicio`); 404 `sala_no_existe` si ya no existe; 503
     `conflicto_escritura` tras 3 choques (la sala sigue sin `inicio`).
   - `POST /juegos/sala/<código>/respuesta`:
@@ -114,7 +120,7 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
       (si no, 400 `ronda_invalida`); se guarda en `rondasBasta[ronda]` y solo cuenta el primer `basta` de
       cada ronda. Sin `ronda` se acepta el formato anterior `{ palabras, basta }`;
     - `{ final, podio }`: totales hasta 10000;
-    - en carreras de Arcade (`plataformas`, `karts`; `server/carreras.ts`), `{ carrera: { ms, monedas } }`: `ms` entero
+    - en carreras de Arcade (`plataformas`, `karts`; `server/juegos/carreras.ts`), `{ carrera: { ms, monedas } }`: `ms` entero
       entre el mínimo y el límite del juego (plataformas 6 s y 240 s; karts, los de la pista de la sala:
       `Arcade.limitesKarts`, 25 % y 2.5 veces su referencia, ≈ 30 s y 300–350 s; cambio `karts-pistas-grandes`, el
       servidor importa `juegos/karts-pistas.js` y `juegos/arcade.js`; cambio `karts-copa-espacio`: las pistas de sala
@@ -128,7 +134,7 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
       guarda; la página reintenta). Cierre de la carrera (`cierreCarreraSala`; en Karts `KartsCopa.cierreCarrera`,
       cambio `karts-copa-sala-4`): todas reportaron, 45 s tras la primera llegada (`KartsCopa.PLAZO_MS`, cambio `karts-plazo-45`) o el límite + la gracia; un primer
       tiempo después del cierre → 409 `carrera_cerrada`.
-    - copa completa de Karts (cambio `karts-copa-en-sala`, `server/karts_copa.ts`; reglas en `juegos/karts-copa.js`, que
+    - copa completa de Karts (cambio `karts-copa-en-sala`, `server/juegos/karts_copa.ts`; reglas en `juegos/karts-copa.js`, que
       importa el servidor): la sala se crea con `opciones { modo: "copa", copa }` (`copa` ∈ `KartsCopa.COPAS_SALA`: las
       copas de `KartsPistas.COPAS` por `nivel` + `mixta`; cambio `karts-copa-espacio`) (400 `copa_invalida` /
       `modo_invalido`) y cada carrera se reporta con `{ copa: { carrera 0–3, ms, monedas } }` o
@@ -140,8 +146,8 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
       la respuesta y Realtime traen `copa` (fase, carrera, calendario, resultados y tabla). En `POST /juegos/partida`
       de una sala de copa, los puntos se topan con los de la tabla del servidor: por el lugar final en la copa, 4 ×
       `Arcade.puntosLugar` (2000, 1760, 1520…; 0 sin puntos de copa; cambio `karts-salida-y-puntos`).
-    - juegos para salas grandes (cambio `juegos-salas-grandes`; reglas en `server/salas_grandes.ts`, ganchos
-      `// juegos-salas-grandes` en `server/salas.ts`):
+    - juegos para salas grandes (cambio `juegos-salas-grandes`; reglas en `server/juegos/salas_grandes.ts`, ganchos
+      `// juegos-salas-grandes` en `server/juegos/salas.ts`):
       - **Bingo** `{ bingo: true }`: el servidor revisa la figura (`opciones.figura`: `linea`, `esquinas`, `lleno`) del
         cartón del jugador (`cartón(seed, id)`) con los números cantados a su hora (uno cada 4.5 s desde `inicio`, orden
         `orden(seed)`). Válido → guarda `bingo: { t, n }` (solo el primero); falso → 409 `bingo_falso` y suma
@@ -228,9 +234,9 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
       El servidor no simula: cada cliente reproduce los tiros con los motores deterministas de `juegos/`.
     - Golf (cambio `golf`): `{ n, accion: "rendirse" }` o `{ n, accion: "tiro", angulo 0…3599 (décimas de grado),
       fuerza 1…100 }` con enteros; los demás campos se descartan. También responde 409 `partida_terminada` tras un
-      `final` o `podio` (conjunto `FISICA` de `server/salas.ts`). Se juegan 3 hoyos elegidos con la semilla
+      `final` o `podio` (conjunto `FISICA` de `server/juegos/salas.ts`). Se juegan 3 hoyos elegidos con la semilla
       (`Golf.hoyosSala`); el servidor no simula.
-    - Futbolito por equipos (cambio `futbolito-equipos-controles`, `server/futbolito.ts`): el tiro lleva `barra`
+    - Futbolito por equipos (cambio `futbolito-equipos-controles`, `server/juegos/futbolito.ts`): el tiro lleva `barra`
       (entero 0…7; obligatoria en `2v2`, opcional en `1v1`; otro valor → 400 `jugada_invalida`). El servidor reparte
       los asientos igual que `Futbolito.repartir` de `juegos/futbolito-motor.js` (personas por `unido` hasta el cupo y
       bots que completan; preferencias de equipo primero, luego personas alternadas, luego bots; con dos por equipo, el
@@ -239,8 +245,8 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
       Preferencia de equipo: `POST /juegos/sala/<código>/unirse { equipo: 0 | 1 }` (también para quien ya está
       dentro) → `{ ok, codigo, equipo }`; solo en Futbolito `2v2` (si no, 409 `sin_equipos`) y antes de empezar (409
       `ya_empezo`); otro valor → 400 `equipo_invalido`; si ya hay 2 personas que pidieron ese equipo → 409
-      `equipo_lleno`. `server/futbolito_equipos_test.ts` compara el reparto del servidor con el de la página.
-    - Fútbol Estelar en línea (`futbol`, cambio `futbol-en-linea`, `server/futbol_linea.ts`): mesa 1 vs 1 sin bots.
+      `equipo_lleno`. `server/juegos/futbolito_equipos_test.ts` compara el reparto del servidor con el de la página.
+    - Fútbol Estelar en línea (`futbol`, cambio `futbol-en-linea`, `server/juegos/futbol_linea.ts`): mesa 1 vs 1 sin bots.
       Táctica: `POST /juegos/sala/<código>/unirse { tactica }` (también para quien ya está dentro) → `{ ok, codigo,
       tactica }`; formación de la lista y deslizadores enteros 0–100 (los que falten valen 50), si no 400
       `tactica_invalida` (también en otros juegos); tras empezar, 409 `ya_empezo`. Resultado: `POST
@@ -250,7 +256,7 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
       `futbol: { estado: confirmado | disputa | anfitrion | invitado | pendiente, goles, puntos: { <id>: n } }`
       (coinciden → confirmado; difieren → el del anfitrión «en disputa»; solo uno → ese). Puntos como el partido
       rápido (300/120/40 + 60 por gol hasta 6 − 20 por gol recibido; 0–1000).
-    - Futbolito Arena (`futbolito-arena`, cambio `futbolito-arena`, `server/arena.ts`; reglas en
+    - Futbolito Arena (`futbolito-arena`, cambio `futbolito-arena`, `server/juegos/arena.ts`; reglas en
       `juegos/arena-motor.js`, que el servidor importa): opciones al crear `{ formato: "1v1" | "1v2" | "2v2" (por omisión)
       | "3v3", arena: "normal" | "grande" (3v3 siempre grande), goles: "3" | "5" | "7" }` (si no, 400
       `formato_invalido` / `arena_invalida` / `goles_invalidos`); mesa por formato con bots que ceden su lugar. Asiento:
@@ -261,7 +267,7 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
       el inicio + 5 s. La respuesta y `GET` de la sala traen `arena: { estado: confirmado | disputa | anfitrion |
       invitado | pendiente, goles, puntos: { <id>: n } }` (puntos por equipo, como Fútbol Estelar). En el ranking
       (`POST /juegos/partida` con `sala`) los puntos los pone ese resultado (409 `resultado_pendiente` si aún no hay).
-    - Brigada Xalli (`brigada`, cambio `brigada-xalli`, `server/brigada.ts`; reglas en `juegos/brigada-motor.js`, que el
+    - Brigada Xalli (`brigada`, cambio `brigada-xalli`, `server/juegos/brigada.ts`; reglas en `juegos/brigada-motor.js`, que el
       servidor importa): opción al crear `{ mision: "1"…"4" }` ("1" por omisión; si no, 400 `mision_invalida`); mesa
       `{ max: 8, asientos: 4, min: 1 }` (sin bots de 1 a 8 personas; con bots, compañeros IA hasta 4 asientos);
       personaje por asiento como Karts y Axo. Resultado: `POST /respuesta { brigada: { mision, ms, completada,
@@ -271,7 +277,7 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
       confirmado | disputa | anfitrion | invitado | pendiente, mision, completada, puntos, ranking: { <id>: n }, equipo }`
       (ranking = puntos / 20, tope 1000). En el ranking (`POST /juegos/partida` con `sala`) los puntos los pone ese
       resultado (409 `resultado_pendiente` si aún no hay).
-    - Personaje de Karts y Axo (`karts` y `plataformas`, cambio `personaje-en-salas`, `server/personajes.ts`):
+    - Personaje de Karts y Axo (`karts` y `plataformas`, cambio `personaje-en-salas`, `server/juegos/personajes.ts`):
       `POST /juegos/sala/<código>/unirse { personaje }` (también para quien ya está dentro; quien no está entra con él
       si hay lugar, si no 409 `sala_llena`) → `{ ok, codigo, personaje }`. El id se valida contra
       `juegos/personajes.js`, que el servidor importa (misma lista, sin copia); id desconocido o sala de otro juego →
@@ -294,8 +300,8 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
     - Al reproducir, cada cliente valida la jugada con `juegos/cartas.js`. Una jugada inválida se ignora y, al vencer
       los 30 s, el jugador pasa o se retira.
   - Al terminar, `respuesta` acepta `{ final }` de cada jugador y `{ podio }`, que solo guarda el del host.
-  - Juegos de tablero (cambio `juegos-tablero`; `server/tablero.ts` y `server/naval.ts`, ganchos `// juegos-tablero`
-    en `server/salas.ts`). En el catálogo, `damas` ("Damas") y `naval` ("Batalla naval") son de `mente`, y `domino`
+  - Juegos de tablero (cambio `juegos-tablero`; `server/juegos/tablero.ts` y `server/juegos/naval.ts`, ganchos `// juegos-tablero`
+    en `server/juegos/salas.ts`). En el catálogo, `damas` ("Damas") y `naval` ("Batalla naval") son de `mente`, y `domino`
     ("Dominó") y `parchis` ("Parchís") de `clasicos`; los 4 con tope 1000. Sus mesas están en `MESAS`.
     - `validarJugadaTablero` (400 `jugada_invalida` si no cuadra):
       - Damas: `{ n, accion: "mover", ruta: [2..13 casillas 0–31] }` o `{ n, accion: "rendirse" }`;
@@ -345,7 +351,7 @@ Alta de las personas actuales en Supabase Auth: `herramientas/alta-usuarios-auth
 simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.text()` sin importar el `content-type`, y
 `OPTIONS` responde con `Access-Control-Max-Age: 86400`. Al agregar rutas POST, no exijas `application/json`.
 
-**Salas en tiempo real** (`server/realtime.ts`, cambio `salas-realtime`): con `SUPABASE_URL`,
+**Salas en tiempo real** (`server/juegos/realtime.ts`, cambio `salas-realtime`): con `SUPABASE_URL`,
 `SUPABASE_PUBLISHABLE_KEY` y `SUPABASE_SERVICE_KEY` (proyecto Supabase *Portafolio*, compartido con el portafolio):
   - cada sala nace con `canal` (24 hex secretos). Solo se entrega dentro de `rt: { url, key, topic }` en
     `GET /juegos/sala/<código>`, y solo a quien está en la sala (y a quien especta un juego en vivo, en solo escucha:
@@ -375,7 +381,7 @@ simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.te
   - Incidente que lo motivó (2026-10-02): las partidas consultan cada 2.5 s y cada consulta leía varios
     archivos; con varias instancias de Deno se superó el límite y cayeron todas las rutas.
 
-**Contenido en un solo paquete** (`server/contenido.ts`, cambio `contenido-en-bloque`):
+**Contenido en un solo paquete** (`server/clases/contenido.ts`, cambio `contenido-en-bloque`):
   - En producción `contenido/**` se lee del tarball del commit de `main`: 2 consultas por arranque en lugar de una por
     archivo (hasta 682). Cada 60 s, a lo más, revisa el commit con `If-None-Match`; solo baja el paquete si cambió.
   - Si GitHub falla: copia en memoria → respaldo de Postgres (`docs/data-model.md`) → archivo por archivo.
@@ -404,7 +410,7 @@ simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.te
   - El patrón de la ruta del profe incluye el viernes (pronunciación).
 
 **Ordenar y emparejar** (`server/motor.ts`, cambio `ejercicios-ordenar-emparejar`):
-  - `publicQuestion(e, semilla)`: `server/actividades.ts` pasa `"<id>|<slug o admin>|<intento>"`. `ordenar` publica
+  - `publicQuestion(e, semilla)`: `server/clases/actividades.ts` pasa `"<id>|<slug o admin>|<intento>"`. `ordenar` publica
     `fichas` (`palabras` + `distractores`) y `emparejar` publica `izquierda` en orden y `derecha` barajada. Ambas se
     barajan con `mulberry32(hashSeed(semilla|id))` y nunca quedan en el orden correcto (si coincide, se rota una
     posición). Nunca salen `palabras`, `distractores`, `aceptadas` ni `pares`.
@@ -418,7 +424,7 @@ simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.te
     - `ordenar`: al menos 2 `palabras`, sin fichas repetidas entre `palabras` y `distractores`;
     - `emparejar`: de 3 a 6 pares de 2 textos, sin textos repetidos en un mismo lado.
 
-**Ruta `/ingles/profe/actividades[/<id>]`** (`handleProfe` en `server/actividades.ts`, cambio `ruta-profe`):
+**Ruta `/ingles/profe/actividades[/<id>]`** (`handleProfe` en `server/clases/actividades.ts`, cambio `ruta-profe`):
   - solo admin (si no, 403); atiende al admin como el alumno "Profe" (estado, intentos, corrección y guardado);
   - usa el ámbito `AMBITO_PROFE` (`contenido/profe/`); el listado agrega `plan` (`null` sin `plan.json`);
   - `semana` y `semanaSiguiente` son siempre las del grupo (cambios `profe-semanas-del-grupo` y
@@ -431,15 +437,15 @@ simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.te
     `resultadosDe` excluye: el profe nunca cuenta como alumno en las vistas del grupo;
   - `handleActividades`, `loadItem`, `visibleItems` y `validarSemana` reciben el ámbito (por defecto
     `AMBITO_CLASE`). El grupo nunca ve los elementos del profe, ni en su lista ni por id.
-  - Validar una semana del profe: `deno run --allow-read server/validar_semana.ts <datos> <lunes> --profe`
+  - Validar una semana del profe: `deno run --allow-read server/clases/validar_semana.ts <datos> <lunes> --profe`
     (patrón lun actividad, mié examen, jue actividad, sáb examen).
-  - Validar una semana de Secundaria: `deno run --allow-read server/validar_semana.ts <datos> <lunes> --secundaria`
+  - Validar una semana de Secundaria: `deno run --allow-read server/clases/validar_semana.ts <datos> <lunes> --secundaria`
     (`contenido/secundaria/`, sin patrón de días; cambio `secundaria-mis-clases`). `meta` deja pasar `materia`.
   - Adelantar en Secundaria (cambio `secundaria-adelantar`): `meta` deja pasar `dia` (día del horario; formato en
     docs/data-model.md) y `visibleItems` lista también las clases de semanas futuras que ya abrieron
     (`disponibleDesde` ≤ hoy), como la ruta del profe. El grupo de Inglés sigue viendo solo semanas iniciadas.
 
-**Postgres de Inglés** (`server/db.ts`, `server/grupos.ts`, cambio `ingles-grupos`):
+**Postgres de Inglés** (`server/db.ts`, `server/clases/grupos.ts`, cambio `ingles-grupos`):
   - `createDb({ url, key, prefijo })` es un cliente PostgREST hecho con `fetch`:
     - operaciones `select`, `insert`, `upsert`, `update` y `remove`;
     - límite de 5 s por petición;
@@ -470,7 +476,7 @@ simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.te
       bandera no viaja en `/ingles/actividades` ni la leen `/ingles/data` o `/perfil`.
     - Sin base migrada responden 503 `sin_base` (salvo `/baja` y `/reactivar`, que solo escriben `alumnos.json`).
     - `POST /ingles/grupos/baja { email }` y `POST /ingles/grupos/reactivar { email }` (cambio `ingles-baja-alumno`,
-      `handleBajaIngles` en `server/alumnos.ts`): ponen o quitan `baja: "AAAA-MM-DD"` (hoy en CDMX) en su entrada de
+      `handleBajaIngles` en `server/clases/alumnos.ts`): ponen o quitan `baja: "AAAA-MM-DD"` (hoy en CDMX) en su entrada de
       `alumnos.json`. Responden `{ ok, alumno: { email, nombre, alta, …, baja? } }`; si ya estaba así,
       `{ ok, sinCambio: true, alumno }` sin escribir. Errores: 403 `solo_admin`, 400 `json_invalido`, 404 `not_found`
       (correo fuera del registro), 503 `conflicto_escritura`. No borran resultados, avance, borradores ni
@@ -481,7 +487,7 @@ simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.te
     - devuelve `grupo { id, nombre, nivel, horario, meet_url, color }`.
   - En la vista de admin, cada elemento trae `grupos` cuando su semana los declara.
 
-**Tablero del profe, racha y prórroga** (`server/resumen.ts`, cambio `ingles-pro`):
+**Tablero del profe, racha y prórroga** (`server/clases/resumen.ts`, cambio `ingles-pro`):
   - `GET /ingles/resumen?grupo=<id>` (solo admin; si no, 403 `solo_admin`) →
     `{ hoy, grupo, semana: { id, titulo }, columnas, filas, kpis, ocultos, avisos }`:
     - `columnas`: elementos con entrega de la semana actual (`{ id, tipo, titulo, disponibleDesde, fechaLimite }`);
@@ -502,7 +508,7 @@ simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.te
       un reintento y, si falla, queda fuera de `columnas` y de `kpis` con `avisos: ["resultados_incompletos"]`; si
       fallan los grupos, sale sin filtrar con `avisos: ["grupos_no_disponibles"]`. `avisos` siempre viene (vacío si
       todo se leyó).
-**Panel del profe en una petición** (`server/panel.ts`, cambio `panel-profe-peticiones`):
+**Panel del profe en una petición** (`server/clases/panel.ts`, cambio `panel-profe-peticiones`):
   - `GET /ingles/panel[?grupo=<id>][&ocultos=1]` (solo admin; 403 `solo_admin` a cualquier otra persona, 401 sin
     sesión) → `{ grupos, alumnos, resumen, entregas, fallas }`, leído en paralelo con los mismos manejadores de las
     rutas sueltas (filtros, ocultos y bajas idénticos):
@@ -526,7 +532,7 @@ simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.te
     403 `solo_admin`, 400 `alumno_invalido` / `fecha_invalida` (formato o antes de `disponibleDesde`), 404, 503
     `conflicto_escritura`. La lista del admin trae `prorrogas` por elemento.
 
-**Rutas `/ingles/alumnos`** (`server/alumnos.ts`, cambio `alta-alumnos`), solo admin (si no, 403):
+**Rutas `/ingles/alumnos`** (`server/clases/alumnos.ts`, cambio `alta-alumnos`), solo admin (si no, 403):
   - `GET /ingles/alumnos` → `{ alumnos: [{ nombre, emails, origen: "registro", alta, inicio?, baja? }] }`: solo el registro
     (`handleAlumnos` recibe `filas: () => Promise.resolve([])`; Inglés ya no lee Notion);
   - alta nueva: `inicio` es el lunes siguiente en CDMX (`lunesDeInicio`). `GET /ingles/actividades` omite, para esa
@@ -549,7 +555,7 @@ simple, sin verificación previa). El servidor lee JSON con `req.json()`/`req.te
   el portal. Un invitado registrado (`juegos/invitados.json`) llega con `invitado: true` y solo Juegos.
 - Mismas reglas que `/ingles/data` y `/secundaria/actividades`; sin filas ni correos ajenos.
 
-**Identidad de Secundaria** (cambio `secundaria-sin-notion`, `server/secundaria_registro.ts`):
+**Identidad de Secundaria** (cambio `secundaria-sin-notion`, `server/clases/secundaria_registro.ts`):
 - `filasSecundaria()` en `server/main.ts` la usan `/perfil`, `/secundaria/actividades`, Juegos, `/juegos/registro` y
   `/auth/*`. Filas del registro completo (`leerRegistro`, con bajas) con `secundaria: true` o con su slug en `alumnos`
   de algún elemento visible de Secundaria (`visibleItems(…, AMBITO_SECUNDARIA)`). Slug: `slugSecundaria`; si no, el
@@ -575,7 +581,7 @@ escribía quedan como historial.
 **Cargar una semana nueva:** skill `nueva-semana-ingles` (`ai-specs/skills/`). Se prepara el fin de
 semana anterior, se valida con la CLI y se sube al repo de datos. Aparece sola su lunes.
 
-### Misiones principales (cambio `rpg-fase2-misiones`, `server/misiones.ts`)
+### Misiones principales (cambio `rpg-fase2-misiones`, `server/clases/misiones.ts`)
 
 Formatos en [data-model.md](data-model.md) § «Misiones principales». Identidad por `personaMision` (`server/main.ts`):
 admin, alumna de Secundaria, alumno activo de Inglés (con su grupo), de baja de Inglés o sin acceso. Matriz completa en
@@ -592,7 +598,7 @@ admin, alumna de Secundaria, alumno activo de Inglés (con su grupo), de baja de
 | `POST /profe/entregas/<id>/<slug>/borrar`, `POST /profe/entregas/persona/<slug>/borrar` | admin | borran el texto y conservan la evaluación (la XP no cambia) |
 | `POST /practica/comprobar` `{ itemId o misionId, practicaId, respuesta }` | con sesión | `{ correcta, pista }`; clases solo de Secundaria; misiones visibles para la persona (también de Inglés); 404 si no le es visible; 403 baja o sin acceso |
 
-#### Revisión del profe (cambio `revision-profe`, `server/revision.ts`)
+#### Revisión del profe (cambio `revision-profe`, `server/clases/revision.ts`)
 
 | Ruta | Quién | Respuesta |
 |---|---|---|
@@ -709,7 +715,7 @@ Además, un correo de alumna asignada (sin escribirlo en el reporte: usar "alumn
 
 ## Mesas de las partidas (cambio `mesas-con-bots`)
 
-Cada juego de sala declara su mesa en `MESAS` de `server/salas.ts`, que debe ser igual a `juegos/mesas.js`:
+Cada juego de sala declara su mesa en `MESAS` de `server/juegos/salas.ts`, que debe ser igual a `juegos/mesas.js`:
 
 - `max`: cupo de personas; al llenarse, `sala_llena`.
 - `asientos`: lugares que se completan con bots; cada persona que entra quita un bot.
@@ -729,14 +735,14 @@ Mesa por formato (cambio `futbolito-equipos-controles`): un renglón puede traer
 asientos, min } }`; `mesaDe(juego, opciones)` (servidor) y `Mesas.de(juego, opciones)` (página) la aplican, y
 `enMesa`, `botsEnMesa` y `textoMesa` reciben las `opciones` de la sala. Futbolito `2v2` → `{ max: 4, asientos: 4,
 min: 2 }` (con bots, 1 persona + 3 bots, 2 + 2…; sin bots, 2 a 4 personas: 1 vs 1, 2 vs 1 o 2 vs 2).
-`server/mesas_test.ts` comprueba que las dos tablas sean iguales. **Todo juego de sala nuevo agrega su renglón en los
+`server/juegos/mesas_test.ts` comprueba que las dos tablas sean iguales. **Todo juego de sala nuevo agrega su renglón en los
 dos archivos.**
 
 ## Clásicos rápidos en sala (cambio `clasicos-rapidos`)
 
-`server/clasicos_rapidos.ts` reúne lo de servidor de Gato (`gato`), Conecta 4 (`conecta4`), Piedra, papel o tijera
-(`ppt`), Ahorcado en inglés (`ahorcado`) y Serpientes y escaleras (`serpientes`); `server/salas.ts` y
-`server/juegos.ts` solo tienen ganchos marcados con `// clasicos-rapidos`.
+`server/juegos/clasicos_rapidos.ts` reúne lo de servidor de Gato (`gato`), Conecta 4 (`conecta4`), Piedra, papel o tijera
+(`ppt`), Ahorcado en inglés (`ahorcado`) y Serpientes y escaleras (`serpientes`); `server/juegos/salas.ts` y
+`server/juegos/juegos.ts` solo tienen ganchos marcados con `// clasicos-rapidos`.
 
 - Jugadas (`validarJugadaClasicos`; además de `n`, cualquier otro campo se descarta; si no, 400 `jugada_invalida`):
   - `gato`: `{ n, accion: "marcar", casilla: 0–8 }`;
@@ -752,7 +758,7 @@ dos archivos.**
 - Mesas (tabla `MESAS`): `gato` y `conecta4` `{ max: 2, asientos: 2, min: 2 }`, `ppt` `{ max: 8, asientos: 4, min: 2 }`,
   `ahorcado` `{ max: 8, min: 1 }` y `serpientes` `{ max: 4, asientos: 4, min: 2 }`.
 - El servidor no reproduce la partida: valida forma y turno. Las reglas viven en `juegos/clasicos-rapidos.js` y las
-  prueba `server/clasicos_rapidos_motor_test.ts`; el servidor, `server/clasicos_rapidos_test.ts`.
+  prueba `server/juegos/clasicos_rapidos_motor_test.ts`; el servidor, `server/juegos/clasicos_rapidos_test.ts`.
 ## Línea del tiempo en sala (cambio `cultura-conocimiento`)
 
 - `cultura-linea` está en `JUEGOS_PARTIDA` y en `MESAS` como `{ max: 30, min: 1 }` (sin `asientos`: los bots se suman
@@ -766,7 +772,7 @@ dos archivos.**
   - `ms` se recorta a 60,000 y `puntos` a `20 × aciertos + (correcta ? 80 : 0)` (máximo 200).
   - Solo cuenta la primera respuesta de cada línea. Los demás juegos de preguntas no cambian (10 preguntas, sin
     `aciertos`).
-- Pruebas: `server/linea_tiempo_test.ts` (sala y funciones puras) y `server/cultura_datos_test.ts` (contenido).
+- Pruebas: `server/juegos/linea_tiempo_test.ts` (sala y funciones puras) y `server/juegos/cultura_datos_test.ts` (contenido).
 
 ## Ranking de Inglés (cambio `rpg-fase2-ingles`)
 
@@ -787,6 +793,6 @@ dos archivos.**
   `nick_cambio` si cambió en Juegos), `POST /profe/nicks/rechazar { alumno, nick, motivo }` (1–200 caracteres) y
   `POST /profe/ranking { ranking? , grupo?, apagado? }`. Toda escritura invalida la caché del ranking.
 - **Misiones en Inglés** (cambio `rpg-ingles-hero-card`): `/ingles/actividades` agrega `misiones: true` si la persona
-  tiene misiones visibles (`hayMisionesVisibles` de `server/misiones.ts`), y el ranking suma 20 puntos por paso con
+  tiene misiones visibles (`hayMisionesVisibles` de `server/clases/misiones.ts`), y el ranking suma 20 puntos por paso con
   `pasosEntregados(store, "ingles", slug)`.
 

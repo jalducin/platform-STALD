@@ -1,5 +1,5 @@
 // Netcode de «⚽ Futbolito Arena» en vivo (openspec: futbolito-arena, design.md §7). Sin DOM: lo usan
-// juegos/futbolito-arena.html y las pruebas de Deno (server/arena_red_test.ts). Depende de juegos/arena-motor.js
+// juegos/futbolito-arena.html y las pruebas de Deno (server/juegos/arena_red_test.ts). Depende de juegos/arena-motor.js
 // (ArenaMotor) y de juegos/en-vivo.js (EnVivo.interpolador).
 //   - El anfitrión (quien creó la sala) simula a 60 Hz con su entrada, la de cada invitado y la IA (bots y quien se
 //     desconecta), y manda una foto cuantizada (`fa:foto`) a 15 Hz.

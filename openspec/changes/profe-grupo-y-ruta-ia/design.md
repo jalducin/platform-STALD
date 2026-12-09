@@ -1,9 +1,9 @@
 ## Contexto
 
-`listarActividades` (`server/actividades.ts`) arma la lista del profe con su ámbito (`AMBITO_PROFE`) más lo del grupo
+`listarActividades` (`server/clases/actividades.ts`) arma la lista del profe con su ámbito (`AMBITO_PROFE`) más lo del grupo
 (`itemsDelGrupo` + `paraProfe`). La semana sale de `visibleItems(store, hoy, ámbito)`; desde
-`profe-semanas-del-grupo` cae a la del grupo solo si el ámbito del profe no tiene semanas. `ingles/profe.js` pinta
-«Esta semana» con `renderWeekCard(act)` (`ingles/comun.js`), que filtra `act.items` por `act.semana.ids` y agrega
+`profe-semanas-del-grupo` cae a la del grupo solo si el ámbito del profe no tiene semanas. `clases/ingles/profe.js` pinta
+«Esta semana» con `renderWeekCard(act)` (`clases/ingles/comun.js`), que filtra `act.items` por `act.semana.ids` y agrega
 «⏩ Adelanta» (`semanaSiguiente`) y «📌 Para ponerte al día».
 
 ## Decisiones

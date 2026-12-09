@@ -15,9 +15,9 @@
 ## Resultados de pruebas
 
 - Unitarias (Deno): 688 pasaron, 0 fallaron, 6 omitidas (las omitidas son las de siempre). Nuevas en
-  `server/karts_reinos_test.ts` (7) y generalizadas en `karts_pistas_test.ts` y `karts_copa_test.ts`.
+  `server/juegos/karts_reinos_test.ts` (7) y generalizadas en `karts_pistas_test.ts` y `karts_copa_test.ts`.
 - `deno lint` sin avisos; `deno check` correcto.
-- Calidad: 0 avisos en `juegos/karts-reinos.js` y `server/karts_reinos_test.ts`; `karts.html`, `juegos/app/arcade.js`,
+- Calidad: 0 avisos en `juegos/karts-reinos.js` y `server/juegos/karts_reinos_test.ts`; `karts.html`, `juegos/app/arcade.js`,
   `juegos/app/salas.js`, `karts-pistas.js` y `karts-copa.js` con los mismos avisos que en `main` (22 en el conjunto,
   antes y después). Sin avisos nuevos.
 - E2E (tras fusionar `origin/main` con Futbolito Arena):

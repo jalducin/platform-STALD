@@ -1,12 +1,12 @@
 // 📜 Línea del tiempo (openspec: cultura-conocimiento): ordenar sucesos del más antiguo al más reciente.
 // Script clásico cargado antes de los scripts de juegos/app/ (el código de juegos.html).
-// - `globalThis.LineaTiempo`: funciones puras (sin DOM), también usadas por server/linea_tiempo_test.ts.
+// - `globalThis.LineaTiempo`: funciones puras (sin DOM), también usadas por server/juegos/linea_tiempo_test.ts.
 // - Pantallas (`elegirLineaTiempo`, `jugarLineaTiempo`, `pintarLineaSala`): usan los helpers globales de juegos/app/
 //   (marco, reloj, terminar, datos, barajar, escapeHtml, rngDe, sala, pintarFinalSala…), que se resuelven al llamarlas.
 (function (g) {
   'use strict';
 
-  // Igual que TEMAS_LINEA en server/salas.ts; los 4 últimos son los temas de cultura.json (linea.temas).
+  // Igual que TEMAS_LINEA en server/juegos/salas.ts; los 4 últimos son los temas de cultura.json (linea.temas).
   const TEMAS = [
     { id: 'todos', titulo: 'Todos los temas', emoji: '🌈' },
     { id: 'historia-mexico', titulo: 'Historia de México', emoji: '🇲🇽' },

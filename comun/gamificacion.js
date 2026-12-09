@@ -2,7 +2,7 @@
 // insignias, mundos, retos diarios y actividad reciente, calculados en el cliente con lo que ya devuelve el servidor
 // (`/secundaria/actividades`, y en el futuro `/ingles/actividades`). Nada de esto se guarda.
 // Reglas (fuente única: docs/frontend-standards.md § «Gamificación»). Script clásico: expone `globalThis.Gamificacion`;
-// lo cargan las páginas con <script> y server/gamificacion_test.ts con import.
+// lo cargan las páginas con <script> y server/clases/gamificacion_test.ts con import.
 (function (g) {
   'use strict';
 
@@ -251,7 +251,7 @@
 
   // ======================================================================================================
   // Fase 2a — misiones principales (openspec: rpg-fase2-misiones). TODO lo de abajo es aditivo: no cambia ninguna
-  // función de arriba (la fórmula de la Fase 1 la fijan los 10 casos de server/gamificacion_regresion_test.ts).
+  // función de arriba (la fórmula de la Fase 1 la fijan los 10 casos de server/clases/gamificacion_regresion_test.ts).
   // ======================================================================================================
 
   // ---------- XP de la misión principal ----------

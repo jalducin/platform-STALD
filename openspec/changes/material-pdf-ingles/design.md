@@ -13,16 +13,16 @@ para alumnos, alumnas y el profe con una URL estable; una actividad que guíe el
 
 ## Decisions
 
-- **Dónde vive el PDF: en el repo público** (`ingles/material/`). Es material didáctico sin datos personales y
+- **Dónde vive el PDF: en el repo público** (`clases/ingles/material/`). Es material didáctico sin datos personales y
   Pages lo sirve como `application/pdf` sin código nuevo. Alternativa descartada: servirlo desde Deno leyendo el repo
   privado (más código y sin beneficio, porque no hay nada que proteger).
-- **Fuente HTML + CSS en `herramientas/material-ingles/`**, junto al generador, igual que los otros generadores del
-  repo (`herramientas/generar-futbol.ts`). Así el PDF se puede corregir y regenerar con un comando.
+- **Fuente HTML + CSS en `herramientas/clases/material-ingles/`**, junto al generador, igual que los otros generadores del
+  repo (`herramientas/juegos/generar-futbol.ts`). Así el PDF se puede corregir y regenerar con un comando.
 - **Impresión con Chrome sin interfaz** (`--print-to-pdf --no-pdf-header-footer`). El pie con «Página N de M» sale de
   las cajas de margen de `@page` (Chrome ≥ 131). El generador busca primero `chrome-headless-shell` de Playwright,
   porque en Windows `chrome.exe --headless` se quedaba colgado; se puede forzar otra ruta con `CHROME`.
 - **Sin internet:** fuentes del sistema (Segoe UI / Arial, Segoe UI Emoji) e ilustración en SVG en línea. La prueba
-  `server/material_pdf_test.ts` lo vigila.
+  `server/clases/material_pdf_test.ts` lo vigila.
 - **Escala de grises:** cada tiempo tiene color, símbolo (● presente, ◄ pasado, ► futuro) y tipo de línea (continua,
   punteada, doble), para que se distinga impreso en blanco y negro.
 - **Saltos de página:** tablas, cajas y cada bloque de ejercicios con `break-inside: avoid`; títulos con

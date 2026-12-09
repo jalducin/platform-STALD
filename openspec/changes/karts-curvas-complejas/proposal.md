@@ -41,9 +41,9 @@ y nada en las pruebas mide la «complejidad» de un trazado.
 
 ## Impact
 
-- Superficies: `juegos.html` (Karts dentro de Juegos), servidor Deno (`server/progreso.ts` valida la forma nueva;
-  `server/carreras.ts` sin cambios: límites derivados). Sin cambios en Postgres, Realtime, Auth, repo de datos ni Notion.
+- Superficies: `juegos.html` (Karts dentro de Juegos), servidor Deno (`server/juegos/progreso.ts` valida la forma nueva;
+  `server/juegos/carreras.ts` sin cambios: límites derivados). Sin cambios en Postgres, Realtime, Auth, repo de datos ni Notion.
 - Archivos: `juegos/karts-pistas.js` (trazados, mecánicas, `trazado`, `complejidad`), `juegos/karts.html` (migración
-  y texto del récord «trazado anterior», marcado `// karts-curvas-complejas`), `server/progreso.ts`, pruebas de Deno
+  y texto del récord «trazado anterior», marcado `// karts-curvas-complejas`), `server/juegos/progreso.ts`, pruebas de Deno
   y E2E, docs.
 - Acciones externas: ninguna (Deno Deploy y Pages publican con el merge a `main`).

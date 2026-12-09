@@ -36,7 +36,7 @@ Tras la Fase 2 del RPG (2026-10-22), cuatro E2E fallaban en `main` y el tablero 
   texto y el estilo; las fórmulas siguen igual.
 
 - **«Lo siguiente →» sin desbordar** (`.sec-siguiente`): a 360 px y con un título largo, el botón medía 403 px en un
-  contenedor de 326. Se arregla para todas las vistas en `ingles/ingles.css`; #239 solo lo había corregido bajo
+  contenedor de 326. Se arregla para todas las vistas en `clases/ingles/ingles.css`; #239 solo lo había corregido bajo
   `.vista-admin`.
 - **Tras la revisión:** `olvidar()` ya no borra el último valor de los interruptores, y «🎓 Inglés A1» aparece también
   en las guías de material.
@@ -59,8 +59,8 @@ Tras la Fase 2 del RPG (2026-10-22), cuatro E2E fallaban en `main` y el tablero 
 - Estáticos:
   - `comun/auth.js?v=9` y `comun/interruptores.js?v=2`;
   - `ingles.html` (`#login`/`#app` y `?v=`);
-  - `ingles/alumno.js?v=5`, `ingles/secundaria-inicio.js?v=12`, `ingles/secundaria-clase.js?v=12` y
-    `ingles/secundaria.css?v=11`;
+  - `clases/ingles/alumno.js?v=5`, `clases/secundaria/secundaria-inicio.js?v=12`, `clases/secundaria/secundaria-clase.js?v=12` y
+    `clases/secundaria/secundaria.css?v=11`;
   - `index.html`, `juegos.html`, `privacidad.html` y `consentimiento.html` (`?v=`).
 - Pruebas:
   - E2E: `correr.sh`, el fixture `tests/fixtures/datos/contenido/profe/` y `resultados/profe-e2e-act-2026-09-28/`,

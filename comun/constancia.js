@@ -1,5 +1,5 @@
 // Puntos de constancia y orden del ranking por grupo de Inglés (openspec: rpg-fase2-ingles). Funciones puras, sin DOM
-// ni peticiones: las usan el servidor (server/gamificacion.ts, con import) y la página (ingles.html, con <script>).
+// ni peticiones: las usan el servidor (server/clases/gamificacion.ts, con import) y la página (ingles.html, con <script>).
 // Premian el esfuerzo, no la calificación: 10 por actividad enviada a tiempo, 5 por enviada tarde y 20 por paso de
 // misión entregado, contados por la fecha de envío dentro de la semana (lunes a domingo, hora de la Ciudad de México).
 // Script clásico: expone `globalThis.Constancia`.

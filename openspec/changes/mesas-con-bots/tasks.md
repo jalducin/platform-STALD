@@ -4,12 +4,12 @@
 
 ## 1. Implementación
 
-- [x] 1.1 `MESAS`, `cupo` y `enMesa` en `server/salas.ts`; `juegos/mesas.js`
+- [x] 1.1 `MESAS`, `cupo` y `enMesa` en `server/juegos/salas.ts`; `juegos/mesas.js`
 - [x] 1.2 `participantes()`, texto de la mesa y repintado de la sala de espera en `juegos.html`
 
 ## 2. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 2.1 `server/mesas_test.ts` (las tablas coinciden y se cumple la regla de asientos)
+- [x] 2.1 `server/juegos/mesas_test.ts` (las tablas coinciden y se cumple la regla de asientos)
 
 ## 3. Ejecutar pruebas y verificar estado (OBLIGATORIO)
 

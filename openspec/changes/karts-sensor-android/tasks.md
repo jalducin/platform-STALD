@@ -13,7 +13,7 @@
 
 ## 2. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 2.1 `tests/e2e/e2e-karts.js`: contextos táctiles con `accelerometer` y `gyroscope` concedidos.
+- [x] 2.1 `tests/e2e/juegos/e2e-karts.js`: contextos táctiles con `accelerometer` y `gyroscope` concedidos.
 - [x] 2.2 `probarSensorPermiso` (y `KARTS_SOLO=sensor`): nativo permitido, nativo sin conceder, `granted`, ausente,
   `denied`, rechazo y ausente sin lecturas; control usable en cada uno y una llamada con activación de usuario.
 - [x] 2.3 `probarSensorEnSala`: sala sin toque con `requestPermission` que rechaza → sigue el sensor, ⚙️ ofrece

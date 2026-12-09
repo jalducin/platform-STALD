@@ -6,13 +6,13 @@
 
 ## Hallazgo confirmado
 
-`estadoItem` (`server/motor.ts`) deja un meet sin reto «disponible» para siempre, y `renderProfe` (`ingles/profe.js`)
-armaba `pendientes`, `urgentes`, `futuras` y `hechosPlan` sin excluirlos; `ingles/profe-rpg.js` los tomaba como misión,
+`estadoItem` (`server/motor.ts`) deja un meet sin reto «disponible» para siempre, y `renderProfe` (`clases/ingles/profe.js`)
+armaba `pendientes`, `urgentes`, `futuras` y `hechosPlan` sin excluirlos; `clases/ingles/profe-rpg.js` los tomaba como misión,
 reto y clase de mundo. En el fixture, «Pendiente ahora (5)» listaba el meet del 1 nov y «Ruta del mes» decía 5/17
 (15 reales + 2 meets). Corrección: `ProfeHorario.sinMeets` y `ProfeHorario.planSinMeets` (mismo `esMeet`).
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/profe_horario_test.ts` (rojo primero: 12 pasaron, 1 falló; luego 13 pasaron)
+- `npx -y deno test -A server/clases/profe_horario_test.ts` (rojo primero: 12 pasaron, 1 falló; luego 13 pasaron)
 - `bash tests/e2e/correr.sh --datos <copia del repo de datos> --puerto-api 9471 --puerto-web 9472 profe-horario`
   (rojo primero: 308 PASS, 12 FAIL en los 2 pasos nuevos × 6 tamaños; luego 320 PASS, 0 FAIL)
 - `bash tests/e2e/correr.sh --datos <copia> --puerto-api 9471 --puerto-web 9472 ruta-profe profe-diseno ingles-diseno-profe profe-horario navegacion-dispositivos`

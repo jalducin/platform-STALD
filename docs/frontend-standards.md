@@ -7,7 +7,7 @@ Aplica a `index.html` (portal), `ingles.html`, `secundaria.html` y cualquier pá
 - Cada página es **un solo archivo HTML autocontenido** en la raíz del repo: CSS en `<style>`, JS en
   `<script>`. Sin build, sin frameworks y sin dependencias de CDN salvo que un cambio lo justifique en su `design.md`.
   - **Excepción (`ingles.html`, cambio `ingles-pro`):** es un shell que enlaza `estilos/stald.css` (sistema de diseño
-    compartido), `ingles/ingles.css` y scripts en `ingles/*.js`. Ver "Inglés pro" al final.
+    compartido), `clases/ingles/ingles.css` y scripts en `clases/ingles/*.js` (y `clases/secundaria/*.js`). Ver "Inglés pro" al final.
   - **Excepción (`juegos.html`, cambio `organizar-codigo`):** también es un shell: estilos en `juegos/app/juegos.css` y
     código en scripts clásicos de `juegos/app/`. Ver [Estructura de juegos/app/](#estructura-de-juegosapp-cambio-organizar-codigo).
 - Una página = una ruta del backend. La URL del backend va en una constante al inicio del script
@@ -109,7 +109,7 @@ Cada página debe manejar y mostrar de forma explícita:
     el servidor); sin reconocimiento, autoevaluación;
   - privacidad: el reconocimiento de Chrome/Edge manda el audio a su proveedor para transcribirlo; la plataforma no
     guarda audio, solo el texto reconocido como respuesta.
-- Fichas y pares en `ingles.html` (`ingles/reproductor.js`, cambio `ejercicios-ordenar-emparejar`):
+- Fichas y pares en `ingles.html` (`clases/ingles/reproductor.js`, cambio `ejercicios-ordenar-emparejar`):
   - `ordenar`:
     - fichas `<button class="ficha" data-action="ficha">` en `.ord-banco`; al tocarla pasa a `.ord-linea` y al
       tocarla ahí regresa a su lugar; «⌫ Borrar» las regresa todas;
@@ -178,10 +178,10 @@ Cada página debe manejar y mostrar de forma explícita:
     cargador de `juegos.html` (`ARCHIVOS_JUEGO`) cargan **antes** de `juegos/arcade.js`. Cada pista lleva trazado, física, colores, `tema` (cielo
     de 360°), `decor` (adornos al azar), `fijos` (adornos por tramo), `desc` y `mecanicas` (zonas deterministas:
     `turbo`, `salto`, `cenote`, `lodo`, `trajinera`). `Arcade.PISTAS` son las de sala (`sala: true`; las 8 desde
-    `juegos-en-vivo`; `MAPAS_SALA` de `server/carreras.ts` sale de ellas desde `karts-copa-reinos`); `Arcade.pistaPorId` encuentra todas. Copas en
+    `juegos-en-vivo`; `MAPAS_SALA` de `server/juegos/carreras.ts` sale de ellas desde `karts-copa-reinos`); `Arcade.pistaPorId` encuentra todas. Copas en
     `KartsPistas.COPAS` (Copa Fiesta, Copa Mesoamericana y, desde `karts-copa-reinos`, Copa Reinos Antiguos); `copaEnCurso.copa` dice cuál va en curso (sin id =
     Copa Fiesta). Agregar una pista = un objeto en `karts-pistas.js` + sus dibujos en `karts.html`; las pruebas de
-    datos (`server/karts_pistas_test.ts`) revisan que sea cerrada, manejable y con su minimapa. Cambio
+    datos (`server/juegos/karts_pistas_test.ts`) revisan que sea cerrada, manejable y con su minimapa. Cambio
     `karts-pistas-grandes`: vueltas ≈ 3 veces más largas (2.9–3.0×, radio mínimo ≥ el de antes, caja ≤ 12.6 M px),
     `vueltas` por pista (`Arcade.vueltasDe`, 3 en las 16 desde `karts-3-vueltas`; nunca `Arcade.VUELTAS` directo), cajas, monedas, lava y
     escenario proporcionales a la vuelta, escenario agrupado en celdas de 512 px (`decorCerca`) y gancho de prueba
@@ -220,7 +220,7 @@ Cada página debe manejar y mostrar de forma explícita:
     Reinos Antiguos llevan `trazado: 3` y trazados con espiral doble, sacacorchos, laberintos de giros de 90°,
     chicanas, horquillas y curvas que se cierran (no hay ocho con cruce: el motor es de un solo plano). La
     complejidad es medible con `KartsPistas.complejidad(M)` / `curvasTrazado(M)` (giro total, curvas > 120°,
-    espirales, sacacorchos, laberinto, chicanas, horquillas); `server/karts_curvas_test.ts` exige un mínimo por pista.
+    espirales, sacacorchos, laberinto, chicanas, horquillas); `server/juegos/karts_curvas_test.ts` exige un mínimo por pista.
     Un interior largo que se enrolla (espiral) se parte en tramos seguidos para que, dentro del corredor, solo se
     dibujen los muros de ese tramo (60 fps). Entre muros, los bots miran más cerca (como en el espacio). Récords del
     trazado anterior en `recordsV2` (ver `docs/data-model.md`). Ganchos de prueba: `estado().bots` (vuelta, muestra y
@@ -248,7 +248,7 @@ Cada página debe manejar y mostrar de forma explícita:
     `juegos/billar.html` en el mismo iframe de Arcade, **sin avance guardado** (`SIN_AVANCE` en `juegos/app/arcade.js`: no
     piden `/juegos/progreso`). Motores sin DOM y deterministas: `juegos/fisica.js` (`senCos`, `atan2Dec` solo con
     `+ − * /` y `Math.sqrt`; azar con semilla; `linea`, la línea de turnos de sala), `juegos/futbolito-motor.js` y
-    `juegos/billar-motor.js` (probados con Deno en `server/fisica_test.ts`; **nunca** usar `Math.sin/cos/atan2/hypot`
+    `juegos/billar-motor.js` (probados con Deno en `server/juegos/fisica_test.ts`; **nunca** usar `Math.sin/cos/atan2/hypot`
     ni `**` en la simulación). `juegos/mesa-ui.js` reúne toques (*touch events* no pasivos, como Karts), sonido,
     avisos, confeti, mensajes y el controlador de sala (`crearSala`: jugadas del servidor + la propia enviada,
     reproduce y anima cada tiro con el mismo objeto de simulación; si llegan varios, salta al penúltimo).
@@ -296,7 +296,7 @@ Cada página debe manejar y mostrar de forma explícita:
   - **⛳ Golf** (cambio `golf`; decisiones en su `design.md`): `juegos/golf.html` en el iframe de Arcade **con avance**
     (`/juegos/progreso/golf`: mejor y estrellas por hoyo, recorridos y mejor recorrido; manda `guardar` y un `puntos`
     por hoyo terminado). Motor sin DOM y determinista `juegos/golf-motor.js` (`window.Golf`; reutiliza
-    `juegos/fisica.js` sin cambiarlo; probado en `server/golf_motor_test.ts`): 9 hoyos como datos (contorno, muros,
+    `juegos/fisica.js` sin cambiarlo; probado en `server/juegos/golf_motor_test.ts`): 9 hoyos como datos (contorno, muros,
     zonas de arena/agua/pendiente, portales y obstáculos `molino`/`compuerta` que dependen del `reloj` en subpasos).
     - Vista: canvas con cámara que sigue a la pelota (suave; inmediata con `prefers-reduced-motion`), escala mínima
       `0.75 · lado corto / 300`, hoyo acostado en horizontal y minimapa (`canvas#minimapa`) que alterna la vista
@@ -312,9 +312,9 @@ Cada página debe manejar y mostrar de forma explícita:
     `design.md`): `juegos/futbol.html` en el iframe de Arcade **con avance** (`/juegos/progreso/futbol`: estadísticas,
     clasificatoria semanal, táctica y carrera; manda `guardar` y un `puntos` por partido contra la IA de una persona;
     los partidos locales no suman). Universo ficticio en `juegos/datos/futbol.json`, generado por
-    `herramientas/generar-futbol.ts` con las reglas de `juegos/futbol-liga.js` (`window.FutbolLiga`).
+    `herramientas/juegos/generar-futbol.ts` con las reglas de `juegos/futbol-liga.js` (`window.FutbolLiga`).
     - Motor sin DOM y determinista `juegos/futbol-motor.js` (`window.FutbolMotor`, probado en
-      `server/futbol_motor_test.ts`); dibujo en `juegos/futbol-vista.js` (`window.FutbolVista`): cámara lateral de
+      `server/juegos/futbol_motor_test.ts`); dibujo en `juegos/futbol-vista.js` (`window.FutbolVista`): cámara lateral de
       transmisión que proyecta puntos del mundo (metros) con perspectiva, sprites de jugadores pre-dibujados (16
       cuadros: 8 a la derecha y 8 en espejo con el número al derecho), balón con altura y sombra, tribuna pre-dibujada,
       vallas con textos inventados, escudos y camisetas en canvas (`escudoUrl`, `camisaUrl`) y radar.
@@ -333,7 +333,7 @@ Cada página debe manejar y mostrar de forma explícita:
       recibe `{ tipo: 'inicio', modo: 'linea', rol, yo, participantes, nombres, seed, vivo, tacticas }`, se conecta con
       `EnVivo.conectar` (`juegos/en-vivo.js`) y al final manda `fin-linea { goles, ms, corte }` (la página lo registra
       y pinta el podio) o, sin canal, `ir-clasif` (abre la Clasificatoria semanal con `?modo=clasif`). Netcode sin DOM
-      en `juegos/futbol-red.js` (`window.FutbolRed`, probado en `server/futbol_red_test.ts`): foto cuantizada a 15 Hz
+      en `juegos/futbol-red.js` (`window.FutbolRed`, probado en `server/juegos/futbol_red_test.ts`): foto cuantizada a 15 Hz
       (`fe:foto`), entrada a 30 Hz (`fe:entrada`), búfer de interpolación de 100 ms, predicción y reconciliación del
       jugador propio, `📶` latencia y aviso de desconexión (IA de inmediato, cierre a los 15 s). Sin pausa en vivo.
     - **Futbolito retirado del menú**: su tarjeta pasó a `JUEGOS_RETIRADOS` (`juegos/app/menu.js`) y salió de
@@ -342,7 +342,7 @@ Cada página debe manejar y mostrar de forma explícita:
     `juegos/brigada.html` (iframe de Arcade, con avance `brigada` por `postMessage`: `guardar` y `puntos` por misión).
     Datos de las 4 misiones en `juegos/brigada-misiones.js`; motor sin DOM `juegos/brigada-motor.js`
     (`window.BrigadaMotor`: paso fijo de 1/60, armas, enemigos, jefes con semilla, cámara compartida con liga, IA,
-    puntos, estrellas y forma del avance; lo importa `server/brigada.ts`). Vista en canvas 2D con fondos en tiras
+    puntos, estrellas y forma del avance; lo importa `server/juegos/brigada.ts`). Vista en canvas 2D con fondos en tiras
     pre-dibujadas y sprites por pose (personajes de `juegos/personajes.js` con casco, mochila y lanzaburbujas medidos
     con la caja del dibujo); *pools* de proyectiles, partículas y textos. Controles: capa `BrigadaEntrada` (joystick
     flotante + rombo A salta, B dispara, X globo, Y arma —mismo rombo que el mando común—, mando con `analogico: true` y
@@ -356,8 +356,8 @@ Cada página debe manejar y mostrar de forma explícita:
   - **⚽ Futbolito Arena** (cambio `futbolito-arena`; decisiones, medición del canal y 3 vs 3 en su `design.md`):
     `juegos/futbolito-arena.html` en el iframe de Arcade, sin avance guardado (`SIN_AVANCE`). Motor sin DOM
     `juegos/arena-motor.js` (`window.ArenaMotor`: física de paso fijo solo con `+ − × ÷` y `Math.sqrt`, reglas, IA,
-    `repartir` de equipos, validación y puntos; lo importan también la página de Juegos y `server/arena.ts`) y netcode
-    `juegos/arena-red.js` (`window.ArenaRed`, probado en `server/arena_red_test.ts`). Vista en canvas 2D con la arena
+    `repartir` de equipos, validación y puntos; lo importan también la página de Juegos y `server/juegos/arena.ts`) y netcode
+    `juegos/arena-red.js` (`window.ArenaRed`, probado en `server/juegos/arena_red_test.ts`). Vista en canvas 2D con la arena
     pre-dibujada y cuerpos de robot por color; en vertical la arena se gira 90° y tu portería queda siempre abajo o a
     la izquierda (`ROTS`; el joystick se traduce de pantalla a mundo con `vista.aMundo`). Controles: capa
     `ArenaEntrada` (teclado, joystick flotante + ⚡ A y 🌀 B táctiles por dedo, mando común con `analogico: true` y
@@ -389,7 +389,7 @@ Cada página debe manejar y mostrar de forma explícita:
       esquinas solo con `body.en-carrera`, la cruceta pierde el brazo ▼ invisible (`margin-bottom: −u`) y el tutorial
       sube para no taparse con START;
     - **⏪ Reversa** (cambio `karts-reversa`; decisiones en su `design.md`): acción `reversa` de `KartsEntrada`; lógica
-      pura en `juegos/karts-reversa.js` (`window.KartsReversa`, probada en `server/karts_reversa_test.ts`). Mientras se
+      pura en `juegos/karts-reversa.js` (`window.KartsReversa`, probada en `server/juegos/karts_reversa_test.ts`). Mientras se
       mantiene, el carro frena y retrocede a 38 % de la punta (aceleración 90 px/s²) con el volante invertido; manda
       sobre «Automático». Celular: botón «⏪ REVERSA» en la tercera fila de `#m-der` (Botones, Joystick y Sensor).
       Mando: B estando parado (etiqueta «frenar/rev»). Teclado: ↓/S estando parado, o R. El botón FRENO táctil no
@@ -397,7 +397,7 @@ Cada página debe manejar y mostrar de forma explícita:
       repone, sin aviso (no se suman vueltas yendo y viniendo). Sin reversa con el motor ahogado, girando por un
       golpe, cayendo, con el dron, al terminar, en el piloto de prueba ni en los bots;
     - **⤴ Salto** (cambio `karts-salto`; decisiones en su `design.md`): acción `salto` de `KartsEntrada`; lógica pura en
-      `juegos/karts-salto.js` (`window.KartsSalto`, probada en `server/karts_salto_test.ts`). Brinco de 0.4 s y 14 px
+      `juegos/karts-salto.js` (`window.KartsSalto`, probada en `server/juegos/karts_salto_test.ts`). Brinco de 0.4 s y 14 px
       (sombra en el piso, aplastón al caer), 0.6 s de enfriamiento al caer, giro al 35 % en el aire (salvo derrapando).
       Esquiva cáscara y bola en lo alto del brinco; no el cohete, el rayo, los bloques ni la roca. **No es `k.aire`**
       (vive en `k.brinco`, `k.brincoEnf`, `k.aplasta`): no cruza huecos ni el cenote, no salva del lodo, no acelera y no
@@ -414,7 +414,7 @@ Cada página debe manejar y mostrar de forma explícita:
       intenta `sensorEnSala` (silencioso; `iniciarCarrera` no lo activa con `op.sala`) y, si no se activa sin toque,
       conserva el sensor elegido y ese panel ofrece «📱 Activar sensor» (cambio `karts-sensor-android`);
     - **🏆 Ceremonia de premiación** (mismo cambio): `juegos/karts-ceremonia.js` (`window.KartsCeremonia`, probada en
-      `server/karts_ceremonia_test.ts`). Podio de 3 escalones con foco y confeti; suben 3.º, 2.º y 1.º (personaje con
+      `server/juegos/karts_ceremonia_test.ts`). Podio de 3 escalones con foco y confeti; suben 3.º, 2.º y 1.º (personaje con
       `Personajes.retrato(id, 'gana')`, kart SVG con sus colores, nombre y puntos), revelación, redoble y victoria de
       `window.Emocion`, «⏭ Saltar», 7 s; con movimiento reducido, fija. Toma las filas **en el orden que ya trae el
       podio** (no calcula lugares). Copa individual: sobre los resultados de `karts.html`. Sala (carrera suelta y copa):
@@ -441,7 +441,7 @@ Cada página debe manejar y mostrar de forma explícita:
     número y el minimapa en el color de identidad del corredor (`k.color`; el del taller para la persona); cabeza del
     piloto según la vista (`pintarCabeza`), cola de Yahui y niebla de Xochiquetzal; bots y fantasmas con los otros
     3 personajes en orden fijo; estela del personaje con turbo. En sala, ver «Personaje en las salas de Karts y Axo». El título «Axo y los 12 mundos» y el id `plataformas` se conservan (renombrar el título
-    es una línea en `plataformas.html`, `juegos.html` y `server/juegos.ts`). Ganchos de prueba: `__plat.cajaJugador()`,
+    es una línea en `plataformas.html`, `juegos.html` y `server/juegos/juegos.ts`). Ganchos de prueba: `__plat.cajaJugador()`,
     `__karts.cajaYo()`, `__karts.hojaPilotos()` y `personaje`/`personajes`/`rastro`/`estela` en `estado()`;
   - **Personajes estilo karts** (cambio `personajes-estilo-karts`; decisiones en su `design.md`): Xolo (xoloitzcuintle,
     ligero), Tlali (chapulina, ligera), Tona (tortuga marina, pesada) y Kinich (jugador de pelota maya, medio); son 8 en
@@ -515,7 +515,7 @@ debe cubrir ambas páginas. Extraer a un `shared.js` solo mediante un cambio Ope
 - **Con qué tokens base funciona:** con los de `estilos/stald.css` y con los de `juegos/app/juegos.css`. Cada
   componente trae respaldo (`var(--accent-soft, var(--rpg-panel-2))`).
 - **Cómo se enlaza:** con `<link>` antes del CSS propio de la página.
-  - Hoy: `ingles.html` (antes de `ingles/secundaria.css`) y `juegos.html` (antes de `juegos/tablero.css` y
+  - Hoy: `ingles.html` (antes de `clases/secundaria/secundaria.css`) y `juegos.html` (antes de `juegos/tablero.css` y
     `juegos/app/juegos.css`).
   - Al cambiarlo, sube su `?v=` en todas las páginas que lo enlazan.
 - **Qué no va:** botones, tarjetas o pestañas con nombres genéricos (`.btn`, `.card`, `.tab`). Cada página ya los
@@ -758,9 +758,9 @@ Mando.preferencia(clave[, valor]); // localStorage con try/catch (modo privado)
     proyecta `eje()` sobre la barra), A patea, B/R siguiente barra, L anterior, X/Y fuerza en sala, START pausa.
     Billar: ◀ ▶ apuntan (solo por `eje().x`), L/R fino, A tira, X/▲ y Y/▼ fuerza, B efecto, START menú. En horizontal,
     START va arriba a la derecha (`.mando .mando-centro`) para no tapar la mesa.
-- **Pruebas:** lógica pura en `server/mando_test.ts` (Deno); E2E `tests/e2e/e2e-mando.js` (toques reales por CDP,
+- **Pruebas:** lógica pura en `server/juegos/mando_test.ts` (Deno); E2E `tests/e2e/juegos/e2e-mando.js` (toques reales por CDP,
   teclado, control simulado con `navigator.getGamepads` en `addInitScript`, preferencia y capturas), para Karts,
-  `tests/e2e/e2e-karts.js` (`probarMando`), y para Golf, `tests/e2e/e2e-golf.js` (cruceta, X, R y A con el dedo y la
+  `tests/e2e/juegos/e2e-karts.js` (`probarMando`), y para Golf, `tests/e2e/juegos/e2e-golf.js` (cruceta, X, R y A con el dedo y la
   preferencia recordada).
 
 ## Emoción sonora (cambio `emocion-sonora`)
@@ -798,8 +798,8 @@ a los 60 s sin otra llamada o con la pestaña oculta. Se puede llamar en cada cu
 - Los stingers grandes bajan solos la música de fondo del hub (`bajarMusica`), también desde un iframe.
 
 **Pruebas:** `Emocion.eventos()` devuelve los últimos 200 `{ ev, t, sono, motivo, args }` (motivo: `silencio`,
-`sin-gesto`, `repetido`, `sin-audio`) y la página recibe el evento DOM `emocion`. Unitarias en `server/emocion_test.ts`
-(AudioContext falso); E2E en `tests/e2e/e2e-emocion.js` (eventos por juego, silencio, sin AudioContext, autoplay y
+`sin-gesto`, `repetido`, `sin-audio`) y la página recibe el evento DOM `emocion`. Unitarias en `server/juegos/emocion_test.ts`
+(AudioContext falso); E2E en `tests/e2e/juegos/e2e-emocion.js` (eventos por juego, silencio, sin AudioContext, autoplay y
 muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright cuenta como gesto del usuario.
 
 ## Juegos fusionados (cambio `juegos-fusion`)
@@ -826,7 +826,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
 - **📜 Línea del tiempo** (`cultura-linea`): la lógica vive en `juegos/linea-tiempo.js`, script clásico cargado antes
   de los scripts de `juegos/app/` (sube `?v=` al cambiarlo):
   - `globalThis.LineaTiempo`: funciones puras (temas, líneas por semilla, aciertos, puntos, bots y podio), probadas
-    con Deno en `server/linea_tiempo_test.ts`;
+    con Deno en `server/juegos/linea_tiempo_test.ts`;
   - pantallas `elegirLineaTiempo()`, `jugarLineaTiempo(d, tema)`, `pintarLineaSala(body)` y `lineasDeSala(seed,
     opciones)`, que usan los helpers globales de la página (`marco`, `reloj`, `terminar`, `rngDe`, `sala`,
     `pintarFinalSala`…).
@@ -846,7 +846,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
 - La lógica vive en `juegos/ingles-gramatica.js`, script clásico cargado antes de los scripts de
   `juegos/app/` (sube `?v=` al cambiarlo):
   - `globalThis.InglesGramatica`: funciones puras (temas, grupos, filtros, reglas, preguntas de partida), también
-    probadas con Deno en `server/ingles_datos_test.ts`;
+    probadas con Deno en `server/juegos/ingles_datos_test.ts`;
   - pantallas `elegirTemaIngles(id)`, `jugarFrasesTema(tema)`, `jugarTiempos()` y `resumenFallosSala(sala, n)`,
     que usan los helpers globales de la página (`quiz`, `marco`, `datos`, `barajar`, `escapeHtml`…).
 - **Selector de tema** (Todo · To be · Presente · Pasado · Futuro (will)): botones `.opt[data-tema]` antes de 🧩
@@ -868,7 +868,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
     R/D/T/A/C), `buscarJugada` y `bot(st, nivel)`.
   - El bot es negamax con poda alfa-beta: el nivel 1 incluye azar y el nivel 3 busca a profundidad 3 más capturas
     en quietud.
-  - Lo prueba `server/ajedrez_test.ts` con perft de 5 posiciones conocidas.
+  - Lo prueba `server/juegos/ajedrez_test.ts` con perft de 5 posiciones conocidas.
 - `ajTableroHtml(st, { abajo, sel, destinos, ultima })` dibuja el tablero y lo comparten el modo individual y la
   sala.
   - Las piezas son glifos sólidos con `U+FE0E`, para que no se vean como emoji.
@@ -889,7 +889,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
 - `juegos/clasicos-rapidos.js` es el motor sin DOM (`globalThis.ClasicosRapidos`): reglas y bots de Gato (minimax),
   Conecta 4 (negamax con poda a 4 o 6), Piedra-papel-tijera, Ahorcado y Serpientes, y la reproducción determinista de
   cada sala (`salaGato`, `salaConecta4`, `salaPpt`, `salaAhorcado`, `salaSerpientes`) a partir de
-  `{ orden, jugadas, inicio, ahora, dur, rng, memo? }`. Lo prueba `server/clasicos_rapidos_motor_test.ts`.
+  `{ orden, jugadas, inicio, ahora, dur, rng, memo? }`. Lo prueba `server/juegos/clasicos_rapidos_motor_test.ts`.
 - `juegos/clasicos-rapidos-ui.js` (`globalThis.ClasicosRapidosUI`): modos individuales (`jugar(id)`), dibujo y clics de
   cada sala, selector de modo del Ahorcado y ayudas. Lo trae el cargador con su juego (paquete `rapidos`) y usa las
   funciones de `juegos/app/` solo al jugar; sus tarjetas viven en `JUEGOS` (`menu.js`). Estilos en
@@ -901,7 +901,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
 ## Juegos de tablero (cambio `juegos-tablero`)
 
 - **Motores:** `juegos/tablero.js` es el motor sin DOM de Damas, Dominó, Parchís y Batalla naval. Expone
-  `globalThis.Tablero`, sus estados son JSON y lo prueban `server/tablero_test.ts` y `server/naval_test.ts`.
+  `globalThis.Tablero`, sus estados son JSON y lo prueban `server/juegos/tablero_test.ts` y `server/juegos/naval_test.ts`.
 - **Pantallas:** `juegos/tablero-ui.js` (`TableroUI`) tiene las pantallas individuales, las salas y la ayuda.
   - Es un script clásico que trae el cargador con su juego (paquete `tablero`) y usa las funciones globales de
     `juegos/app/` en tiempo de llamada; sus 4 tarjetas viven en `JUEGOS` (`menu.js`).
@@ -921,7 +921,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
 
 ## Vista del profe en Inglés (cambio `profe-diseno`)
 
-- `ingles.html?modo=profe` agrega `body.profe` y dibuja `renderProfe(act)` (`ingles/profe.js`), no el tablero de
+- `ingles.html?modo=profe` agrega `body.profe` y dibuja `renderProfe(act)` (`clases/ingles/profe.js`), no el tablero de
   alumnos. Desde `ingles-pro` va dentro del mismo marco del admin (menú lateral con «🎓 Mi ruta» marcada, hasta
   1,280 px):
   - encabezado `.pf-hero`: semana actual, siguiente entrega, barra de la ruta del mes y 4 contadores. Los contadores
@@ -949,9 +949,9 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
 ## Panel del profe con diseño RPG (cambio `ingles-diseno-profe`)
 
 - La vista del admin de `ingles.html` y `?modo=profe` (las dos con `body.vista-admin`) usan el diseño RPG de Secundaria.
-  Estilos en `ingles/panel-profe.css`, todo bajo `.vista-admin` o con prefijo `pp-`/`reg-`; reusa los tokens y
+  Estilos en `clases/ingles/panel-profe.css`, todo bajo `.vista-admin` o con prefijo `pp-`/`reg-`; reusa los tokens y
   componentes RPG de `estilos/ui.css` (`--rpg-*`, `.rpg-etiqueta`, `.rpg-num`, `.rpg-xp-barra`) y los base de `estilos/stald.css`, así que funciona en claro y oscuro.
-- «🏠 Resumen» abre con `#panel-profe` (`renderPanelProfe`, `ingles/tablero.js`). Solo datos que ya existen, todos
+- «🏠 Resumen» abre con `#panel-profe` (`renderPanelProfe`, `clases/ingles/tablero.js`). Solo datos que ya existen, todos
   del panel (`panel` de `/ingles/data?incluir=panel`, ver «Panel del profe en una petición»):
   - grupos activos (sin base de datos no sale), alumnos y alumnas del registro sin bajas;
   - «En riesgo» (`alumnosEnRiesgo`): `kpis.sinEntregas` más quien tiene alguna celda `atrasado` en `/ingles/resumen`, con
@@ -965,9 +965,9 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
   - con un grupo elegido, todo cuenta solo ese grupo (sin «Grupos activos»), salvo «Por revisar», que es el total de la
     bandeja como el contador; sin grupo, los ocultos del panel no cuentan salvo con «Mostrar grupos ocultos»;
   - accesos: «➕ Registrar alumno o alumna», «🎬 Presentar la clase» y «🎓 Mi ruta».
-- **Panel del profe en una petición** (cambio `panel-profe-peticiones`). Al abrir, `loadFor` (`ingles/app.js`) pide
+- **Panel del profe en una petición** (cambio `panel-profe-peticiones`). Al abrir, `loadFor` (`clases/ingles/app.js`) pide
   `/ingles/actividades` y `/ingles/data?incluir=panel` en paralelo (5 peticiones al API con `/config` y las `OPTIONS`;
-  antes 15 en 3 oleadas en cascada) y `prepararPanelAdmin` aplica el panel (`aplicarPanel`, `ingles/admin.js`):
+  antes 15 en 3 oleadas en cascada) y `prepararPanelAdmin` aplica el panel (`aplicarPanel`, `clases/ingles/admin.js`):
   `state.grupos`, `state.alumnosAdmin` (sin correos: conteos, tarjetas y `ocultoEnPanel`), `state.resumen`,
   `state.panelEntregas` y `state.panelFallas`. Sin `panel` (servidor anterior) cae al camino de antes.
   - Aviso por sección: si falla una parte (grupos, alumnos y alumnas, entregas), `#panel-avisos` en el encabezado (y en
@@ -994,7 +994,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
 
 ### Ruta del profe con la experiencia RPG (cambio `ingles-diseno-profe`)
 
-- Con `plan.json`, `?modo=profe` pinta arriba el tablero de su ruta (`renderProfeRpg`, `ingles/profe-rpg.js`), aparte
+- Con `plan.json`, `?modo=profe` pinta arriba el tablero de su ruta (`renderProfeRpg`, `clases/ingles/profe-rpg.js`), aparte
   del panel del admin: `barraRpg` (nivel, rango, XP, insignias, racha), «⚔️ Misión principal activa» (`#pf-mision`,
   botón `#pf-mision-btn`) y «⚡ Retos de hoy · a tu ritmo» (`#pf-retos`, hasta 3 tarjetas `.pf-reto`). La pestaña
   «🌍 Mundos» (`#pf-mundos`) trae el camino de mundos y una tarjeta `.pf-mundo[data-pf-mundo]` por mundo con avance y
@@ -1006,7 +1006,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
   Fábrica de Specs 🏭 (3), Red de Conectores 🔌 (4), Colmena de Subagentes 🐝 (5), Biblioteca SDD 📚 (6), Arena en
   Acción ⚔️ (7), Proyecto Integrador 🏰 (8), Torre de Minto 🗼 (títulos con «Pirámide de Minto») y Forja de Skills ⚒️
   (títulos que empiezan con «Clase: Skills»). El patrón del título gana sobre la semana. Si el plan cambia de forma,
-  se ajusta aquí y en `server/gamificacion_profe_test.ts`.
+  se ajusta aquí y en `server/clases/gamificacion_profe_test.ts`.
 - Toda la ruta está abierta y las fechas son ritmo sugerido: estados «Hecha», «En curso», «Ritmo de hoy» (ya pasó su
   fecha sugerida), «Abierta» y «Llega pronto» (aún no publicada); mundos «completado», «en curso» o «abierto». Nunca
   «atrasada» ni «bloqueado» en el tablero RPG. Encabezado: «Hechas», «Para hoy» (solo lo de hoy), «Mundos»
@@ -1022,8 +1022,8 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
 ### «🗓️ Mi horario» y «🧭 Por materia» del profe (cambio `profe-horario-materias`)
 
 - Con `plan.json`, `?modo=profe` suma dos pestañas (`horario` y `materias`; sin plan no aparecen). Reglas puras en
-  `comun/profe-horario-datos.js` (`globalThis.ProfeHorario`, probado en `server/profe_horario_test.ts`); dibujo en
-  `ingles/profe-horario.js`; estilos en `ingles/profe-horario.css` (prefijo `ph-`).
+  `comun/profe-horario-datos.js` (`globalThis.ProfeHorario`, probado en `server/clases/profe_horario_test.ts`); dibujo en
+  `clases/ingles/profe-horario.js`; estilos en `clases/ingles/profe-horario.css` (prefijo `ph-`).
 - **Materia** (fuente: `ProfeHorario.MATERIAS_PROFE`, en este orden): Inglés 🗣️, IA · Agentic Engineer 🤖, Staff
   Software Engineer 🏗️, Tech Lead 🧭, Cultura General 🌎 y Evaluación 📝; una desconocida conserva su nombre con color
   neutro. Sale de `materia` (actividad o elemento del plan); lo del grupo, de `plan.materiaDelGrupo`; si falta, el
@@ -1036,8 +1036,8 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
   `a[data-ph-meet]` «Abrir Meet» si trae `meetUrl` (en lugar de «Abrir»). Estado neutral: 🎥 Próxima (hoy o después) o
   ✓ Impartida (ya pasó), nunca «Vencida»; línea «Clases en vivo» si no trae la suya. Quedan fuera del progreso, de los
   conteos de los chips, del cupo del día y de las hechas/totales de cada línea (`ProfeHorario.contables`).
-  Tampoco son pendientes, misión ni reto: `ingles/profe.js` (`renderProfe`: «🔥 Pendiente ahora», «Siguiente»,
-  «📅 Próximas», `hechosPlan`/`pct` y total de «Ruta del mes») e `ingles/profe-rpg.js` (`itemsRuta`, `mapaRutaDe`:
+  Tampoco son pendientes, misión ni reto: `clases/ingles/profe.js` (`renderProfe`: «🔥 Pendiente ahora», «Siguiente»,
+  «📅 Próximas», `hechosPlan`/`pct` y total de «Ruta del mes») e `clases/ingles/profe-rpg.js` (`itemsRuta`, `mapaRutaDe`:
   misión, retos, mundos y XP) filtran con `ProfeHorario.sinMeets(items)` y `ProfeHorario.planSinMeets(plan)` (mismo
   `esMeet`, sin copiarlo); por eso `ingles.html` carga `comun/profe-horario-datos.js` antes de `profe.js`. El servidor
   deja un meet sin reto «disponible» para siempre (`estadoItem`); el panel del profe no debe leer ese estado como tarea.
@@ -1058,7 +1058,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
 ## Juegos de cartas (cambio `poker`)
 
 - `juegos/cartas.js` es el motor sin DOM. Define `globalThis.Cartas` y lo usan `juegos.html` y
-  `server/cartas_test.ts`.
+  `server/juegos/cartas_test.ts`.
   - Incluye la baraja, `valor5` y `mejorMano`, y el Texas Hold'em: `pokerNueva`, `pokerMano`, `pokerActuar`,
     `opciones` y `pokerBot`. Los botes laterales se calculan por niveles.
   - Toda regla nueva va aquí con su prueba. La página solo pinta y envía jugadas.
@@ -1129,7 +1129,7 @@ muestras WAV en `tests/e2e/salida/emocion/`). Ojo: `page.evaluate` de Playwright
   - **Ítems entre personas en Karts** (cambio `karts-objetos-en-sala`; decisiones en su `design.md`): regla «la
     víctima decide». La parte pura (tablas por lugar `solo`/`vivo`/`respaldo`, codificación, registro anti-abuso,
     simulación con paso fijo de 1/60 s, choque, historial del avance para el rayo y gracia) vive en
-    `juegos/karts-objetos.js` (`window.KartsObjetos`, lo carga `karts.html`; pruebas en `server/karts_objetos_test.ts`).
+    `juegos/karts-objetos.js` (`window.KartsObjetos`, lo carga `karts.html`; pruebas en `server/juegos/karts_objetos_test.ts`).
     Eventos sueltos (ritmo 0, `enviarYa`, cada uno dos veces): `item` =
     `[n, tipo, x·10, y·10, ángulo·1000, vel, vuelta, idx, tc, avance, blanco, carrera]` (id = `dueño:n`; `tc` = ms de
     la carrera con el reloj común; `blanco` = lugar en la sala o −1) e `item-golpe` = `[n, lugar del dueño, carrera]`.
@@ -1157,7 +1157,7 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
 - **Sondeo de salas:** un error nunca lo detiene; mientras falle, la espera se duplica (hasta 30 s) y se muestra `#p-red`
   «📶 Reconectando…»; al primer éxito vuelve a su ritmo. Con la pestaña oculta no consulta; al volver, consulta enseguida.
 - `juegos/datos/*.json` se piden una vez por página (`datos()`); si la descarga falla, se reintenta la próxima vez.
-- Medición: `tests/e2e/e2e-peticiones.js` cuenta en un proxy las peticiones por flujo (con `OPTIONS`) y falla si un flujo
+- Medición: `tests/e2e/plataforma/e2e-peticiones.js` cuenta en un proxy las peticiones por flujo (con `OPTIONS`) y falla si un flujo
   pasa su umbral. Si un cambio agrega peticiones a un flujo, ajusta el umbral en el mismo PR y explica por qué.
   «inglés (admin)» tiene tope 5 (antes 17; cambio `panel-profe-peticiones`) y además falla si al abrir el panel se piden
   `/ingles/grupos`, `/ingles/alumnos`, `/ingles/resumen`, `/ingles/panel`, `/profe/entregas` o `/juegos/admin/resumen`.
@@ -1169,7 +1169,7 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
     `--warn`, `--bad` y sus `-soft`; radios 12/18/24; sombras en 2 niveles; espacio de 4 px) y componentes
     (`.card`, `.btn`, `.chip`, `.tabs`, `.anillo`, `.barra`, `.tabla`, `.kpis`, `dialog.cajon`, `.esqueleto`, `.vacio`,
     `.nav-item` y `.nav-barra`);
-  - `ingles/ingles.css`: estilos propios de Inglés; `ingles/presentacion.css`: modo presentación del Meet (cambio
+  - `clases/ingles/ingles.css`: estilos propios de Inglés; `clases/ingles/presentacion.css`: modo presentación del Meet (cambio
     `presentacion-cabe`, ver «Modo presentación» abajo);
   - scripts clásicos con `defer`, en este orden: `comun.js` (configuración, `SECCIONES`, `api()`, formato y
     componentes), `material.js` (material de estudio), `reproductor.js`, `presentacion.js`, `admin.js` (grupos, registro de alumnos y alumnas, juegos; el registro va en su propia opción «➕ Registro», separado del avance en «Alumnos»; ahí cada persona activa tiene «🚪 Baja de Inglés» con `confirm` que avisa que sus resultados se conservan como historial, y «🗂️ De baja de Inglés» lista las bajas con «↩️ Reactivar»; los conteos de la lista y de los grupos son solo de activos, cambio `ingles-baja-alumno`; en «👥 Grupos» cada grupo tiene «👁️ Ocultar del panel» / «Mostrar en el panel» y, si hay grupos ocultos, la barra del selector muestra el interruptor «Mostrar grupos ocultos (N)»; `ocultoEnPanel(nombre)` deja fuera a sus alumnos y alumnas del avance, «Últimas calificaciones», «Registro», el selector, el conteo de «Esta semana», el guion del Meet (`presentacion.js`), «👥 Todos los nicks» (`rpg-ingles.js`; la cola «⏳ Por revisar» los conserva) y el ranking de Juegos; tras mostrar el último grupo oculto el interruptor se apaga solo, y el tablero pide `&ocultos=1` con el interruptor encendido, cambio `ingles-ocultar-grupos`), `tablero.js`
@@ -1186,7 +1186,7 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
   caja (no de la ventana) y en columna en celular; en `.slide` toma la paleta de la presentación (`presentacion.css`). Colores solo con
   tokens del tema. Formato: [data-model.md](data-model.md) § `teoria[].diagrama`.
 - **Modo presentación** (cambio `presentacion-cabe`). `openPresentacion()` (`presentacion.js`) muestra
-  `presentacion.diapositivas` del Meet con diseño RPG en `ingles/presentacion.css`: misión de la semana, ruta de la
+  `presentacion.diapositivas` del Meet con diseño RPG en `clases/ingles/presentacion.css`: misión de la semana, ruta de la
   misión, teoría en tarjetas, reto, arena, tarea y misión cumplida. Su tema propio vive en `.deck[data-tema]`
   (oscuro para proyector o claro; sigue a la página, se cambia con ☀️/🌙 o la tecla T y se guarda en
   `localStorage.stald_deck_tema`).
@@ -1199,8 +1199,8 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
   - Lo vigila la E2E `presentacion-cabe`.
 - **Navegación.** Catálogo único `SECCIONES` (`id`, `emoji`, `titulo`, `encabezado`, `rol`, `href`, `accion`, `barra`);
   de ahí salen la barra, el menú y el `<h2>` de cada sección (`seccionHtml`).
-- **Material de estudio** (cambio `ingles-material-estudio`). `ingles/material.js` (va después de `comun.js`) lee el
-  catálogo público `ingles/material/indice.json` una vez al cargar y rellena cada marcador `[data-material]`
+- **Material de estudio** (cambio `ingles-material-estudio`). `clases/ingles/material.js` (va después de `comun.js`) lee el
+  catálogo público `clases/ingles/material/indice.json` una vez al cargar y rellena cada marcador `[data-material]`
   (`renderMaterial()`). Lo usan la sección `#material` (alumnos y alumnas en la barra; admin en el menú o «☰ Más»),
   la pestaña «📚 Material» de la ruta del profe y `#material-publico`, bajo la entrada sin sesión (no en Secundaria;
   el material es público). Los PDF se enlazan relativos al catálogo, así funcionan igual en Pages y en local. El
@@ -1247,13 +1247,13 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
       (←/→ o foco en otra pregunta en la lista). `#autoguardado` dice «Guardando…», «💾 Guardado hace N s» o, sin red,
       «📴 No se pudo guardar… 🔄 Reintentar» (`data-action="reintentar-guardado"`); si el intento ya se envió desde otro
       navegador (409), «⚠️ Este intento ya se envió desde otro aparato o navegador». Recargar con `#ver/<id>` reabre el
-      elemento (`reabrirTrasRecarga` en `ingles/app.js`); `openItem` ignora una respuesta si ya se cambió de vista.
+      elemento (`reabrirTrasRecarga` en `clases/ingles/app.js`); `openItem` ignora una respuesta si ya se cambió de vista.
     - Al reabrir el mismo intento se restaura por id de pregunta (ignora las que ya no están y las fijas de la
       corrección), avisa «Recuperamos tus N respuestas» (`#autoguardado-aviso`) y abre en el paso guardado (o, sin
       él, en la primera sin contestar).
     - Se borra al enviar con éxito, al abrir un intento posterior o un elemento terminado, con 🚪 Cerrar sesión y a
       los 14 días. La vista previa del admin no guarda.
-    - Misiones de texto (`ingles/secundaria-misiones.js`, cambio `autoguardado-todo`): copia local
+    - Misiones de texto (`clases/secundaria/secundaria-misiones.js`, cambio `autoguardado-todo`): copia local
       `stald_mis_borrador:<hash>:<misión>:<paso>` = `{ t, texto, s }` y copia en la cuenta con
       `PUT /misiones/<id>/borrador { paso, texto }` 2.5 s después del último cambio, al salir del cuadro (`focusout`),
       al ocultar la pestaña y al volver la red. El texto inicial del paso sale de `m.borrador` (de `GET /misiones`) o de
@@ -1269,12 +1269,12 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
 
 ## Inglés con sesión (integración `ingles-pro` + `plataforma-login`)
 
-- `ingles.html` carga `comun/auth.js` antes de los módulos de `ingles/`.
-- Todas las peticiones pasan por `api()` (`ingles/comun.js`):
+- `ingles.html` carga `comun/auth.js` antes de los módulos de `clases/ingles/` y `clases/secundaria/`.
+- Todas las peticiones pasan por `api()` (`clases/ingles/comun.js`):
   - mandan `Authorization: Bearer` con `StaldAuth.fetchConSesion`;
-  - si el servidor responde 401 de sesión, llaman a `sesionVencida()` (`ingles/app.js`), que cierra la sesión y
+  - si el servidor responde 401 de sesión, llaman a `sesionVencida()` (`clases/ingles/app.js`), que cierra la sesión y
     muestra la entrada con un aviso.
-- Arranque (`ingles/app.js`): `StaldAuth.iniciar(API_BASE)` → `StaldAuth.email()` o, durante la transición,
+- Arranque (`clases/ingles/app.js`): `StaldAuth.iniciar(API_BASE)` → `StaldAuth.email()` o, durante la transición,
   `StaldAuth.correoViejo()` → `loadFor`. Sin correo se muestra `mostrarEntrada()`, que usa
   `StaldAuth.pintarEntrada`. `#login` y `#app` empiezan con `style="display:none"` en línea (cambio `fix-e2e-rpg`):
   con sesión no se ve el formulario mientras carga, aunque el CSS no haya llegado, y un error en la primera carga
@@ -1285,11 +1285,11 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
 
 - `secundaria.html` es el puente a `ingles.html?modo=secundaria`; conserva la query (`?api=`, `?alumna=`) y el `#hash`.
 - **Archivos:**
-  - `ingles/secundaria.js`: carga, pestañas, «Esta semana» y «Mi horario»;
-  - `ingles/secundaria-inicio.js`: Inicio y Mis materias;
-  - `ingles/secundaria.css`;
+  - `clases/secundaria/secundaria.js`: carga, pestañas, «Esta semana» y «Mi horario»;
+  - `clases/secundaria/secundaria-inicio.js`: Inicio y Mis materias;
+  - `clases/secundaria/secundaria.css`;
   - reglas puras en `comun/secundaria-datos.js` (`SecundariaDatos`), que reusa `comun/gamificacion.js`; las prueba
-    `server/secundaria_tablero_test.ts`.
+    `server/clases/secundaria_tablero_test.ts`.
 - **Fuentes:** Inter y Orbitron de Google Fonts se inyectan solo en modo Secundaria (excepción de CDN, ver el
   `design.md` del cambio); si no cargan, queda la fuente del sistema.
 - Navegación (cambio `navegacion-mejoras`): desde 720 px, pestañas en una sola fila (`.sec-tabs`, columnas iguales;
@@ -1326,7 +1326,7 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
     actual con `aria-current="step"` y «ahora»), los temas de Inglés y la nota de su secuencia.
   - **«📝 Resultados»** (solo admin): por clase, cada persona con su mejor calificación (`[data-sec-admin]`).
   - **«📋 Revisión»** (solo admin, `#revision`, en celular dentro de «☰ Más»; cambio `revision-profe`,
-    `ingles/secundaria-revision.js`): semana de la alumna del selector, perezosa (pide `GET /profe/revision` solo al
+    `clases/secundaria/secundaria-revision.js`): semana de la alumna del selector, perezosa (pide `GET /profe/revision` solo al
     abrir la pestaña; `abrirRevisionSec` desde `irPestanaSec`), con «◀ Semana anterior / Esta semana / Semana
     siguiente ▶», resumen (`#rev-resumen`: clases, enviadas, revisadas, pendientes, promedio final y por materia),
     días (`.rev-dia`), «📌 Abiertas esta semana» y misiones de la semana con «📥 Ir a Entregas» (la rúbrica sigue allá).
@@ -1361,7 +1361,7 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
   clase queda la misma pestaña; al cargar con `#ver/<id>`, «📅 Esta semana».
 - **Admin:** pide la lista (resultados y `alumnas`) y la vista `?alumna=<slug>` (la de la URL o la primera). El
   selector `#sec-alumna` recarga. El tablero es de solo lectura: «👀 Vista previa» en lugar de Empezar/Continuar.
-- **Botones reales** (`ingles/secundaria.css`, solo `body.secundaria`): «← Inicio» y «🎮 Juegos» (`.home-link`),
+- **Botones reales** (`clases/secundaria/secundaria.css`, solo `body.secundaria`): «← Inicio» y «🎮 Juegos» (`.home-link`),
   «Cerrar sesión», pestañas, accesos y botones de clase con fondo, borde, padding, hover, foco visible
   (`outline` de 3 px), estado deshabilitado y 44 px o más (los grandes, 52 px).
 - **Materia:** `materia` del listado o, si falta, el prefijo del título antes de « · » sin el emoji (`materiaDe` de
@@ -1372,7 +1372,7 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
     claro y oscuro).
   - El chip siempre lleva el nombre.
 - **Tokens del estilo RPG:** `--rpg-*` y los componentes `rpg-` reutilizables viven en `estilos/ui.css` (ver
-  [Diseño RPG compartido](#diseño-rpg-compartido-estilosuicss-cambio-juegos-diseno-rpg)); `ingles/secundaria.css` solo
+  [Diseño RPG compartido](#diseño-rpg-compartido-estilosuicss-cambio-juegos-diseno-rpg)); `clases/secundaria/secundaria.css` solo
   trae lo propio del tablero. Sin Tailwind ni íconos externos.
 
 ### Portal: «🗓️ Mi horario» (cambio `secundaria-dashboard`)
@@ -1413,12 +1413,12 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
     el `href` del botón sin pedir nada.
 - **Pie:** «🔒 Aviso de privacidad» y «📝 Consentimiento» con `data-interruptor="privacidad"`.
 - **Peticiones:** las mismas que antes (presupuesto `portal (alumna)` de la E2E `peticiones`). Prueba:
-  `tests/e2e/e2e-portal-diseno.js`.
+  `tests/e2e/plataforma/e2e-portal-diseno.js`.
 
 ## Clase interactiva de Secundaria (cambio `secundaria-sin-notion`)
 
-- `ingles/secundaria-clase.js` (archivo propio para no mezclarse con la vista de lista): en modo Secundaria,
-  `openItem` (`ingles/reproductor.js`) arma la clase con `vistaClaseSecundaria(it, cabecera, form)`; Inglés no cambia.
+- `clases/secundaria/secundaria-clase.js` (archivo propio para no mezclarse con la vista de lista): en modo Secundaria,
+  `openItem` (`clases/ingles/reproductor.js`) arma la clase con `vistaClaseSecundaria(it, cabecera, form)`; Inglés no cambia.
 - Indicador de pasos `nav.sec-pasos` (pegajoso arriba): «1 Teoría → 2 Video → 3 Ejercicios → 4 Libreta», botones
   `data-sec-paso` de ≥ 44 px que llevan a `#sec-paso-<id>`; el paso visible lleva `aria-current="step"`
   (IntersectionObserver). Un paso sin contenido queda `disabled`.
@@ -1430,7 +1430,7 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
 - Resultado: «🎉 ¡Misión cumplida!», calificación y retroalimentación por tema (`renderResultado`), la recompensa, la
   libreta y el botón grande «Siguiente misión» (`.sec-siguiente`: la siguiente `disponible`/`en-curso` por fecha desde
   hoy; si no hay, «🗺️ Mis misiones»). Vista previa del admin: sin estos extras. Con títulos largos el botón parte el
-  texto en líneas y no desborda a 360 px en ninguna vista (`ingles/ingles.css`, cambio `fix-e2e-rpg`).
+  texto en líneas y no desborda a 360 px en ninguna vista (`clases/ingles/ingles.css`, cambio `fix-e2e-rpg`).
 - Estilo «RPG educativo»: en Secundaria la clase se llama **«Misión»** (banner «⚔️ Misión» con chip de materia y su
   **mundo** actual, «🎉 ¡Misión cumplida!», «Siguiente misión →» / «🗺️ Mis misiones»). En el resultado,
   `#sec-recompensa` muestra «+N XP» (XP total después − antes del envío; `submitExam` guarda `state.actAntes =
@@ -1442,7 +1442,7 @@ servidor, en [backend-standards.md](backend-standards.md) «Caché y single-flig
 ## Gamificación (cambio `gamificacion-nucleo`)
 
 Fuente única de las reglas; el código está en `comun/gamificacion.js` (script clásico, `globalThis.Gamificacion`, sin
-DOM ni peticiones; lo prueba `server/gamificacion_test.ts`). Todo se calcula en el aparato con lo que ya devuelve el
+DOM ni peticiones; lo prueba `server/clases/gamificacion_test.ts`). Todo se calcula en el aparato con lo que ya devuelve el
 servidor y **nada se guarda**. Lo usan el tablero de Secundaria y la pantalla de resultado de la clase; después, Inglés.
 
 - **XP de una clase** (`xpDeClase(item, calificacion, opciones?)`): solo el mejor intento. Porcentaje de aciertos en el
@@ -1451,7 +1451,7 @@ servidor y **nada se guarda**. Lo usan el tablero de Secundaria y la pantalla de
   `calificacion` `correctas`, `total` y `secciones[].titulo|correctas` (o, sin `total`, `porcentaje`). «A tiempo», en orden: `opciones.aTiempo`,
   `calificacion.aTiempo`, `item.mejorATiempo` (del listado) y, si nada viene, `opciones.hoy <= item.fechaLimite`; sin
   dato, sin bonus. La respuesta del envío trae `aTiempo`/`mejorATiempo`. La pantalla de resultado de Secundaria
-  (`ingles/secundaria-clase.js`) muestra como «+N XP» la diferencia de `xpTotal` entre la lista de antes y la de
+  (`clases/secundaria/secundaria-clase.js`) muestra como «+N XP» la diferencia de `xpTotal` entre la lista de antes y la de
   después del envío (que ya trae `mejorATiempo`), así solo cuenta lo que ese envío mejoró.
 - **XP total** (`xpTotal(items)`): suma de las clases hechas (con al menos un envío).
 - **Nivel** (`nivelDe(xp, genero?)`): `floor(XP / 300) + 1`; devuelve `xpNivel` (XP dentro del nivel, 0–299),
@@ -1488,8 +1488,8 @@ servidor y **nada se guarda**. Lo usan el tablero de Secundaria y la pantalla de
 
 ## Misiones principales en Secundaria (cambio `rpg-fase2-misiones`)
 
-`ingles/secundaria-misiones.js` dibuja; las reglas viven solo en `comun/gamificacion.js` (funciones aditivas de la Fase
-2a; las de la Fase 1 no cambian y las fijan los 10 casos de `server/gamificacion_regresion_test.ts`):
+`clases/secundaria/secundaria-misiones.js` dibuja; las reglas viven solo en `comun/gamificacion.js` (funciones aditivas de la Fase
+2a; las de la Fase 1 no cambian y las fijan los 10 casos de `server/clases/gamificacion_regresion_test.ts`):
 
 - **XP de misión** (`xpDeMision`): porcentaje de la rúbrica × 3 + 60 si el último paso llegó a tiempo; 0 sin evaluar.
   `xpTotalConMisiones(items, misiones)` suma clases + misiones en el mismo total del nivel (Inicio y recompensa).
@@ -1532,12 +1532,12 @@ y oscuro con los tokens RPG; 360 px sin scroll horizontal (E2E `e2e-misiones`).
   apodo, opcionales; tutor IA e imagen o audio, opcionales de fases futuras) y campos en blanco (alumno o alumna, quien firma, parentesco, fecha y firma).
   `@media print` en `estilos/legal.css`: tamaño carta, una hoja, sin navegación ni botones. La plataforma no guarda
   la hoja firmada; solo se registra slug, tipo y fecha (spec `plataforma-rpg`).
-- Tema: sistema o `stald_tema` (como `ingles.html`); 360 px sin scroll horizontal. Prueba: `tests/e2e/e2e-privacidad.js`.
+- Tema: sistema o `stald_tema` (como `ingles.html`); 360 px sin scroll horizontal. Prueba: `tests/e2e/plataforma/e2e-privacidad.js`.
 
 ## Tablero RPG y ranking de Inglés (cambio `rpg-fase2-ingles`)
 
-- `ingles/rpg-ingles.js` y `ingles/rpg-ingles.css`. En «🏠 Inicio» de alumnos y alumnas, después del saludo:
-  `barraRpg` de `ingles/secundaria-inicio.js` (nivel, rango, XP del nivel, insignias y racha) con
+- `clases/ingles/rpg-ingles.js` y `clases/ingles/rpg-ingles.css`. En «🏠 Inicio» de alumnos y alumnas, después del saludo:
+  `barraRpg` de `clases/secundaria/secundaria-inicio.js` (nivel, rango, XP del nivel, insignias y racha) con
   `Gamificacion.xpTotal`/`nivelDe` y las 4 insignias de Inglés (cuarto parámetro: el total), y «Mundo actual». Nada se
   guarda. «Esta semana», «Para ponerte al día», la próxima clase, «Para hoy» y «Material» no cambian.
 - «🏆 Ranking de mi grupo» solo si `GET /gamificacion/perfil` dijo `ranking: true` (`state.gam`); la última respuesta
@@ -1547,30 +1547,30 @@ y oscuro con los tokens RPG; 360 px sin scroll horizontal (E2E `e2e-misiones`).
 - Admin: sección «🛡️ Nicks» (`#nicks-admin`, carga al abrirla): interruptor general (llave `ranking` de
   `config/interruptores.json`, el mismo mecanismo que `privacidad`) y por grupo (con el filtro de grupo), «⏳ Por revisar», «👥 Todos los nicks»; rechazar pide el motivo en la misma fila (sin `prompt`). Botones
   `data-nk`.
-- E2E: `tests/e2e/e2e-rpg-ingles.js` (fase `ingles`), a 360 px en claro y oscuro.
+- E2E: `tests/e2e/clases/e2e-rpg-ingles.js` (fase `ingles`), a 360 px en claro y oscuro.
 
 ## Misiones en Inglés (cambio `rpg-ingles-hero-card`)
 
-- Sin código propio de misiones: `ingles.html` reusa `ingles/secundaria-misiones.js` (`misionInicioHtml`,
+- Sin código propio de misiones: `ingles.html` reusa `clases/secundaria/secundaria-misiones.js` (`misionInicioHtml`,
   `avisoEvaluacionHtml`, `renderSecMisiones` en `#sec-misiones`, `renderSecEntregas` en `#sec-entregas`). El pegamento
-  vive en `ingles/rpg-ingles.js` (`cargarMisionesIngles`, `seccionMisionesIngles`, `cargarEntregasIngles`).
+  vive en `clases/ingles/rpg-ingles.js` (`cargarMisionesIngles`, `seccionMisionesIngles`, `cargarEntregasIngles`).
 - Alumnos y alumnas: sección «⚔️ Misiones» (`fueraDeBarra: true` en `SECCIONES`: la barra sigue con 6 pestañas) y
   tarjeta en «🏠 Inicio» que lleva a `#misiones`; `/misiones` se pide solo si
   `/ingles/actividades` trae `misiones: true`. «Continuar misión» cambia el hash a `#misiones`. La barra RPG usa
   `Gamificacion.xpTotalConMisiones`.
-- Admin: «📥 Entregas» (carga al abrirla). E2E: `tests/e2e/e2e-misiones-ingles.js` con la misión de ejemplo de
+- Admin: «📥 Entregas» (carga al abrirla). E2E: `tests/e2e/clases/e2e-misiones-ingles.js` con la misión de ejemplo de
   `tests/fixtures/datos/contenido/ingles/misiones/`.
 
 
 ## Diseño RPG de la vista de alumnos y alumnas de Inglés (cambio `ingles-alumno-diseno-rpg`)
 
-- **Actividad por pasos:** `claseEnPasos()` (`ingles/reproductor.js`) = Secundaria o alumnos y alumnas de Inglés. En
-  esos casos `openItem` usa `vistaClaseSecundaria` de `ingles/secundaria-clase.js` y `showResult` sus extras (XP, nivel,
+- **Actividad por pasos:** `claseEnPasos()` (`clases/ingles/reproductor.js`) = Secundaria o alumnos y alumnas de Inglés. En
+  esos casos `openItem` usa `vistaClaseSecundaria` de `clases/secundaria/secundaria-clase.js` y `showResult` sus extras (XP, nivel,
   libreta y «Lo siguiente →»). En Inglés la etiqueta es el tipo (`ETIQUETA_TIPO`) y el mundo es el de Inglés. El admin
   y la ruta del profe usan la vista de lista.
-- **Estilo:** reglas de `ingles/rpg-ingles.css` acotadas a `body.vista-alumno:not(.secundaria)`:
+- **Estilo:** reglas de `clases/ingles/rpg-ingles.css` acotadas a `body.vista-alumno:not(.secundaria)`:
   - paneles con los tokens `--rpg-*` de `estilos/ui.css`;
   - `.exam-item`, `.hoy-item` y `.res-item` como tarjetas;
   - `.btn` y `.btn.sm` de 44 px o más con foco visible;
   - chips en píldora y la pestaña actual en índigo.
-- E2E: `tests/e2e/e2e-ingles-alumno-diseno.js`.
+- E2E: `tests/e2e/clases/e2e-ingles-alumno-diseno.js`.

@@ -36,7 +36,7 @@ _Ninguna._
 
 - Superficies: `juegos.html` (Partidas: carga `juegos/personajes.js`), `juegos/app/arcade.js`, `juegos/app/salas.js`,
   `juegos/app/arranque.js`, `juegos/app/juegos.css`, `juegos/karts.html`, `juegos/plataformas.html`; servidor Deno
-  (`server/salas.ts`, `server/personajes.ts` nuevo).
+  (`server/juegos/salas.ts`, `server/juegos/personajes.ts` nuevo).
 - Matriz de acceso: el personaje es un dato de juego del asiento (un id de 8 posibles, sin datos personales). Lo ve
   quien ya ve la sala (mismas reglas de `GET /juegos/sala/<código>`); solo su dueño lo cambia (el servidor usa el
   jugador de la sesión).

@@ -7,8 +7,8 @@
 ## Comandos ejecutados
 
 - TDD:
-  - `npx -y deno test -A server/brigada_red_test.ts` antes de `juegos/brigada-red.js`: falla porque el módulo no existe; luego se ajustó el tamaño de la foto («lo lento» va aparte y los eventos compactos);
-  - `server/brigada_sala_test.ts` antes de los cambios en `server/salas.ts`.
+  - `npx -y deno test -A server/juegos/brigada_red_test.ts` antes de `juegos/brigada-red.js`: falla porque el módulo no existe; luego se ajustó el tamaño de la foto («lo lento» va aparte y los eventos compactos);
+  - `server/juegos/brigada_sala_test.ts` antes de los cambios en `server/juegos/salas.ts`.
 - `npx -y deno test -A server/` · `npx -y deno lint server/` · `npx -y deno check server/main.ts`
 - `cd tests/calidad && npm run calidad`
 - `CHROME=… bash tests/e2e/correr.sh --datos <scratchpad>/data --puerto-api 9995 --puerto-web 10005 brigada juegos categorias partidas emocion mando`
@@ -17,9 +17,9 @@
 ## Resultados de pruebas
 
 - Dirigidas:
-  - `server/brigada_red_test.ts`: 5/5.
-  - `server/brigada_sala_test.ts`: 3/3.
-  - `server/mesas_test.ts`: 3/3.
+  - `server/juegos/brigada_red_test.ts`: 5/5.
+  - `server/juegos/brigada_sala_test.ts`: 3/3.
+  - `server/juegos/mesas_test.ts`: 3/3.
 - Red simulada de `EnVivo`:
 
   | Caso | Envíos por sala/s | Foto | Predicción propia (p90) | Enemigos iguales al anfitrión |
@@ -33,7 +33,7 @@
   - Caída del anfitrión: los invitados la detectan a los 3 s y cierran a los 15 s.
 - Suite del servidor: 751 pasaron, 0 fallaron, 6 omitidas. `deno lint` y `deno check` sin problemas.
 - Calidad:
-  - 0 avisos en `juegos/brigada*`, `juegos/app/brigada-sala.js`, `server/brigada*` y `tests/e2e/e2e-brigada.js`;
+  - 0 avisos en `juegos/brigada*`, `juegos/app/brigada-sala.js`, `server/brigada*` y `tests/e2e/juegos/e2e-brigada.js`;
   - total del repo 317, igual que antes;
   - 2 pruebas largas de la rama de contenido quedaron revisadas con NOSONAR.
 - E2E `brigada`: 53/53.

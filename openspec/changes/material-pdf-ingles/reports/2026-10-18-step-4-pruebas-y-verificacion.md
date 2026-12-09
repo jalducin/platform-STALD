@@ -5,13 +5,13 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno run -A herramientas/material-ingles/generar-pdf.ts`
+- `npx -y deno run -A herramientas/clases/material-ingles/generar-pdf.ts`
 - Render de las 19 páginas a PNG con PyMuPDF (fuera del repo) y revisión visual, más una página en escala de grises
-- `npx -y deno test -A server/material_pdf_test.ts`
+- `npx -y deno test -A server/clases/material_pdf_test.ts`
 - `npx -y deno test -A server/`
 - `npx -y deno check server/main.ts`
 - `npx -y deno lint server/`
-- `npx -y deno run --allow-read server/validar_semana.ts <datos> 2026-10-19` y `… 2026-10-26`
+- `npx -y deno run --allow-read server/clases/validar_semana.ts <datos> 2026-10-19` y `… 2026-10-26`
 - Servidor local: `DATA_DIR=<copia> ROWS_FIXTURE=tests/fixtures/rows-fixture.json SUPER_ADMIN_EMAIL=admin@example.com PERMITIR_HOY=1 PORT=8793 deno run -A server/main.ts` y `curl` como admin y como alumno o alumna
 
 ## Resultados de pruebas

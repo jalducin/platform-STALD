@@ -41,8 +41,8 @@
   instrucciones del reporte
 - [x] 3.3 Integración en Inglés, rama `feature/integracion-ingles-pro-login`:
   - `ingles.html` carga `comun/auth.js`;
-  - `api()` de `ingles/comun.js` manda el token y, si la sesión vence, llama a `sesionVencida()`;
-  - `ingles/app.js` arranca con `StaldAuth.iniciar`, usa la sesión o, durante la transición, el correo de antes;
+  - `api()` de `clases/ingles/comun.js` manda el token y, si la sesión vence, llama a `sesionVencida()`;
+  - `clases/ingles/app.js` arranca con `StaldAuth.iniciar`, usa la sesión o, durante la transición, el correo de antes;
   - si no hay ninguno, `mostrarEntrada()` muestra la entrada con enlace;
   - 🚪 Cerrar sesión usa `StaldAuth.salir()`.
 

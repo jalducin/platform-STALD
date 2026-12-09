@@ -109,6 +109,6 @@ solo»), «R / L Derrape», «X / Y Ítem» y «B Frenar», y el aviso de arranq
 
 ## Verificación
 
-E2E `tests/e2e/e2e-karts.js` (toques reales por CDP, control físico simulado con `navigator.getGamepads` en
+E2E `tests/e2e/juegos/e2e-karts.js` (toques reales por CDP, control físico simulado con `navigator.getGamepads` en
 `addInitScript`) y revisión de capturas a 320×640, 390×844 y 844×390, suelto (`juegos/karts.html?prueba=1`) y dentro
 de `juegos.html?arcadePrueba=1`.

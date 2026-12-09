@@ -7,7 +7,7 @@
 - [x] 1.1 E2E de diagnóstico: ganar la carrera 1 de las 4 copas en Juegos (Reinos con el piloto de prueba manejando
   una vuelta de verdad y una carrera completa a velocidad real) y la Copa Reinos en sala; revisar tabla, PUT/POST y
   recarga
-- [x] 1.2 Prueba que falla: `server/karts_puntos_copas_test.ts` (cada copa de `KartsPistas.COPAS`: carrera 1 en 1.er
+- [x] 1.2 Prueba que falla: `server/juegos/karts_puntos_copas_test.ts` (cada copa de `KartsPistas.COPAS`: carrera 1 en 1.er
   lugar → 15 guardados y aceptados por el servidor; copa completa; récord de una carrera de más de 15 min; copas y
   topes derivados de las definiciones)
 
@@ -15,15 +15,15 @@
 
 - [x] 2.1 `juegos/karts-pistas.js`: `PUNTOS_CARRERA`, `PUNTOS_COPA_MAX`, `RECORD_MIN_MS`/`RECORD_MAX_MS`,
   `copaNueva`, `anotarRecord`, `sumarCarreraCopa`
-- [x] 2.2 `server/progreso.ts`: validación de Karts derivada de `KartsPistas` (sin listas fijas)
+- [x] 2.2 `server/juegos/progreso.ts`: validación de Karts derivada de `KartsPistas` (sin listas fijas)
 - [x] 2.3 `juegos/karts.html`: usa las reglas compartidas; aviso con motivo si no se guarda; puntos en «Continuar»
 - [x] 2.4 `juegos/app/arcade.js`: motivo del error al guardar y aviso del tiempo rechazado en la copa en sala
 - [x] 2.5 `?v=` de `karts-pistas.js` y `app/arcade.js` arriba de `main`
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 3.1 `server/progreso_test.ts` y `server/karts_curvas_test.ts` siguen en verde con la validación derivada
-- [x] 3.2 `tests/e2e/e2e-karts.js` (`probarPuntosCopas`) y `tests/e2e/e2e-karts-vivo.js` (`copaReinosEnSala`) en la
+- [x] 3.1 `server/juegos/progreso_test.ts` y `server/juegos/karts_curvas_test.ts` siguen en verde con la validación derivada
+- [x] 3.2 `tests/e2e/juegos/e2e-karts.js` (`probarPuntosCopas`) y `tests/e2e/juegos/e2e-karts-vivo.js` (`copaReinosEnSala`) en la
   corrida completa; tiempos máximos de `correr.sh`
 
 ## 4. Pruebas y verificación de estado (OBLIGATORIO)

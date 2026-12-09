@@ -26,7 +26,7 @@ control físico conectado no hace nada en Karts.
   sondeo que ya hace `mando.js`.
 - **Distribución:** en celular vertical el mando va debajo de la pista; en horizontal, encimado en las esquinas sin
   tapar la pista ni el minimapa, y solo durante la carrera y la pausa. Tutorial de 3 s con los botones del mando.
-- **Pruebas:** se amplía `tests/e2e/e2e-karts.js` (TDD) con el mando: preferencia tras recargar, cruceta con toques
+- **Pruebas:** se amplía `tests/e2e/juegos/e2e-karts.js` (TDD) con el mando: preferencia tras recargar, cruceta con toques
   reales, A con «Con botón», R + dirección → mini-turbo, X usa el ítem, START pausa, control físico simulado y
   distribución a 320, 390 y 844×390, suelto y dentro de `juegos.html`.
 - **Documentación:** `docs/frontend-standards.md` (secciones de Karts y «Mando de Arcade»).
@@ -49,6 +49,6 @@ progreso o los mensajes con `juegos.html`; Futbolito y Billar.
   Notion.
 - **Datos personales:** ninguno. La preferencia `karts_control` (valor nuevo `mando`) vive solo en el navegador.
   Matriz de acceso: sin cambios (no hay datos nuevos en el servidor).
-- **Pruebas:** `tests/e2e/e2e-karts.js` (ampliada); siguen corriendo `mando`, `plataformas`, `dragon-run` y `juegos`.
+- **Pruebas:** `tests/e2e/juegos/e2e-karts.js` (ampliada); siguen corriendo `mando`, `plataformas`, `dragon-run` y `juegos`.
 - **Acciones externas:** ninguna. Pendiente para el usuario tras el merge: probar en un Android, un iPhone y con un
   control físico real.

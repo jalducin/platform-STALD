@@ -11,23 +11,23 @@
 
 ## 2. Servidor (TDD)
 
-- [x] 2.1 Pruebas que fallan (`server/ocultar_grupos_test.ts`): ocultar/mostrar solo admin (403 alumna, 401 sin
+- [x] 2.1 Pruebas que fallan (`server/clases/ocultar_grupos_test.ts`): ocultar/mostrar solo admin (403 alumna, 401 sin
   sesión), 400 `grupo_inexistente` / `oculto_invalido` / `json_invalido`, `sinCambio`, editar el grupo no toca la
   bandera, `GET /ingles/grupos` con `ocultoAdmin`; `/ingles/resumen` sin el grupo oculto por omisión y con él con
   `ocultos=1` o `grupo=<oculto>`; alumna del grupo oculto: `/ingles/data`, `/ingles/actividades` (grupo, horario y
   Meet sin la bandera) y una entrega que se guarda
-- [x] 2.2 `server/grupos.ts`: `oculto_admin` en `Grupo`, `ocultoAdmin` en `GET`, ruta `/ocultar`, `grupoOcultoAdmin`
-- [x] 2.3 `server/resumen.ts` y `server/main.ts`: filtro de grupos ocultos con `ocultos=1` y `ocultos` en la respuesta
+- [x] 2.2 `server/clases/grupos.ts`: `oculto_admin` en `Grupo`, `ocultoAdmin` en `GET`, ruta `/ocultar`, `grupoOcultoAdmin`
+- [x] 2.3 `server/clases/resumen.ts` y `server/main.ts`: filtro de grupos ocultos con `ocultos=1` y `ocultos` en la respuesta
 
 ## 3. Frontend (cambios mínimos)
 
-- [x] 3.1 `ingles/admin.js`: `ocultoEnPanel`, interruptor «Mostrar grupos ocultos (N)», botón «👁️ Ocultar del panel» /
+- [x] 3.1 `clases/ingles/admin.js`: `ocultoEnPanel`, interruptor «Mostrar grupos ocultos (N)», botón «👁️ Ocultar del panel» /
   «Mostrar en el panel», filtro en Registro, selector y ranking
-- [x] 3.2 `ingles/tablero.js` (names y `ocultos=1` en el resumen), `ingles/comun.js` (conteo de «Esta semana»),
-  `ingles/app.js` (eventos); `?v=` en `ingles.html`
-- [x] 3.3 `ingles/presentacion.js`: guion y retroalimentación del Meet sin grupos ocultos; el interruptor se apaga
+- [x] 3.2 `clases/ingles/tablero.js` (names y `ocultos=1` en el resumen), `clases/ingles/comun.js` (conteo de «Esta semana»),
+  `clases/ingles/app.js` (eventos); `?v=` en `ingles.html`
+- [x] 3.3 `clases/ingles/presentacion.js`: guion y retroalimentación del Meet sin grupos ocultos; el interruptor se apaga
   solo cuando ya no queda ningún grupo oculto (hallazgos de `revisor-solo-lectura`, diseño §3 y §4)
-- [x] 3.5 Tras el merge de `main` (rediseño RPG, `rpg-fase2-ingles`): «👥 Todos los nicks» de `ingles/rpg-ingles.js`
+- [x] 3.5 Tras el merge de `main` (rediseño RPG, `rpg-fase2-ingles`): «👥 Todos los nicks» de `clases/ingles/rpg-ingles.js`
   sin grupos ocultos (la cola «Por revisar» los conserva, diseño §3); `?v=` subidos por encima de los de `main`
   (`comun.js?v=7`, `tablero.js?v=4`, `app.js?v=6`, `rpg-ingles.js?v=2`)
 - [x] 3.4 E2E `ocultar-grupos`: conteo «con intentos» de «Esta semana», guion del Meet, selector que vuelve a «Todos

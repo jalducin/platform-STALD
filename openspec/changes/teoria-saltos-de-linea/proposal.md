@@ -1,6 +1,6 @@
 ## Why
 
-En la teoría de las clases, `renderTeoria()` (`ingles/comun.js`) pinta `texto` en un `<div class="r">` que junta los
+En la teoría de las clases, `renderTeoria()` (`clases/ingles/comun.js`) pinta `texto` en un `<div class="r">` que junta los
 saltos de línea y la sangría. El código de ejemplo (Python de Tecnología de Secundaria; Python, MCP y entrevistas en
 la ruta del profe) se ve en un solo renglón y no se entiende. Los enunciados de los ejercicios ya lo respetan
 (`.q .e { white-space: pre-wrap }`, cambio `examen-secundaria`), la teoría no.
@@ -12,11 +12,11 @@ etiquetas cortas.
 
 ## What Changes
 
-- **Frontend (`ingles/comun.js`, `ingles/ingles.css`):** el `texto` de la teoría lleva la clase `teoria-texto` con
+- **Frontend (`clases/ingles/comun.js`, `clases/ingles/ingles.css`):** el `texto` de la teoría lleva la clase `teoria-texto` con
   `white-space: pre-wrap` (respeta saltos y sangría) y `overflow-wrap: anywhere` (una línea larga de código se parte
   en lugar de dar scroll horizontal a 360 px). Las listas `.teo-list` (puntos y tips) también usan `pre-wrap`.
   Un texto de una sola línea se ve igual que antes.
-- **Diapositiva `teoria` del Meet (`ingles/presentacion.js`, `ingles/presentacion.css`):** el `texto` (`.s-lead`) y
+- **Diapositiva `teoria` del Meet (`clases/ingles/presentacion.js`, `clases/ingles/presentacion.css`):** el `texto` (`.s-lead`) y
   los `puntos` (`.s-points`) respetan los saltos igual.
 - **Enlaces de apoyo de la clase de Secundaria (`.sec-enlaces .btn`, paso «Video»):** la verificación visual con la
   clase real `sec-tec-2026-11-24` mostró scroll horizontal a 360 px por los botones «📖 Documentación oficial de
@@ -39,8 +39,8 @@ Juegos no usa `renderTeoria`.
 
 ## Impact
 
-- Superficies: `ingles.html` (`ingles/comun.js`, `ingles/ingles.css`, `ingles/presentacion.js`,
-  `ingles/presentacion.css`); `secundaria.html` es un puente a `ingles.html` y no cambia. Sin servidor, sin
+- Superficies: `ingles.html` (`clases/ingles/comun.js`, `clases/ingles/ingles.css`, `clases/ingles/presentacion.js`,
+  `clases/ingles/presentacion.css`); `secundaria.html` es un puente a `ingles.html` y no cambia. Sin servidor, sin
   Postgres/Realtime/Auth, sin repo de datos, sin Notion.
 - Contrato HTTP y de datos: sin cambios de forma; `texto` ya viaja con sus `\n`.
 - Matriz de acceso: sin cambios (es presentación del contenido que ya ve cada quien).

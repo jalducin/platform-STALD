@@ -49,6 +49,12 @@ ORDEN=(actividades-datos material alta-alumnos baja-ingles inicio-lunes segunda-
 #   pro     solo --pg; copia y migración limpias
 #   base    copia limpia, sin Postgres
 #   despues sin Postgres y con LOGIN_TRANSICION_HASTA en el pasado
+# Cada prueba vive en la carpeta de su área: clases/ (Inglés y Secundaria), juegos/ o plataforma/ (portal y login).
+archivo_de() { # $1 = prueba → ruta relativa a tests/e2e, o nada si no existe
+  local c
+  for c in clases juegos plataforma; do [ -f "$E2E/$c/e2e-$1.js" ] && { echo "$c/e2e-$1.js"; return; }; done
+}
+
 fase_de() {
   case $1 in
     actividades-datos | material | alta-alumnos | baja-ingles | inicio-lunes | segunda-oportunidad | pronunciacion | profe-grupo | ruta-profe | profe-diseno | ingles-diseno-profe | profe-horario | ingles-admin | presentar | presentacion-cabe | examen-secundaria | secundaria-clases | secundaria-clase | secundaria-dashboard | secundaria-adelantar | misiones | autoguardado | ordenar-emparejar | teoria-diagramas | rpg-ingles | misiones-ingles | ingles-alumno-diseno | navegacion-dispositivos | autoguardado-todo | revision-profe) echo ingles ;;
@@ -90,7 +96,7 @@ DATOS_ORIGEN=$(cd "$DATOS_ORIGEN" && pwd)
 case $PUERTO_API$PUERTO_WEB in *[!0-9]*) error "los puertos deben ser números" ;; esac
 [ "$PUERTO_API" != "$PUERTO_WEB" ] || error "los puertos de API y estáticos deben ser distintos"
 for n in ${PEDIDAS[@]+"${PEDIDAS[@]}"}; do
-  [ -f "$E2E/e2e-$n.js" ] || error "prueba desconocida: $n. Disponibles: ${ORDEN[*]}"
+  [ -n "$(archivo_de "$n")" ] || error "prueba desconocida: $n. Disponibles: ${ORDEN[*]}"
 done
 [ -d "$E2E/node_modules/playwright" ] || error "falta Playwright: corre 'npm install' en tests/e2e (y 'npx playwright install chromium' si no tienes CHROME)"
 if [ $PG = 1 ]; then
@@ -229,7 +235,7 @@ PY
   fi
   if [ $PG = 1 ] && { [ "$1" = ingles ] || solo_pg "$1"; }; then
     limpiar_pg
-    (cd "$RAIZ" && "${DENO[@]}" run -A herramientas/migrar-ingles.ts --datos "$(nativo "$COPIA")") > "$SALIDA/migracion-$1.log" 2>&1 ||
+    (cd "$RAIZ" && "${DENO[@]}" run -A herramientas/clases/migrar-ingles.ts --datos "$(nativo "$COPIA")") > "$SALIDA/migracion-$1.log" 2>&1 ||
       { echo "ERROR: falló la migración a stald_test_* (ver salida/migracion-$1.log)" >&2; return 1; }
     pg POST stald_test_grupos '{"id":"grupo-1","nombre":"Grupo 1","orden":0}' >/dev/null
   fi
@@ -260,7 +266,7 @@ correr() { # $1 = prueba
   [ "$n" = navegacion-dispositivos ] && max=$((TIEMPO_MAX + 600)) # 8 tareas × 5 tamaños, anchos, teclado y enlaces profundos (openspec: navegacion-dispositivos)
   [ "$n" = karts ] && max=$((TIEMPO_MAX + 1140)) # karts-copa-espacio: 4 pistas espaciales (vuelta, caída, fps) y la Copa del Espacio (+480); karts-copa-reinos: 4 pistas con interiores (+420); karts-puntos-copas: carrera 1 de las 4 copas con recarga (+240)
   (cd "$E2E" && BASE=$BASE API=$API DATA="$(nativo "$COPIA")" SALIDA="$(nativo "$SALIDA")" \
-    timeout "$max" node "e2e-$n.js") > "$out" 2>&1
+    timeout "$max" node "$(archivo_de "$n")") > "$out" 2>&1
   rc=$?
   p=$(grep -c '^PASS' "$out"); f=$(grep -cE '^FAIL|ERROR' "$out")
   # OMIT: la prueba sale con 0 y avisa que le faltan datos (p. ej. pronunciacion sin ruta del profe); no cuenta como falla.

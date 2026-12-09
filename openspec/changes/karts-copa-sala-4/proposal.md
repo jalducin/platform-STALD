@@ -34,7 +34,7 @@ Fuera de alcance (otros agentes en paralelo): 3 vueltas (43b) y cambiar el tipo 
 (43c). La regla no depende del número de vueltas.
 
 Superficies: `juegos.html` (`juegos/app/arcade.js`, `juegos/karts-copa.js`), `juegos/karts.html`, servidor Deno
-(`server/karts_copa.ts`, `server/salas.ts`, `server/carreras.ts`). Sin cambios en Postgres (no se escribe en tablas
+(`server/juegos/karts_copa.ts`, `server/juegos/salas.ts`, `server/juegos/carreras.ts`). Sin cambios en Postgres (no se escribe en tablas
 `stald_*` desde este cambio), Realtime, Auth, repo de datos ni Notion. Sin acciones externas.
 
 Matriz de acceso: sin cambios. Los reportes de cada carrera siguen siendo de cada persona de la sala (403 a quien no

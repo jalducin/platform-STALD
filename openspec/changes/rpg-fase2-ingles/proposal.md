@@ -15,7 +15,7 @@ consentimientos») y los quita del paraguas.
 ## What Changes
 
 - **Tablero RPG en Inglés** (`ingles.html`, «🏠 Inicio» de alumnos y alumnas): barra de nivel, rango, XP del nivel,
-  insignias y racha con `comun/gamificacion.js` y la barra de `ingles/secundaria-inicio.js`; «Mundo actual» (🏝️ Isla
+  insignias y racha con `comun/gamificacion.js` y la barra de `clases/secundaria/secundaria-inicio.js`; «Mundo actual» (🏝️ Isla
   del Alfabeto). Sin cambios en «Esta semana», «Para ponerte al día», la próxima clase por Meet ni «Material».
 - **Nick de Juegos como apodo público:** el servidor lo revisa (sin correos, teléfonos, nombres de pila del registro ni
   palabras bloqueadas). Queda «pendiente» hasta que el profe lo aprueba y vuelve a «pendiente» si cambia en Juegos
@@ -49,11 +49,11 @@ consentimientos») y los quita del paraguas.
 
 ## Impact
 
-- **Superficies:** `ingles.html` (alumno y admin), `ingles/rpg-ingles.js` y `ingles/rpg-ingles.css` (nuevos),
-  `ingles/alumno.js`, `ingles/app.js`, `ingles/comun.js`, `ingles/tablero.js`, `ingles/secundaria-inicio.js`
+- **Superficies:** `ingles.html` (alumno y admin), `clases/ingles/rpg-ingles.js` y `clases/ingles/rpg-ingles.css` (nuevos),
+  `clases/ingles/alumno.js`, `clases/ingles/app.js`, `clases/ingles/comun.js`, `clases/ingles/tablero.js`, `clases/secundaria/secundaria-inicio.js`
   (`barraRpg` acepta el total de insignias), `comun/constancia.js` (nuevo).
-- **Servidor Deno:** `server/gamificacion.ts`, `server/interruptores.ts`, `server/cache_ranking.ts` (nuevos),
-  `server/main.ts` (rutas), `server/db.ts` (prefijo `gamificacion/` a Postgres), `server/juegos.ts` (invalida la caché
+- **Servidor Deno:** `server/clases/gamificacion.ts`, `server/interruptores.ts`, `server/cache_ranking.ts` (nuevos),
+  `server/main.ts` (rutas), `server/db.ts` (prefijo `gamificacion/` a Postgres), `server/juegos/juegos.ts` (invalida la caché
   del ranking al cambiar un nick).
 - **Postgres de Supabase:** documentos nuevos en `stald_docs` (llave `ranking` en `config/interruptores.json`, `gamificacion/config.json`,
   `gamificacion/perfiles/<slug>.json`); sin migración ni tablas nuevas. Auth, Realtime y Notion: sin cambios.

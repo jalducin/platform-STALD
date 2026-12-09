@@ -7,7 +7,7 @@
   'use strict';
 
   // ---------- Temas del selector ----------
-  // Igual que TEMAS_INGLES en server/salas.ts.
+  // Igual que TEMAS_INGLES en server/juegos/salas.ts.
   const TEMAS = [
     { id: 'todo', t: 'Todo', emoji: '🌈', d: 'Todos los temas mezclados' },
     { id: 'tobe', t: 'To be', emoji: '🟰', d: 'am / is / are · was / were' },

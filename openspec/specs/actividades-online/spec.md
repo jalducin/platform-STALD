@@ -325,7 +325,7 @@ todos los pares unidos.
 
 ### Requirement: Ciclo completo de los ejercicios de fichas y pares
 Los tipos `ordenar` y `emparejar` SHALL funcionar igual que los demás tipos en todo el ciclo:
-- validación del contenido (`validateItem` y `server/validar_semana.ts`): campos obligatorios, 3 a 6 pares, sin
+- validación del contenido (`validateItem` y `server/clases/validar_semana.ts`): campos obligatorios, 3 a 6 pares, sin
   fichas repetidas entre `palabras` y `distractores`, ni textos repetidos en un mismo lado de los pares;
 - intento de corrección, con las correctas fijas y armadas;
 - autoguardado en el aparato y en la cuenta (`PUT /<id>/borrador`), con el avance parcial de los pares;

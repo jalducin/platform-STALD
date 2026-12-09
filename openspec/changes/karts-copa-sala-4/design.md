@@ -1,6 +1,6 @@
 ## 1. Diagnóstico: por qué la copa «solo tuvo 2 carreras»
 
-Hipótesis revisadas (con pruebas de Deno en `server/karts_copa_sala_4_test.ts` y lectura del código):
+Hipótesis revisadas (con pruebas de Deno en `server/juegos/karts_copa_sala_4_test.ts` y lectura del código):
 
 | Hipótesis | Resultado |
 |---|---|

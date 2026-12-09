@@ -4,15 +4,15 @@
 
 ## 1. Catálogo y generador
 
-- [x] 1.1 Prueba que falla primero: `server/material_indice_test.ts` (campos, URL de Pages, PDF existente, páginas
+- [x] 1.1 Prueba que falla primero: `server/clases/material_indice_test.ts` (campos, URL de Pages, PDF existente, páginas
   reales, todo PDF catalogado, sin correos)
-- [x] 1.2 `ingles/material/indice.json` con la guía de los tres tiempos + *to be* (con `mes`: guías mensuales,
+- [x] 1.2 `clases/ingles/material/indice.json` con la guía de los tres tiempos + *to be* (con `mes`: guías mensuales,
   petición del profe; descripción con «🤖 Practica con IA»)
 - [x] 1.3 `generar-pdf.ts`: opción `--todas` y aviso de páginas por PDF
 
 ## 2. Sección en Inglés y atajo en el portal
 
-- [x] 2.1 `ingles/material.js` (carga del catálogo y tarjetas) y estilos en `ingles/ingles.css` (390 px)
+- [x] 2.1 `clases/ingles/material.js` (carga del catálogo y tarjetas) y estilos en `clases/ingles/ingles.css` (390 px)
 - [x] 2.2 Sección `#material` para alumnos y alumnas (barra) y para el admin (menú / «☰ Más»)
 - [x] 2.3 Pestaña «📚 Material» en la ruta del profe
 - [x] 2.4 Material bajo la caja de entrada sin sesión (no en Secundaria)
@@ -20,7 +20,7 @@
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 3.1 `tests/e2e/e2e-material.js` (alumna, admin, profe y sin sesión; 390×844 y escritorio; descarga 200
+- [x] 3.1 `tests/e2e/clases/e2e-material.js` (alumna, admin, profe y sin sesión; 390×844 y escritorio; descarga 200
   `application/pdf`; capturas) y agregarla a `correr.sh` (fase `ingles`)
 - [x] 3.2 Ajustar los conteos de pestañas de `e2e-ingles-pro.js` (alumno 6, admin escritorio 11)
 
@@ -34,7 +34,7 @@
 ## 5. Verificación manual (OBLIGATORIO) — EL AGENTE EJECUTA
 
 - [x] 5.1 Revisar las capturas (390×844 y escritorio) de alumna, admin, profe y sin sesión
-- [ ] 5.2 Tras el merge: Pages sirve `ingles/material/indice.json` (200, JSON) y `ingles.html` muestra la sección
+- [ ] 5.2 Tras el merge: Pages sirve `clases/ingles/material/indice.json` (200, JSON) y `ingles.html` muestra la sección
 
 ## 6. Documentación técnica (OBLIGATORIO)
 

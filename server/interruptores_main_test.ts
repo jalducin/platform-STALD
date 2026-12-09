@@ -7,6 +7,9 @@ await Deno.writeTextFile(dir + "/rows.json", JSON.stringify({ secundaria: [] }))
 await Deno.mkdir(dir + "/datos/config", { recursive: true });
 await Deno.writeTextFile(dir + "/datos/alumnos.json", "{}");
 await Deno.writeTextFile(dir + "/datos/config/interruptores.json", JSON.stringify({ privacidad: true, secreto: "no sale" }));
+// Otras pruebas de main dejan variables en el proceso (Postgres de prueba, Notion): sin ellas los interruptores se
+// leen del almacén en memoria, sin importar el orden en que corran los archivos.
+for (const v of ["SUPABASE_URL", "SUPABASE_SERVICE_KEY", "SUPABASE_PUBLISHABLE_KEY", "STALD_TABLAS", "NOTION_TOKEN"]) Deno.env.delete(v);
 Deno.env.set("ROWS_FIXTURE", dir + "/rows.json");
 Deno.env.set("DATA_DIR", dir + "/datos");
 Deno.env.set("SUPER_ADMIN_EMAIL", "admin@example.com");

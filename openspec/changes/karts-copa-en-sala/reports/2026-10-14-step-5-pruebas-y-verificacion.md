@@ -12,7 +12,7 @@
 - curl contra un servidor local con datos de prueba copiados (`scratchpad/data-curl`).
 
 ## Resultados de pruebas
-- Deno: 627 pasaron, 0 fallaron, 6 omitidas (las de siempre); `server/karts_copa_test.ts` 6/6. Lint: 113 archivos sin
+- Deno: 627 pasaron, 0 fallaron, 6 omitidas (las de siempre); `server/juegos/karts_copa_test.ts` 6/6. Lint: 113 archivos sin
   avisos.
 - Calidad: 317 avisos, igual que `main` (se partió `pintarCopaSala` y el despacho de la sala para no subir la
   complejidad; las llamadas en orden de la prueba de Deno llevan `NOSONAR`).

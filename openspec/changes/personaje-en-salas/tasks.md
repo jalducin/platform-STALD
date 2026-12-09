@@ -5,13 +5,13 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/personaje_sala_test.ts`: `PERSONAJES_IDS` igual a `Personajes.LISTA`; guardar el personaje del
+- [x] 1.1 `server/juegos/personaje_sala_test.ts`: `PERSONAJES_IDS` igual a `Personajes.LISTA`; guardar el personaje del
   asiento (válido), id inválido, sala de otro juego, sala ya empezada, persona que no está en la sala (entra o
   `sala_llena`) y que se vea en `GET /juegos/sala/<código>`
 
 ## 2. Servidor
 
-- [x] 2.1 `server/personajes.ts` (importa `juegos/personajes.js`) y `server/salas.ts`: `{ personaje }` en `/unirse`
+- [x] 2.1 `server/juegos/personajes.ts` (importa `juegos/personajes.js`) y `server/juegos/salas.ts`: `{ personaje }` en `/unirse`
   (marcado `// personaje-en-salas`)
 
 ## 3. Página de Juegos
@@ -29,8 +29,8 @@
 
 ## 5. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 5.1 `tests/e2e/e2e-karts-vivo.js`: sala de 3 contextos que eligen personajes distintos en la sala de espera,
-  ven el de los demás y corren con ellos (propio, rivales y fantasmas); `tests/e2e/e2e-plataformas.js`: sala de Axo
+- [x] 5.1 `tests/e2e/juegos/e2e-karts-vivo.js`: sala de 3 contextos que eligen personajes distintos en la sala de espera,
+  ven el de los demás y corren con ellos (propio, rivales y fantasmas); `tests/e2e/juegos/e2e-plataformas.js`: sala de Axo
   con el personaje elegido y preferencia recordada entre el modo individual y la sala
 
 ## 6. Ejecutar pruebas y verificar estado (OBLIGATORIO)

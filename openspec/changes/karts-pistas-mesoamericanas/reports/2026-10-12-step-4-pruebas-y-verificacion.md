@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/karts_pistas_test.ts` (primero en rojo: no existía `juegos/karts-pistas.js`)
+- `npx -y deno test -A server/juegos/karts_pistas_test.ts` (primero en rojo: no existía `juegos/karts-pistas.js`)
 - `npx -y deno test -A server/`
 - `npx -y deno lint server/` y `npx -y deno check server/main.ts`
 - `cd tests/calidad && npm run calidad` (y `node calidad.mjs --detalle` comparado con `karts.html` de `origin/main`)
@@ -13,7 +13,7 @@
 - `npx -y @fission-ai/openspec@1.4.1 validate karts-pistas-mesoamericanas --strict`
 
 ## Resultados de pruebas
-- Dirigidas (`server/karts_pistas_test.ts`): 9 pasaron, 0 fallaron. Trazados cerrados, sin encimarse, radio mínimo
+- Dirigidas (`server/juegos/karts_pistas_test.ts`): 9 pasaron, 0 fallaron. Trazados cerrados, sin encimarse, radio mínimo
   ≥ 80 px, meta en recta, mecánicas sobre el camino, trajinera determinista, minimapa encuadrado, copas, salas con
   las 4 pistas originales (igual que `MAPAS_SALA`) y progreso aceptado por `validarProgreso` con cada copa.
 - Servidor completo: 571 pasaron, 0 fallaron, 6 omitidas. Lint y revisión de tipos sin errores.

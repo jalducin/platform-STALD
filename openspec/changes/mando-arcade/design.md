@@ -18,7 +18,7 @@ control físico.
 
 **Goals:**
 - Un solo módulo `juegos/mando.js`, sin dependencias ni build, con su CSS, que cualquier juego cargue con una línea.
-- Lógica pura separada del DOM y probada con Deno (como `juegos/cartas.js` con `server/cartas_test.ts`).
+- Lógica pura separada del DOM y probada con Deno (como `juegos/cartas.js` con `server/juegos/cartas_test.ts`).
 - Entrada táctil robusta (lecciones de Karts), teclado configurable, Gamepad API y guía de controles.
 - API pequeña y estable para que Karts, Futbolito y Billar la adopten sin cambiarla.
 - Integrarlo en Axo y Dragon Run conservando sus controles actuales como alternativa elegible.

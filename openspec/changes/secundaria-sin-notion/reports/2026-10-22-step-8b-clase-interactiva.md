@@ -9,7 +9,7 @@
 - `bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 8897 --puerto-web 8898 actividades-datos segunda-oportunidad examen-secundaria autoguardado ordenar-emparejar teoria-diagramas`
 - `npx -y deno test -A server/`
 - `npx -y @fission-ai/openspec@1.4.1 validate secundaria-sin-notion --strict`
-- `node --check ingles/reproductor.js ingles/secundaria-clase.js tests/e2e/e2e-secundaria-clase.js`
+- `node --check clases/ingles/reproductor.js clases/secundaria/secundaria-clase.js tests/e2e/clases/e2e-secundaria-clase.js`
 
 ## Resultados de pruebas
 - E2E nueva `secundaria-clase`: 30/30 (360 px, oscuro y claro):
@@ -34,7 +34,7 @@
   - «Siguiente clase» ordena por `fechaLimite`; la E2E comprueba que es la siguiente por fecha.
   - Enlaces solo `http(s)` (`esWeb`) y «Abrir en YouTube» armado con el id validado.
   - Pruebas del paso deshabilitado y de localStorage bloqueado.
-  - `tasks.md` 8b.1 con el archivo real (`ingles/secundaria-clase.js`).
+  - `tasks.md` 8b.1 con el archivo real (`clases/secundaria/secundaria-clase.js`).
 - Encabezado de la clase: sin el ícono del tipo cuando el título ya trae su emoji (se veía «📘 📐»).
 
 ## Verificación de estado

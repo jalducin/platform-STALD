@@ -107,7 +107,7 @@ JUEGOS_PARTIDA.push('futbolito-arena'); TIEMPO_REAL.add('futbolito-arena'); // f
 JUEGOS_PARTIDA.push('brigada'); TIEMPO_REAL.add('brigada'); // brigada: misión cooperativa de 1 a 8 en su iframe (pintarBrigadaSala)
 // espectador (openspec: espectador-partidas): juegos en vivo cuyo iframe sabe mostrarse a quien especta (`espectador:
 // true` en `inicio`, solo escucha). Gancho para juegos en vivo nuevos (como Brigada Xalli): agregar su id aquí y en
-// ESPECTADOR_EN_VIVO de server/salas.ts.
+// ESPECTADOR_EN_VIVO de server/juegos/salas.ts.
 const ESPECTAR_EN_VIVO = new Set(['karts', 'futbol', 'futbolito-arena', 'brigada']);
 
 // Supabase Realtime (openspec: salas-realtime): si el servidor entrega `rt`, la página escucha el canal de la

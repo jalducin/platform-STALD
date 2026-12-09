@@ -4,14 +4,14 @@
 
 ## 1. Reglas y servidor
 
-- [x] 1.1 Pruebas que fallan (`server/secundaria_adelantar_test.ts`): `diaDeClase` con `dia`; retos, «Hoy te toca»,
+- [x] 1.1 Pruebas que fallan (`server/clases/secundaria_adelantar_test.ts`): `diaDeClase` con `dia`; retos, «Hoy te toca»,
   estados, horario y progreso con clases abiertas por adelantado; hecha antes a tiempo; `validateItem` con `dia`;
   `--secundaria` con apertura antes del lunes; Inglés sin cambios; `/secundaria/actividades` e `/ingles/actividades`
   con `dia` y la semana siguiente ya abierta
 - [x] 1.2 `diaDeClase` (`comun/gamificacion.js`, una línea) y `?v=2` en `ingles.html` e `index.html`
-- [x] 1.3 `Item.dia` y `validateItem` (`server/motor.ts`); `erroresApertura` (`server/semana.ts`); comentario de
-  `server/validar_semana.ts`
-- [x] 1.4 `meta` con `dia` y `visibleItems` con las semanas futuras ya abiertas en Secundaria (`server/actividades.ts`)
+- [x] 1.3 `Item.dia` y `validateItem` (`server/motor.ts`); `erroresApertura` (`server/clases/semana.ts`); comentario de
+  `server/clases/validar_semana.ts`
+- [x] 1.4 `meta` con `dia` y `visibleItems` con las semanas futuras ya abiertas en Secundaria (`server/clases/actividades.ts`)
 
 ## 2. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 

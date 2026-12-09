@@ -4,13 +4,13 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/karts_salto_test.ts`: duración y altura, enfriamiento, no toca vueltas/idx/vel ni `aire`, no cruza
+- [x] 1.1 `server/juegos/karts_salto_test.ts`: duración y altura, enfriamiento, no toca vueltas/idx/vel ni `aire`, no cruza
   huecos de las pistas espaciales ni el cenote, esquiva cáscara y bola y no cohete, rayo ni roca, giro suave en el
   aire, salto + giro = derrape.
-- [x] 1.2 `tests/e2e/e2e-karts.js` (`KARTS_SOLO=salto`): botón «⤴ SALTO» con toques reales en Botones, Joystick y
+- [x] 1.2 `tests/e2e/juegos/e2e-karts.js` (`KARTS_SOLO=salto`): botón «⤴ SALTO» con toques reales en Botones, Joystick y
   Sensor a 390×844 y 844×390 (sube y baja, sin encimarse, capturas y kart en el aire), enfriamiento, salto + giro =
   derrape, mando (R) y teclado (ESPACIO), esquiva una cáscara, no cruza un hueco del espacio, tutorial.
-- [x] 1.3 `tests/e2e/e2e-karts-vivo.js`: la otra persona ve la altura del brinco (canal simulado).
+- [x] 1.3 `tests/e2e/juegos/e2e-karts-vivo.js`: la otra persona ve la altura del brinco (canal simulado).
 - [x] 1.4 Correr y confirmar que fallan antes de implementar (las unitarias fallaron sin el módulo; las E2E se
   escribieron junto con la implementación y se iteraron con `KARTS_SOLO=salto`).
 

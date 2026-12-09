@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/karts_plazo_45_test.ts` (primero en rojo: 2 de 4 fallan con `PLAZO_MS` = 30 000)
+- `npx -y deno test -A server/juegos/karts_plazo_45_test.ts` (primero en rojo: 2 de 4 fallan con `PLAZO_MS` = 30 000)
 - `npx -y deno test -A server/` · `npx -y deno check server/main.ts` · `npx -y deno lint server/`
 - `cd tests/calidad && npm run calidad`
 - `CHROME=… bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 10251 --puerto-web 10261 karts-vivo karts-puntos espectador`

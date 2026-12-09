@@ -60,7 +60,7 @@ nivel para que se sienta como un juego de karts de verdad (con personajes y marc
 - **Superficies:** `juegos/karts.html` y una línea de `juegos.html` (el iframe de Arcade agrega
   `accelerometer; gyroscope` a `allow` para el sensor). No toca el servidor, `juegos/arcade.js`,
   `juegos/plataformas.html`, `index.html`, `ingles.html`, `secundaria.html`, Notion, Postgres `stald_*` ni Supabase.
-- **Pruebas:** `tests/e2e/e2e-karts.js` (toques reales con CDP para joystick, botones y multitáctil; sensor con
+- **Pruebas:** `tests/e2e/juegos/e2e-karts.js` (toques reales con CDP para joystick, botones y multitáctil; sensor con
   eventos `deviceorientation`; permiso negado y sin lecturas; preferencia guardada; minimapa sin encimarse;
   capturas en vertical, horizontal y escritorio).
 - **Datos:** solo `localStorage` del navegador (preferencia de control y sensibilidad); ningún dato nuevo en el

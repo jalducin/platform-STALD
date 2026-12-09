@@ -6,8 +6,8 @@
 
 ## Comandos ejecutados
 
-- TDD: `npx -y deno test -A server/arena_motor_test.ts` antes del motor (falla de tipos por el módulo inexistente), y
-  lo mismo con `server/arena_red_test.ts` y `server/arena_test.ts` antes de la red y del servidor.
+- TDD: `npx -y deno test -A server/juegos/arena_motor_test.ts` antes del motor (falla de tipos por el módulo inexistente), y
+  lo mismo con `server/juegos/arena_red_test.ts` y `server/juegos/arena_test.ts` antes de la red y del servidor.
 - `npx -y deno test -A server/` · `npx -y deno lint server/` · `npx -y deno check server/main.ts`
 - `cd tests/calidad && npm run calidad` (y `node calidad.mjs --archivo …` sobre los archivos compartidos con la versión
   de `origin/main` para comparar)
@@ -18,8 +18,8 @@
 
 ## Resultados de pruebas
 
-- Dirigidas: `server/arena_motor_test.ts` 13/13, `server/arena_red_test.ts` 7/7, `server/arena_test.ts` 6/6,
-  `server/mesas_test.ts` 3/3.
+- Dirigidas: `server/juegos/arena_motor_test.ts` 13/13, `server/juegos/arena_red_test.ts` 7/7, `server/juegos/arena_test.ts` 6/6,
+  `server/juegos/mesas_test.ts` 3/3.
   - IA (8 semillas, 1 vs 1 a 3 goles): un jugador «de niña o niño» (corre al balón y aprieta A sin buscar el momento)
     le gana a Fácil 8 de 8; Difícil le gana a Fácil 8 de 8 (contra Medio y Difícil ese jugador de reflejos perfectos gana más de la mitad: la IA no hace trampa de velocidad).
   - Red 2 vs 2 con 120 ms, 8 % de pérdida y 20 % de desorden (y el reloj de las páginas distinto al del canal): mismo
@@ -31,7 +31,7 @@
   - Foto 2 vs 2 < 420 B; entrada < 50 B; error de posición ≤ 0.025 u y de dirección ≤ 1/64 de vuelta.
 - Suite del servidor: 677 pasaron, 0 fallaron, 6 omitidas (35 s). `deno lint` y `deno check` sin problemas.
 - Calidad: los archivos nuevos (`juegos/arena-motor.js`, `juegos/arena-red.js`, `juegos/futbolito-arena.html`,
-  `server/arena*.ts`) tienen 0 avisos. Los compartidos (`server/salas.ts`, `server/juegos.ts`, `juegos/mesas.js`,
+  `server/arena*.ts`) tienen 0 avisos. Los compartidos (`server/juegos/salas.ts`, `server/juegos/juegos.ts`, `juegos/mesas.js`,
   `juegos/app/*`) tienen exactamente los mismos avisos que en `origin/main`. Total del repo: 317.
 - E2E: `futbolito-arena` 38/38, `futbol` 52/52, `juegos` 31/31, `categorias` 49/49, `partidas` 15/15, `emocion` 45/45,
   `mando` 64/64, `futbol-en-linea` 18/18. Con la máquina cargada por otros agentes (≈ 70 % de CPU, ~100 procesos de

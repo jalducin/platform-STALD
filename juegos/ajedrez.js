@@ -1,4 +1,4 @@
-// Motor de ajedrez (openspec: ajedrez). Sin DOM: lo usan juegos.html y las pruebas de Deno (server/ajedrez_test.ts).
+// Motor de ajedrez (openspec: ajedrez). Sin DOM: lo usan juegos.html y las pruebas de Deno (server/juegos/ajedrez_test.ts).
 // Tablero 0x88 (128 casillas; fila 0 = rango 8). Piezas: mayúsculas blancas, minúsculas negras.
 (function (g) {
   'use strict';

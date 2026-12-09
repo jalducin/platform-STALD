@@ -7,7 +7,7 @@
 
 - [x] 1.1 `estilos/ui.css`: tokens `--rpg-*` (claro, oscuro y `data-theme`) y componentes `.rpg-num`, `.rpg-etiqueta`,
   `.rpg-xp-barra`, `.rpg-xp-chip`, `.rpg-dato*` y `.rpg-contador`, con respaldos para los tokens base
-- [x] 1.2 `ingles/secundaria.css` sin esas reglas (`?v=2`) e `ingles.html` con `estilos/ui.css?v=1` antes de él
+- [x] 1.2 `clases/secundaria/secundaria.css` sin esas reglas (`?v=2`) e `ingles.html` con `estilos/ui.css?v=1` antes de él
 - [x] 1.3 E2E `secundaria-dashboard` en verde (puertos 8931/8932, copia temporal de datos)
 
 ## 2. Juegos (segundo PR)

@@ -11,29 +11,29 @@
 
 ## 2. Servidor
 
-- [x] 2.1 TDD: `server/panel_main_test.ts` (rojo antes de implementar): admin 200 con las cuatro partes y sin correos;
+- [x] 2.1 TDD: `server/clases/panel_main_test.ts` (rojo antes de implementar): admin 200 con las cuatro partes y sin correos;
   alumna 403; sin sesión 401; `?grupo=` y `?ocultos=1` llegan al resumen; falla parcial (entregas, resumen y grupos
   caídos por separado → 200, parte con `error`, `fallas`, las demás completas); sin Postgres `grupos.error =
   "sin_base"` sin falla; `/ingles/data?incluir=panel` del admin trae `panel` y el de la alumna no
-- [x] 2.2 `server/panel.ts` (`armarPanel`, `handlePanel`) y en `server/main.ts` la ruta `/ingles/panel` y
+- [x] 2.2 `server/clases/panel.ts` (`armarPanel`, `handlePanel`) y en `server/main.ts` la ruta `/ingles/panel` y
   `incluir=panel` en `/ingles/data` (panel en paralelo con las filas)
 
 ## 3. Página del admin
 
-- [x] 3.1 `ingles/app.js`: `loadFor` pide `/ingles/data?incluir=panel` y aplica el panel; sin `panel` (servidor
+- [x] 3.1 `clases/ingles/app.js`: `loadFor` pide `/ingles/data?incluir=panel` y aplica el panel; sin `panel` (servidor
   viejo) cae al camino de antes; carga perezosa en `aplicarRuta` (Registro, Juegos, Alumnos, Entregas)
-- [x] 3.2 `ingles/admin.js`: `aplicarPanel`, `refrescarPanel` (`/ingles/panel`), `cargarRegistroAdmin` (lista con
+- [x] 3.2 `clases/ingles/admin.js`: `aplicarPanel`, `refrescarPanel` (`/ingles/panel`), `cargarRegistroAdmin` (lista con
   correos solo en Registro, repinta solo la lista), juegos bajo demanda (`#juegos-admin`, `[data-juegos-slot]`,
   cajón), ocultar/mostrar grupo con una petición
-- [x] 3.3 `ingles/tablero.js`: `cargarResumen` sin pedir la bandeja; aviso `#panel-avisos` con «🔄 Reintentar»;
+- [x] 3.3 `clases/ingles/tablero.js`: `cargarResumen` sin pedir la bandeja; aviso `#panel-avisos` con «🔄 Reintentar»;
   cajón pide juegos
 - [x] 3.6 Revisión `revisor-solo-lectura`: cajón repintado tras mover de grupo, «Por revisar» repintado con el
   contador, resumen del panel solo si coincide el filtro, cargas perezosas descartadas tras recargar (generación), aviso
   por sección en Registro sin id repetido, respaldo sin `panel` pide la bandeja; E2E cuentan las peticiones al ocultar y
   al abrir Registro y Juegos
 - [x] 3.5 Merge de `main` (#248–#250, contador de «📥 Entregas» en la barra) y un solo dato para «📥 Por revisar» y el
-  contador: `entregas: { pendientes, ingles, secundaria }` en el panel (`server/panel.ts`, pruebas Deno), `conteoEntregas()`
-  en `tablero.js` y `entregasPendientes()` en `app.js`, desglose «Inglés N · Secundaria M» (`ingles/panel-profe.css`);
+  contador: `entregas: { pendientes, ingles, secundaria }` en el panel (`server/clases/panel.ts`, pruebas Deno), `conteoEntregas()`
+  en `tablero.js` y `entregasPendientes()` en `app.js`, desglose «Inglés N · Secundaria M» (`clases/ingles/panel-profe.css`);
   E2E `ingles-admin` (contador = mosaico; 2 listas y caída simuladas en el panel) e `ingles-diseno-profe`
 - [x] 3.4 `?v=` de los scripts tocados en `ingles.html`
 

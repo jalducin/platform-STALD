@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `deno test -A server/profe_test.ts` (antes de implementar: 1 falla esperada; después: 9 pasan)
+- `deno test -A server/clases/profe_test.ts` (antes de implementar: 1 falla esperada; después: 9 pasan)
 - `deno test -A server/`
 - `deno check server/main.ts`
 - `deno lint server/`

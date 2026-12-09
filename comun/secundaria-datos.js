@@ -1,6 +1,6 @@
 // Datos del tablero de Secundaria (openspec: secundaria-dashboard): reglas puras, sin DOM ni peticiones. Las usan
 // ingles.html?modo=secundaria (Inicio, «📅 Esta semana», «🗓️ Mi horario» y «📚 Mis materias»), el bloque
-// «🗓️ Mi horario» del portal (index.html) y server/secundaria_tablero_test.ts. Script clásico: expone
+// «🗓️ Mi horario» del portal (index.html) y server/clases/secundaria_tablero_test.ts. Script clásico: expone
 // `globalThis.SecundariaDatos`. Requiere comun/gamificacion.js cargado antes.
 (function (g) {
   'use strict';

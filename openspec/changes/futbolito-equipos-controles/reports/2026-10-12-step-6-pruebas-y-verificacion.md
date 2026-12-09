@@ -12,14 +12,14 @@
 - Diagnóstico previo: `tests/e2e/salida/diag.js` y `diag2.js` (resultados en `design.md` §1)
 
 ## TDD (rojo antes de implementar)
-- Deno: `server/futbolito_equipos_test.ts` falló al cargar (`server/futbolito.ts` no existía).
+- Deno: `server/juegos/futbolito_equipos_test.ts` falló al cargar (`server/juegos/futbolito.ts` no existía).
 - E2E: `futbolito` falló en la ayuda «PATEA» y en `#c-patea` (no existían); `billar` falló en el selector, en
   «tocar la mesa sin arrastrar no cambia la mira» (`0 → 1940`) y en «tocar junto a la blanca no dispara»
   (`animando: true`), lo mismo que midió el diagnóstico.
 
 ## Resultados de pruebas
-- Deno: 474 pasaron, 0 fallaron, 6 omitidas (12 pruebas nuevas en `server/futbolito_equipos_test.ts`). En 1 de 5
-  corridas falló `dibuja: la palabra solo la recibe quien dibuja` (`server/salas_grandes_test.ts`, no tocada): compara
+- Deno: 474 pasaron, 0 fallaron, 6 omitidas (12 pruebas nuevas en `server/juegos/futbolito_equipos_test.ts`). En 1 de 5
+  corridas falló `dibuja: la palabra solo la recibe quien dibuja` (`server/juegos/salas_grandes_test.ts`, no tocada): compara
   un `secreto` aleatorio con `includes` sobre todo el cuerpo y puede coincidir por azar. Pasa sola y en las otras 4
   corridas. Es intermitente y ajena a este cambio.
 - Lint: 93 archivos sin hallazgos.
@@ -62,7 +62,7 @@ con el panel nuevo, 320×640 táctil y con mando, 844×390 táctil y con mando, 
 
 - Base: `origin/main` en `e48682c` (PR #179, Golf) + `git merge feature/futbolito-equipos-controles` (`2f8a362`).
 - Conflictos: `juegos.html` (bloques movidos a `juegos/app/salas.js`, `arcade.js` y `arranque.js`; detalle en
-  `tasks.md` §9), `server/salas.ts` (`FISICA` con golf + `mesaDe`), `docs/backend-standards.md` y
+  `tasks.md` §9), `server/juegos/salas.ts` (`FISICA` con golf + `mesaDe`), `docs/backend-standards.md` y
   `docs/frontend-standards.md` (se conservan los dos lados).
 
 ### Comandos y resultados

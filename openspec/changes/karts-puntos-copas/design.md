@@ -12,9 +12,9 @@
 
 ### 1. Una sola fuente para las reglas de la copa y de los récords
 
-`KartsPistas` (ya lo importan `server/carreras.ts` y `server/karts_copa.ts`) define `PUNTOS_CARRERA`,
+`KartsPistas` (ya lo importan `server/juegos/carreras.ts` y `server/juegos/karts_copa.ts`) define `PUNTOS_CARRERA`,
 `PUNTOS_COPA_MAX = PUNTOS_CARRERA[0] × (pistas de la copa más larga)`, `RECORD_MIN_MS`/`RECORD_MAX_MS`, `copaNueva`,
-`anotarRecord` y `sumarCarreraCopa`. `server/progreso.ts` importa `juegos/karts-pistas.js` y valida con esos valores.
+`anotarRecord` y `sumarCarreraCopa`. `server/juegos/progreso.ts` importa `juegos/karts-pistas.js` y valida con esos valores.
 `karts-pistas.js` se carga antes que `arcade.js`, así que no puede leer `Arcade.PUNTOS_COPA`; la prueba de Deno exige
 que ambas listas sean iguales.
 

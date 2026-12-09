@@ -45,8 +45,8 @@ _Ninguna._
 
 - Superficies: `juegos.html` (menú y Partidas); páginas nuevas `juegos/brigada.html`, `juegos/brigada-misiones.js`,
   `juegos/brigada-motor.js` y (PR 2) `juegos/brigada-red.js`; `juegos/app/menu.js`, `juegos/app/arcade.js`, (PR 2)
-  `juegos/app/salas.js`, `juegos/app/arranque.js` y `juegos/mesas.js`; servidor Deno: `server/brigada.ts` nuevo,
-  `server/progreso.ts`, `server/juegos.ts` y (PR 2) `server/salas.ts`. Supabase Realtime solo a través de
+  `juegos/app/salas.js`, `juegos/app/arranque.js` y `juegos/mesas.js`; servidor Deno: `server/juegos/brigada.ts` nuevo,
+  `server/juegos/progreso.ts`, `server/juegos/juegos.ts` y (PR 2) `server/juegos/salas.ts`. Supabase Realtime solo a través de
   `juegos/en-vivo.js`.
 - Archivos compartidos con otros agentes: cambios pequeños marcados `// brigada`. No se toca nada de `karts*`.
 - Datos: avance individual en el repo de datos (`juegos/progreso/brigada/<id>.json`, sin correos); el partido en sala

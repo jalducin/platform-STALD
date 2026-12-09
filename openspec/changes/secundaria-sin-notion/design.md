@@ -76,7 +76,7 @@ sigue llevando a `secundaria.html`. En el PR 2 la experiencia se mejora dentro d
 ### 6. Marca del profe
 
 `POST /ingles/grupos/secundaria { email, secundaria: boolean }` (solo admin; `handleSecundariaAlumno` en
-`server/alumnos.ts`). Al marcar, si hay filas de Notion con ese correo y su slug difiere del del nombre, guarda
+`server/clases/alumnos.ts`). Al marcar, si hay filas de Notion con ese correo y su slug difiere del del nombre, guarda
 `slugSecundaria`. Al quitar, conserva `slugSecundaria`. La UI va en el PR 2.
 
 ### 7. Notion como historial
@@ -98,8 +98,8 @@ Archivar primero `secundaria-mis-clases` y después este cambio; al archivarlo, 
 
 ## Pruebas
 
-- Deno: `server/secundaria_sin_notion_test.ts` (registro, exclusivos, caída, alumna, admin, otra persona, marca,
-  perfil) y `server/secundaria_sin_notion_main_test.ts` (main sin Notion: `/perfil`, `/secundaria/actividades`,
+- Deno: `server/clases/secundaria_sin_notion_test.ts` (registro, exclusivos, caída, alumna, admin, otra persona, marca,
+  perfil) y `server/clases/secundaria_sin_notion_main_test.ts` (main sin Notion: `/perfil`, `/secundaria/actividades`,
   admin, Juegos).
 - E2E: `portal` y `login` (Secundaria abre «📚 Mis clases» y no pide `/data`), `secundaria-clases`,
   `examen-secundaria`. PR 2: perfil con horario, botones, vista del profe, 360 px claro/oscuro.

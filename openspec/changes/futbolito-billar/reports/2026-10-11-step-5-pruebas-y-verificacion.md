@@ -6,7 +6,7 @@
 
 ## Comandos ejecutados
 - `npx -y deno test -A server/` y `npx -y deno lint server/`
-- `npx -y deno test -A server/futbolito_billar_test.ts server/fisica_test.ts server/mesas_test.ts` (TDD: primero en rojo)
+- `npx -y deno test -A server/juegos/futbolito_billar_test.ts server/juegos/fisica_test.ts server/juegos/mesas_test.ts` (TDD: primero en rojo)
 - `bash tests/e2e/correr.sh --datos <scratchpad/data> --puerto-api 8907 --puerto-web 8885 futbolito billar juegos fusion clasicos revancha karts plataformas`
 - `bash tests/e2e/correr.sh … futbolito billar` (tras los arreglos y la capa de acciones)
 - `npx -y @fission-ai/openspec@1.4.1 validate futbolito-billar --strict`

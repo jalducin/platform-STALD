@@ -1,5 +1,5 @@
 // 🎨 Dibuja y adivina (openspec: juegos-salas-grandes): partida por turnos de 3 a 12 personas con vocabulario de inglés.
-// - `globalThis.Dibuja`: reglas puras (calendario de turnos igual a server/salas_grandes.ts, simplificar el trazo).
+// - `globalThis.Dibuja`: reglas puras (calendario de turnos igual a server/juegos/salas_grandes.ts, simplificar el trazo).
 // - Sala: quien dibuja recibe la palabra del servidor (GET de la sala, solo en su turno) y manda el trazo en lotes;
 //   los demás lo ven llegar por Realtime (o el sondeo) y escriben en inglés; el servidor valida.
 // - Práctica individual: adivinar la palabra mientras su emoji se aclara.

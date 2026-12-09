@@ -7,14 +7,14 @@ en el chip de arriba. Varios botones miden menos de 44 px: `.btn.sm`, las pesta�
 `.btn.chico` de los menús de Billar, Futbolito y Fútbol Estelar. Juegos tampoco respeta el tema elegido en el portal
 (`stald_tema`).
 
-Los tokens RPG viven solo en `ingles/secundaria.css`. Para que Inglés y Juegos usen los mismos, se pasan a un CSS
+Los tokens RPG viven solo en `clases/secundaria/secundaria.css`. Para que Inglés y Juegos usen los mismos, se pasan a un CSS
 común.
 
 ## What Changes
 
 - **CSS común `estilos/ui.css`** (primer PR, pequeño): los tokens RPG (`--rpg-*`, claro y oscuro) y los componentes
   RPG reutilizables de Secundaria (`.rpg-num`, `.rpg-etiqueta`, `.rpg-xp-barra`, `.rpg-xp-chip`, `.rpg-dato*`,
-  `.rpg-contador`). Salen de `ingles/secundaria.css` sin cambiar cómo se ve Secundaria. Usan respaldos
+  `.rpg-contador`). Salen de `clases/secundaria/secundaria.css` sin cambiar cómo se ve Secundaria. Usan respaldos
   (`var(--r-md, 18px)`) para funcionar con los tokens de `estilos/stald.css` y con los de `juegos/app/juegos.css`.
   Inglés (otro agente) puede usarlo igual.
 - **Entrada de Juegos estilo RPG** (`juegos/app/menu.js`):
@@ -56,7 +56,7 @@ común.
 ## Impact
 
 - Superficies:
-  - `estilos/ui.css` (nuevo), `ingles/secundaria.css` y `ingles.html` (sin cambio visual);
+  - `estilos/ui.css` (nuevo), `clases/secundaria/secundaria.css` y `ingles.html` (sin cambio visual);
   - `juegos.html`, `juegos/app/juegos.css`, `juegos/app/menu.js` y `juegos/app/arranque.js` (el ranking cambia solo en CSS);
   - los `<style>` de `juegos/karts.html`, `futbol.html`, `futbolito-arena.html`, `billar.html`, `golf.html`,
     `futbolito.html`, `brigada.html`, `plataformas.html` y `dragon-run.html`, y `juegos/mando.js` (solo botones de menú);

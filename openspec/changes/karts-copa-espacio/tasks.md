@@ -4,7 +4,7 @@
 
 ## 1. Datos y reglas (TDD)
 
-- [x] 1.1 Prueba que falla: `server/karts_espacio_test.ts` (4 pistas cerradas, manejables y del tamaño de las
+- [x] 1.1 Prueba que falla: `server/juegos/karts_espacio_test.ts` (4 pistas cerradas, manejables y del tamaño de las
   grandes; mecánicas sobre el camino y lejos de la meta; marcas de borde; caída y rescate; portales deterministas que no
   saltan la mitad de la vuelta; plataformas y compuertas; minimapa; ids válidos; límites por pista; copa, `nivel` y
   desbloqueo; bots más rápidos; salas y copa de sala)
@@ -12,7 +12,7 @@
   con `f`/`tramo`/`salida` y funciones puras (`marcasEspacio`, `ladoPlataforma`, `aperturaCompuerta`, `rescateEn`,
   `copaDesbloqueada`, `copasOrdenadas`)
 - [x] 1.3 `juegos/arcade.js`: `ritmoBots` en el tiempo de los fantasmas; `juegos/karts-copa.js`: copas de sala
-  derivadas (la mixta por id); `server/carreras.ts`: `MAPAS_SALA.karts` derivado; `juegos/app/salas.js`: opciones de
+  derivadas (la mixta por id); `server/juegos/carreras.ts`: `MAPAS_SALA.karts` derivado; `juegos/app/salas.js`: opciones de
   copa derivadas
 
 ## 2. Juego (karts.html + karts-espacio.js)
@@ -26,11 +26,11 @@
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 3.1 `server/karts_pistas_test.ts`, `server/karts_copa_test.ts`, `server/carreras_test.ts` con las copas y pistas
+- [x] 3.1 `server/juegos/karts_pistas_test.ts`, `server/juegos/karts_copa_test.ts`, `server/juegos/carreras_test.ts` con las copas y pistas
   nuevas (sin fijar listas)
-- [x] 3.2 `tests/e2e/e2e-karts.js`: selector con las copas en orden, cada pista espacial (mecánica, vuelta completa con
+- [x] 3.2 `tests/e2e/juegos/e2e-karts.js`: selector con las copas en orden, cada pista espacial (mecánica, vuelta completa con
   el piloto de prueba con una caída y su rescate, portal, fps con CPU ×4, capturas a 390×844 y 844×390), copa bloqueada
-  y Copa del Espacio dentro de Juegos; `tests/e2e/e2e-karts-vivo.js`: sala en una pista espacial con fps de 8 karts
+  y Copa del Espacio dentro de Juegos; `tests/e2e/juegos/e2e-karts-vivo.js`: sala en una pista espacial con fps de 8 karts
 
 ## 4. Pruebas y verificación de estado (OBLIGATORIO)
 

@@ -11,18 +11,18 @@
 
 ## 2. Servidor con TDD
 
-- [x] 2.1 Pruebas que fallan en `server/futbolito_equipos_test.ts`: formato `1v1`/`2v2` (inválido → 400
+- [x] 2.1 Pruebas que fallan en `server/juegos/futbolito_equipos_test.ts`: formato `1v1`/`2v2` (inválido → 400
   `formato_invalido`); mesa 2 vs 2 (4 personas, la quinta `sala_llena`; con bots empieza con 1; sin bots con 2);
   reparto automático y `equipo` en unirse (`equipo_lleno`, `equipo_invalido`, solo antes de empezar, solo 2 vs 2);
   tiro con `barra` guardado; en 2 vs 2 sin `barra` → `jugada_invalida`; barra ajena → 409 `no_es_tu_barra`; reparto
-  del servidor igual al de `Futbolito.repartir`. Actualizar `server/mesas_test.ts` y la prueba de `MESAS` de
-  `server/futbolito_billar_test.ts`.
-- [x] 2.2 `server/futbolito.ts` (formato, reparto, equipo, dueño de la barra) y cambios chicos marcados
-  `// futbolito-equipos` en `server/salas.ts`; `juegos/mesas.js` con `formatos`.
+  del servidor igual al de `Futbolito.repartir`. Actualizar `server/juegos/mesas_test.ts` y la prueba de `MESAS` de
+  `server/juegos/futbolito_billar_test.ts`.
+- [x] 2.2 `server/juegos/futbolito.ts` (formato, reparto, equipo, dueño de la barra) y cambios chicos marcados
+  `// futbolito-equipos` en `server/juegos/salas.ts`; `juegos/mesas.js` con `formatos`.
 
 ## 3. Motores con TDD (Deno)
 
-- [x] 3.1 Pruebas que fallan en `server/futbolito_equipos_test.ts`: `Futbolito.repartir` (1 vs 1, 2 vs 2 con bots,
+- [x] 3.1 Pruebas que fallan en `server/juegos/futbolito_equipos_test.ts`: `Futbolito.repartir` (1 vs 1, 2 vs 2 con bots,
   preferencias, 2 vs 1), `Futbolito.motorSala` (turno = asiento dueño de la barra con la pelota; rendirse por equipo),
   `Fisica.linea` con `valida` (jugada con barra ajena no cuenta), `Futbolito.barraActivaCon` (pelota pegada por detrás,
   histéresis).
@@ -30,10 +30,10 @@
 
 ## 4. Controles y equipos en las páginas
 
-- [x] 4.1 E2E que fallan primero: ampliar `tests/e2e/e2e-futbolito.js` (selector y preferencia; Botones con toques
+- [x] 4.1 E2E que fallan primero: ampliar `tests/e2e/juegos/e2e-futbolito.js` (selector y preferencia; Botones con toques
   reales: flecha sostenida, PATEA al bajar el dedo con temblor y 350 ms, 🔄 BARRA; Deslizar; Mando clásico con toques
   reales y control físico simulado; teclado ↑↓/Espacio/Tab/Q/E; sala 2 vs 2 con 2 personas + 2 bots, cambio de equipo,
-  colores y nombres, tiro de quien tiene la pelota, `no_es_tu_barra`) y `tests/e2e/e2e-billar.js` (toque sin salto,
+  colores y nombres, tiro de quien tiene la pelota, `no_es_tu_barra`) y `tests/e2e/juegos/e2e-billar.js` (toque sin salto,
   sin tiro accidental, ⟳ sostenido, barra de fuerza, TIRAR, resortera con cancelación, mando y teclado).
 - [x] 4.2 `juegos/mesa-ui.js`: `sostener` (botón táctil sostenido con repetición) y `linea` con asientos.
 - [x] 4.3 `juegos/futbolito.html`: selector, Botones, Deslizar, Mando clásico, teclado, barra activa con histéresis,
@@ -84,7 +84,7 @@
   `juegos/mesas.js`, `salas.js`, `arcade.js` y `arranque.js`
 - [x] 9.3 Con Golf: `pintarFisicaSala` toma la mesa completa en Futbolito y hasta 4 en Golf; el desplazamiento en
   horizontal queda para todos los juegos de física; `FISICA` del servidor incluye `golf` junto a `mesaDe`; `MESAS` de
-  `server/salas.ts` y `juegos/mesas.js` iguales (golf + `formatos` de Futbolito); `golf.html` pasa a `fisica.js?v=2` y
+  `server/juegos/salas.ts` y `juegos/mesas.js` iguales (golf + `formatos` de Futbolito); `golf.html` pasa a `fisica.js?v=2` y
   `mesa-ui.js?v=2`, los mismos que Futbolito y Billar
 - [x] 9.4 Guarda del ciclo de paso fijo en `futbolito.html` y `billar.html` (como en Golf): solo avanza la sala con
   `modo === 'sala'` y `sala`; evita el error intermitente `reading 'ahora'` cuando un paso cambia de modo

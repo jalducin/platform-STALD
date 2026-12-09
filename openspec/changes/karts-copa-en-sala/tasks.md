@@ -5,14 +5,14 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/karts_copa_test.ts`: crear la sala (fiesta, mesoamericana, mixta, inválidas), orden de las 4
+- [x] 1.1 `server/juegos/karts_copa_test.ts`: crear la sala (fiesta, mesoamericana, mixta, inválidas), orden de las 4
   carreras, puntos y tabla, tope del ranking en `/partida`, tiempo vencido (NT), abandono y regreso, validaciones del
   reporte y revancha
 
 ## 2. Reglas compartidas y servidor
 
 - [x] 2.1 `juegos/karts-copa.js`: pistas de la copa, calendario, resultados, tabla y carrera abierta
-- [x] 2.2 `server/karts_copa.ts` + `server/salas.ts` (opciones, `{ copa }`, vista) + `server/juegos.ts` (tope)
+- [x] 2.2 `server/juegos/karts_copa.ts` + `server/juegos/salas.ts` (opciones, `{ copa }`, vista) + `server/juegos/juegos.ts` (tope)
 
 ## 3. Página e iframe
 
@@ -26,7 +26,7 @@
 
 ## 4. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 4.1 `tests/e2e/e2e-karts-vivo.js`: sala de Copa Fiesta con 2 personas en vivo + 1 bot: 4 carreras, tabla entre
+- [x] 4.1 `tests/e2e/juegos/e2e-karts-vivo.js`: sala de Copa Fiesta con 2 personas en vivo + 1 bot: 4 carreras, tabla entre
   carreras, arranque solo, podio y revancha (capturas); `tests/e2e/correr.sh`: tiempo de `karts-vivo`
 
 ## 5. Ejecutar pruebas y verificar estado (OBLIGATORIO)

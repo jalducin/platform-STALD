@@ -1,5 +1,5 @@
 // Motor de «🦎 Brigada Xalli» (openspec: brigada-xalli, design.md §2–§7 y §10). Sin DOM: lo usan juegos/brigada.html,
-// juegos/brigada-red.js y el servidor (server/brigada.ts). Depende de juegos/brigada-misiones.js (BrigadaMisiones).
+// juegos/brigada-red.js y el servidor (server/juegos/brigada.ts). Depende de juegos/brigada-misiones.js (BrigadaMisiones).
 //   M.crearMision({ mision | def, personajes: [{ personaje, ia? }], semilla })  → estado de la misión
 //   M.paso(m, entradas)  → eventos del paso (1/60 s). entrada = { x, y (−1…1), a (saltar mantenido), b (disparar
 //                          mantenido), ga (saltar presionado), gx (globo/bajar presionado), gy (cambiar arma presionado),

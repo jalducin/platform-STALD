@@ -47,7 +47,7 @@ export default [
     ],
   },
   {
-    files: ['juegos/**/*.js', 'ingles/**/*.js', 'comun/**/*.js'],
+    files: ['juegos/**/*.js', 'clases/**/*.js', 'comun/**/*.js'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'script', globals: navegador },
     linterOptions: { reportUnusedDisableDirectives: 'off' },
     plugins,

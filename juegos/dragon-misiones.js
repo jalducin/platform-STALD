@@ -1,7 +1,7 @@
 // Misiones de Dragon Run (openspec: dragon-run-misiones): misiones diarias deterministas, logros con niveles
 // (bronce, plata y oro) y premios cosméticos sin valor real (colores del dragón y estelas).
-// La usan juegos/dragon-run.html y server/dragon_misiones_test.ts. Las listas COLORES, ESTELAS y PREMIOS viven
-// también en server/progreso.ts (validación del avance); la prueba exige que coincidan.
+// La usan juegos/dragon-run.html y server/juegos/dragon_misiones_test.ts. Las listas COLORES, ESTELAS y PREMIOS viven
+// también en server/juegos/progreso.ts (validación del avance); la prueba exige que coincidan.
 (function (g) {
   'use strict';
   const COLORES = ['verde', 'azul', 'morado', 'rojo', 'rosa', 'dorado', 'noche'];

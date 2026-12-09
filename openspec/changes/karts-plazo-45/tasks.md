@@ -4,17 +4,17 @@
 
 ## 1. Pruebas primero (OBLIGATORIO)
 
-- [x] 1.1 Step 1 — Revisar y actualizar pruebas existentes (OBLIGATORIO): `server/karts_copa_sala_4_test.ts`,
+- [x] 1.1 Step 1 — Revisar y actualizar pruebas existentes (OBLIGATORIO): `server/juegos/karts_copa_sala_4_test.ts`,
       `karts_puntos_copas_test.ts`, `karts_3_vueltas_test.ts`, `karts_copa_test.ts` y `karts_salida_puntos_test.ts`
       usan `KC.PLAZO_MS` en lugar de 30 s fijos; la E2E `karts-vivo` lee el plazo de la página (≤ plazo + 3 s)
-- [x] 1.2 Nueva `server/karts_plazo_45_test.ts` en rojo: `PLAZO_MS` = 45 000; cierre a los 45 s exactos en las 16
+- [x] 1.2 Nueva `server/juegos/karts_plazo_45_test.ts` en rojo: `PLAZO_MS` = 45 000; cierre a los 45 s exactos en las 16
       pistas; el plazo vence antes que el límite de 3 vueltas; el servidor acepta un 2.º lugar 44.99 s después
 
 ## 2. Implementación
 
 - [x] 2.1 `juegos/karts-copa.js`: `PLAZO_MS` = 45 000 y comentarios
-- [x] 2.2 Comentarios que decían 30 s: `juegos/app/arcade.js`, `juegos/karts.html`, `server/carreras.ts`,
-      `server/karts_copa.ts`, `server/salas.ts`
+- [x] 2.2 Comentarios que decían 30 s: `juegos/app/arcade.js`, `juegos/karts.html`, `server/juegos/carreras.ts`,
+      `server/juegos/karts_copa.ts`, `server/juegos/salas.ts`
 - [x] 2.3 Subir `?v=` de `juegos/karts-copa.js` (5) y `juegos/app/arcade.js` (17) por encima de `main`
 
 ## 3. Pruebas y verificación (OBLIGATORIO)

@@ -1,6 +1,6 @@
 // PostgREST falso en memoria servido por HTTP (openspec: ingles-ocultar-grupos), para correr las fases `--pg` de
 // tests/e2e/correr.sh sin llaves de Supabase y sin tocar tablas reales. Reusa server/test_postgrest.ts, que entiende
-// solo lo que usan server/db.ts, herramientas/migrar-ingles.ts y correr.sh. Los datos viven solo en el proceso.
+// solo lo que usan server/db.ts, herramientas/clases/migrar-ingles.ts y correr.sh. Los datos viven solo en el proceso.
 //
 // Uso:  deno run -A tests/e2e/lib/postgrest-falso.ts [puerto]   (por omisión 8943)
 //       SUPABASE_URL=http://127.0.0.1:8943 SUPABASE_SERVICE_KEY=falsa bash tests/e2e/correr.sh --pg --datos <copia> …

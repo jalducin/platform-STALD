@@ -46,17 +46,17 @@ sin nombres, naves, logotipos, sonidos ni personajes de ninguna franquicia.
   `juegos/karts-pistas.js` (pistas, copa y funciones puras de las mecánicas), nuevo `juegos/karts-espacio.js` (piso,
   sprites y cielo espaciales, sin estado), `juegos/arcade.js` (`ritmoBots`), `juegos/karts-copa.js` (copas de sala
   derivadas), `juegos/app/salas.js` (opciones de copa derivadas), `juegos/plataformas.html` (solo `?v=` de
-  `arcade.js`) y el servidor Deno (`server/carreras.ts`: `MAPAS_SALA.karts` derivado de las pistas de sala). No toca
+  `arcade.js`) y el servidor Deno (`server/juegos/carreras.ts`: `MAPAS_SALA.karts` derivado de las pistas de sala). No toca
   `index.html`, `ingles.html`, `secundaria.html`, Postgres `stald_*`, Supabase, Notion ni `.env`.
 - **Datos:** el progreso de Karts agrega la copa `espacio` en `copas` y las 4 pistas en `records` (ids válidos para el
   servidor: copa de 2 a 12 letras, pista `^[a-z][a-z-]{1,19}$`); misma forma y `VERSION_PISTAS` 2 (las pistas de antes
   no cambian, sus récords siguen valiendo). **Matriz de acceso:** sin cambios (cada persona solo ve y guarda su
   progreso; las salas siguen las reglas de siempre).
 - **Coordinación:** el sprint 34 (Reinos Antiguos) toca en paralelo `karts-pistas.js`, `karts.html`,
-  `server/carreras.ts` y las copas. Los cambios van marcados `// karts-copa-espacio`, las listas dejan de estar fijas
+  `server/juegos/carreras.ts` y las copas. Los cambios van marcados `// karts-copa-espacio`, las listas dejan de estar fijas
   y el orden lo da `nivel`; antes del PR se mezcla `origin/main` conservando ambos lados.
-- **Pruebas:** `server/karts_espacio_test.ts` (pistas cerradas y manejables, mecánicas sobre el camino, caída y
+- **Pruebas:** `server/juegos/karts_espacio_test.ts` (pistas cerradas y manejables, mecánicas sobre el camino, caída y
   rescate, portales deterministas, minimapa, ids, límites por pista, desbloqueo), ajustes en
-  `server/karts_pistas_test.ts`, `server/karts_copa_test.ts` y `server/carreras_test.ts`; E2E `e2e-karts.js`
+  `server/juegos/karts_pistas_test.ts`, `server/juegos/karts_copa_test.ts` y `server/juegos/carreras_test.ts`; E2E `e2e-karts.js`
   (selección, vuelta con caída y rescate, copa, fps, capturas) y `e2e-karts-vivo.js` (sala en una pista nueva).
 - **Acciones externas:** ninguna (Pages y Deno Deploy publican con el merge a `main`).

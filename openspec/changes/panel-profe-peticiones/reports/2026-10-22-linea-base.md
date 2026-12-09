@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus)
 - Código: `main` 98a91d3 (con #247).
 - Entorno: servidor Deno local (9041) con copia temporal del repo de datos y `ROWS_FIXTURE`, `HOY_FIJO` 2026-10-27,
-  PostgREST falso en memoria (9043, solo `stald_test_*`, migración de `herramientas/migrar-ingles.ts` y «Grupo 1»),
+  PostgREST falso en memoria (9043, solo `stald_test_*`, migración de `herramientas/clases/migrar-ingles.ts` y «Grupo 1»),
   estáticos en 9042. Sesión de prueba del admin (`admin@example.com`).
 - Cómo: Playwright (Chromium headless shell 1243) abre `ingles.html#resumen` en un contexto nuevo (sin caché) y
   habla con el API por un proxy local que cuenta **todas** las peticiones, `OPTIONS` incluidas, con su inicio y fin
@@ -36,8 +36,8 @@ resto, cada oleada espera a la anterior y al dibujo con el CPU lento.
               └─► render() ─► OPTIONS+GET /ingles/resumen ‖ /profe/entregas                  (oleada 3)
 ```
 
-- Oleada 2 depende de `isAdmin` (respuesta de `/ingles/data`): `loadFor` en `ingles/app.js`.
-- Oleada 3 sale al final de `render()` (`cargarResumen` en `ingles/tablero.js`, que también pide la bandeja para
+- Oleada 2 depende de `isAdmin` (respuesta de `/ingles/data`): `loadFor` en `clases/ingles/app.js`.
+- Oleada 3 sale al final de `render()` (`cargarResumen` en `clases/ingles/tablero.js`, que también pide la bandeja para
   «📥 Por revisar»).
 - Cada URL distinta paga su `OPTIONS` (la petición lleva `Authorization`).
 

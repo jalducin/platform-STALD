@@ -1,6 +1,6 @@
 // Mando de Arcade (openspec: mando-arcade): mando de consola portátil común para los juegos de 🕹️ Arcade.
 // Sin dependencias. Dos capas:
-//   - lógica pura (sin DOM; la prueban los tests de Deno en server/mando_test.ts);
+//   - lógica pura (sin DOM; la prueban los tests de Deno en server/juegos/mando_test.ts);
 //   - Mando.crear(opciones): mando virtual táctil, teclado, controles físicos (Gamepad API) y guía «⌨️ Controles».
 // API y reglas de adopción: docs/frontend-standards.md, sección «Mando de Arcade». La API es estable: los juegos
 // nuevos la adoptan sin cambiarla.

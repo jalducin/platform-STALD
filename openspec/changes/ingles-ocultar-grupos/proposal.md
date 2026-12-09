@@ -9,7 +9,7 @@ de quien no tiene inscripción. Hace falta una bandera por grupo que **solo** af
 
 - **Base de datos:** columna nueva `oculto_admin boolean not null default false` en `stald_grupos` y
   `stald_test_grupos` (migración versionada `supabase/migrations/002_stald_grupos_oculto_admin.sql`, idempotente).
-- **Servidor (`server/grupos.ts`, `server/main.ts`, `server/resumen.ts`):**
+- **Servidor (`server/clases/grupos.ts`, `server/main.ts`, `server/clases/resumen.ts`):**
   - `GET /ingles/grupos` devuelve `ocultoAdmin` (boolean) en cada grupo.
   - Ruta nueva `POST /ingles/grupos/ocultar` `{ grupo, oculto: boolean }` (solo admin): enciende o apaga la bandera.
     Reversible; repetirla responde `sinCambio: true`.
@@ -17,8 +17,8 @@ de quien no tiene inscripción. Hace falta una bandera por grupo que **solo** af
     «sin entregas»). Con `?ocultos=1`, o si se pide `?grupo=<id>` de un grupo oculto, los incluye. La respuesta trae
     `ocultos` (cuántos alumnos y alumnas quedaron fuera).
   - Editar un grupo (`POST /ingles/grupos`) no toca la bandera.
-- **Vista del admin (`ingles/admin.js`, `ingles/tablero.js`, `ingles/comun.js`, `ingles/presentacion.js`,
-  `ingles/app.js`, `ingles.html`):**
+- **Vista del admin (`clases/ingles/admin.js`, `clases/ingles/tablero.js`, `clases/ingles/comun.js`, `clases/ingles/presentacion.js`,
+  `clases/ingles/app.js`, `ingles.html`):**
   - Interruptor «Mostrar grupos ocultos (N)» en la barra del selector de grupo (solo si hay grupos ocultos).
   - Con el interruptor apagado (por omisión), los alumnos y alumnas de grupos ocultos no aparecen en: tablero y
     resumen (mapa de calor, indicadores), avance («Alumnos»), «Últimas calificaciones», lista de «Registro» y su

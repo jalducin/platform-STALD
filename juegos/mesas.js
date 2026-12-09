@@ -5,13 +5,13 @@
 //   min      mínimo para empezar contando personas y bots.
 //   bots     "siempre" (no se pueden quitar), "nunca" (solo personas) u omitido (lo decide quien crea la sala).
 //   formatos mesa distinta según `opciones.formato` (futbolito-equipos: Futbolito 2v2).
-// La misma tabla vive en server/salas.ts (MESAS); server/mesas_test.ts comprueba que coincidan.
+// La misma tabla vive en server/juegos/salas.ts (MESAS); server/juegos/mesas_test.ts comprueba que coincidan.
 (function (g) {
   'use strict';
   const MESAS = {
     ajedrez: { max: 2, min: 2, bots: 'nunca' },
     brisca: { max: 4, asientos: 4, min: 4, bots: 'siempre' },
-    // clasicos-rapidos (misma tabla que server/salas.ts)
+    // clasicos-rapidos (misma tabla que server/juegos/salas.ts)
     gato: { max: 2, asientos: 2, min: 2 },
     conecta4: { max: 2, asientos: 2, min: 2 },
     ppt: { max: 8, asientos: 4, min: 2 },
@@ -39,7 +39,7 @@
     'futbolito-arena': { max: 4, asientos: 4, min: 2, formatos: { '1v1': { max: 2, asientos: 2, min: 2 }, '1v2': { max: 3, asientos: 3, min: 2 }, '2v2': { max: 4, asientos: 4, min: 2 }, '3v3': { max: 6, asientos: 6, min: 2 } } },
     brigada: { max: 8, asientos: 4, min: 1 }, // brigada: de 1 a 8 personas; con bots, compañeros IA hasta 4 asientos
   };
-  // futbolito-equipos: con `opciones.formato` la mesa puede cambiar (igual que mesaDe en server/salas.ts).
+  // futbolito-equipos: con `opciones.formato` la mesa puede cambiar (igual que mesaDe en server/juegos/salas.ts).
   const de = (juego, opciones) => {
     const m = MESAS[juego] || null, f = m && opciones && opciones.formato && m.formatos ? m.formatos[opciones.formato] : null;
     return f ? ({ ...m, ...f }) : m;

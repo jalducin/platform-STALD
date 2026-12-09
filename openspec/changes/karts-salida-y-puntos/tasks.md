@@ -4,14 +4,14 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/karts_salida_puntos_test.ts`: sala de 2 (A gana con 0 monedas, B 2.º con 10): A 1.º con más puntos;
+- [x] 1.1 `server/juegos/karts_salida_puntos_test.ts`: sala de 2 (A gana con 0 monedas, B 2.º con 10): A 1.º con más puntos;
   puntos inflados → los del servidor; 409 `carrera_en_curso`; no terminó después de los que terminaron (por avance);
   `puntosLugar` estrictamente decreciente; copa: ranking en el orden de la tabla (1,1,3,3 / 3,3,1,1 / 2,2,2,2);
   cuenta regresiva de 8 s en Karts y `reloj` en `GET /sala`
-- [x] 1.2 `server/karts_parrilla_test.ts`: en las 8 pistas, casillas a ≤ 200 px de la meta, filas y lados constantes,
+- [x] 1.2 `server/juegos/karts_parrilla_test.ts`: en las 8 pistas, casillas a ≤ 200 px de la meta, filas y lados constantes,
   sobre el camino y lejos de las mecánicas
-- [x] 1.3 `server/reloj_sala_test.ts`: intersección de muestras, aviso de Realtime, muestras lentas, salto de reloj
-- [x] 1.4 `tests/e2e/e2e-karts-vivo.js` (`salidaYPodio`): 2 personas en vivo, a una le llegan las respuestas 1.5 s
+- [x] 1.3 `server/juegos/reloj_sala_test.ts`: intersección de muestras, aviso de Realtime, muestras lentas, salto de reloj
+- [x] 1.4 `tests/e2e/juegos/e2e-karts-vivo.js` (`salidaYPodio`): 2 personas en vivo, a una le llegan las respuestas 1.5 s
   tarde: reloj ≈ 0, salidas a < 150 ms, juntas en la parrilla (< 60 px) y quien llega primero (0.8 s antes) es 1.º con
   más puntos; sala de 3 en Teotihuacan con casillas pegadas e iguales en las 3 pantallas. En rojo antes del arreglo
   (Angel, que cruzó 0.8 s después, quedaba 1.º con 500 contra 425)
@@ -20,8 +20,8 @@
 
 - [x] 2.1 `juegos/reloj-sala.js` (nuevo) y `juegos/arcade.js` (`parrilla`, `podioCarrera`, `puntosLugar`)
 - [x] 2.2 `juegos/karts-copa.js`: ranking por lugar final
-- [x] 2.3 `server/carreras.ts` (`avance`, `rankingCarreraSala`), `server/salas.ts` (`reloj` en la vista, 8 s de cuenta
-  en Karts), `server/juegos.ts` (`puntosDeSala`: puntos del servidor y 409 `carrera_en_curso`)
+- [x] 2.3 `server/juegos/carreras.ts` (`avance`, `rankingCarreraSala`), `server/juegos/salas.ts` (`reloj` en la vista, 8 s de cuenta
+  en Karts), `server/juegos/juegos.ts` (`puntosDeSala`: puntos del servidor y 409 `carrera_en_curso`)
 
 ## 3. Página e iframe
 
@@ -34,7 +34,7 @@
 
 ## 4. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 4.1 `server/carreras_test.ts` y `server/karts_vivo_test.ts` (8 s de cuenta); `server/karts_copa_test.ts` sigue
+- [x] 4.1 `server/juegos/carreras_test.ts` y `server/juegos/karts_vivo_test.ts` (8 s de cuenta); `server/juegos/karts_copa_test.ts` sigue
   igual (compara con la tabla del servidor); `tests/e2e/correr.sh` (tiempo de `karts-vivo`)
 
 ## 5. Ejecutar pruebas y verificar estado (OBLIGATORIO)

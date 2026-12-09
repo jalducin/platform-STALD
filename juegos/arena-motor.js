@@ -1,7 +1,7 @@
 // Motor de «⚽ Futbolito Arena» (openspec: futbolito-arena, design.md §2, §3, §6 y §9). Sin DOM: lo cargan
 // juegos/futbolito-arena.html, la página de Juegos (reparto de equipos en la sala de espera), el servidor
-// (server/arena.ts: opciones, equipos, validación del resultado y puntos) y las pruebas de Deno
-// (server/arena_motor_test.ts).
+// (server/juegos/arena.ts: opciones, equipos, validación del resultado y puntos) y las pruebas de Deno
+// (server/juegos/arena_motor_test.ts).
 //   - Física de paso fijo (1/60 s) solo con + − × ÷ y Math.sqrt (sin trigonometría): misma semilla y mismas
 //     entradas dan el mismo partido en cualquier navegador.
 //   - Arena octagonal con paredes que rebotan; las porterías son la boca de las paredes cortas (x = ±L/2).

@@ -307,7 +307,7 @@
   }
 
   /* ---------- Sala por equipos (futbolito-equipos, design.md §4) ----------
-     Mismo reparto que server/futbolito.ts (server/futbolito_equipos_test.ts los compara). */
+     Mismo reparto que server/juegos/futbolito.ts (server/juegos/futbolito_equipos_test.ts los compara). */
   const BARRAS_ROL = {
     0: { adelante: [2, 4], atras: [6, 7], todas: [2, 4, 6, 7] },
     1: { adelante: [3, 5], atras: [0, 1], todas: [0, 1, 3, 5] },

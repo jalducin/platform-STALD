@@ -35,7 +35,7 @@ Ocho con cruce: no aplica (motor Mode-7 de un solo plano); el «paso por encima�
 ## Resultados de pruebas
 
 - Deno (`server/`, tras fusionar `origin/main` con karts-objetos-en-sala y Brigada Xalli): 758 pasaron, 0 fallaron, 6
-  omitidas. Nueva: `server/karts_curvas_test.ts` (7 pruebas: versión 3 y `trazado: 3`, complejidad, óvalo contra
+  omitidas. Nueva: `server/juegos/karts_curvas_test.ts` (7 pruebas: versión 3 y `trazado: 3`, complejidad, óvalo contra
   espiral, geometría, largo ±15 % y límites, migración de récords, forma del progreso). `deno lint`: sin problemas.
 - Calidad: sin avisos nuevos (los 15 S3776 de `karts.html` son los mismos de `origin/main`; `karts-pistas.js` sin avisos).
 - E2E `karts`: **297 pasaron, 0 fallaron**. En las 8 pistas rediseñadas: vuelta completa con el piloto de prueba y

@@ -7,7 +7,7 @@
 
 - [x] 1.1 Ayudantes en `tests/e2e/lib/menu.js`: `esperarMenu`, `irACategorias`, `abrirCategoria`, `abrirJuego`,
   `recorrerMenu` y `contarMenu` sobre categorías (design §6).
-- [x] 1.2 `tests/e2e/e2e-categorias.js` (y en `ORDEN` de `correr.sh`): pantalla de categorías (5 tarjetas en orden,
+- [x] 1.2 `tests/e2e/juegos/e2e-categorias.js` (y en `ORDEN` de `correr.sh`): pantalla de categorías (5 tarjetas en orden,
   conteo = `JUEGOS` por categoría, `aria-label` con el número, botones con foco visible), cada categoría con
   exactamente sus juegos y su encabezado, «← Categorías», Atrás, volver de un juego (✕ y «🎮 Otros juegos») a la misma
   categoría, recarga con `#cat=`, enlace directo `#cat=arcade`, `#cat=` inválido, `sessionStorage` bloqueado, foco en

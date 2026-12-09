@@ -15,7 +15,7 @@ formato de cada JSON está en [docs/data-model.md](../../../docs/data-model.md),
   el scratchpad.
   - Nada de correos en archivos del repo de datos: la identidad vive en Postgres.
   - Nombres en ejercicios: siempre inventados.
-- **Publicar:** no se sube nada sin `server/validar_semana.ts <datos> <lunes> --secundaria` con **0 errores**.
+- **Publicar:** no se sube nada sin `server/clases/validar_semana.ts <datos> <lunes> --secundaria` con **0 errores**.
 - **Repetición:** antes de elegir temas, revisa lo que ya vio para no repetir:
   - `contenido/secundaria/historial/<slug>.json`: lo que vio en Notion;
   - `contenido/secundaria/pendientes-notion.md`: lo pendiente;
@@ -173,7 +173,7 @@ Ver arriba: sin clases el 20 de noviembre, el 25 de diciembre, el 1 de enero y e
    repartirlo entre varios agentes en paralelo, cada uno en su propia copia y tocando solo sus archivos.
 4. **Semanas:** `contenido/secundaria/semanas/<lunes>.json`, con `elementos` ordenados por día y `fecha` igual
    a la `fechaLimite` de cada clase.
-5. **Validar:** `npx -y deno run --allow-read server/validar_semana.ts <datos> <lunes> --secundaria`, una vez por
+5. **Validar:** `npx -y deno run --allow-read server/clases/validar_semana.ts <datos> <lunes> --secundaria`, una vez por
    cada lunes. Debe dar 0 errores. Los avisos de «poca variedad del banco» son normales con una sola alumna.
 6. **Subir:** commit «secundaria: semanas N y N+1 (<fechas>)» y push al repo de datos, que publica en `main` por
    diseño. El servidor lo toma en menos de un minuto.
@@ -199,9 +199,9 @@ principales». Léelo ahí; no se copia aquí.
   pasos con fechas en orden y dentro del mundo, rúbrica de 4 criterios con niveles cuyos máximos suman 100, tips con
   fuentes verificadas (mismas reglas de arriba) y teoría opcional con `practica` (la respuesta nunca llega al
   navegador).
-- **Catálogo:** `contenido/secundaria/mundos.json` se genera con `npx -y deno run -A server/generar_mundos.ts <datos>`
+- **Catálogo:** `contenido/secundaria/mundos.json` se genera con `npx -y deno run -A server/clases/generar_mundos.ts <datos>`
   (copia nombres y fechas de `comun/gamificacion.js`); si cambian los mundos, se cambian primero ahí.
-- **Validar:** `npx -y deno run --allow-read server/validar_semana.ts <datos> --misiones secundaria` con **0 errores**
+- **Validar:** `npx -y deno run --allow-read server/clases/validar_semana.ts <datos> --misiones secundaria` con **0 errores**
   (y `--misiones ingles` si tocaste las de Inglés).
 - **Subir:** solo después de que el código que las lee esté en producción. Commit «secundaria: misión <título>».
 - **Evaluación:** la hace el profe en «📥 Entregas» con la rúbrica; la XP de la misión es rúbrica × 3 + 60 a tiempo.

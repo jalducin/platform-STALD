@@ -27,10 +27,10 @@ pseudo-3D, Futbolito, Billar) que necesitan el mismo control sin reinventarlo.
 - **Integración en Dragon Run** (`juegos/dragon-run.html`): A = saltar / doble salto, START = pausa (pausa nueva con
   «⏸ Pausa» y «SEGUIR»; también se pausa sola al ocultar la pestaña). Selector «🎮 Mando clásico» · «👆 Tocar la
   pantalla» (el de antes) en la pantalla de misiones, recordado en `localStorage.dragon_control`.
-- **Pruebas:** `server/mando_test.ts` (lógica pura con Deno) y la E2E nueva `tests/e2e/e2e-mando.js` (toques reales
+- **Pruebas:** `server/juegos/mando_test.ts` (lógica pura con Deno) y la E2E nueva `tests/e2e/juegos/e2e-mando.js` (toques reales
   multitáctiles, teclado, control físico simulado, preferencia recordada y capturas a 360/390 px en vertical y
   horizontal y en escritorio), registrada en la fase `base` de `tests/e2e/correr.sh`. Se ajusta
-  `tests/e2e/e2e-plataformas.js` a los dos tipos de control.
+  `tests/e2e/juegos/e2e-plataformas.js` a los dos tipos de control.
 - **Documentación:** sección «Mando de Arcade» en `docs/frontend-standards.md` con la API, el mapeo y las reglas para
   que Karts, Futbolito y Billar lo adopten sin cambiarla.
 
@@ -53,7 +53,7 @@ módulo en sus propios cambios.
   Postgres/Realtime/Auth de Supabase, el repo de datos ni Notion.
 - **Datos personales:** ninguno. Las preferencias nuevas (`plataformas_control`, `dragon_control`) viven solo en el
   navegador. Matriz de acceso: sin cambios (no hay datos nuevos en el servidor).
-- **Pruebas:** `server/mando_test.ts`, `tests/e2e/e2e-mando.js` (nueva), `tests/e2e/e2e-plataformas.js` (ajuste),
+- **Pruebas:** `server/juegos/mando_test.ts`, `tests/e2e/juegos/e2e-mando.js` (nueva), `tests/e2e/juegos/e2e-plataformas.js` (ajuste),
   `tests/e2e/correr.sh` (registro).
 - **Acciones externas:** ninguna. Pendiente para el usuario tras el merge: probar en un Android, un iPhone y con un
   control físico real.

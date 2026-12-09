@@ -4,19 +4,19 @@
 
 ## 1. Servidor
 
-- [x] 1.1 Pruebas que fallan (`server/baja_ingles_test.ts`): baja y reactivar solo admin (403), 404 sin registro,
+- [x] 1.1 Pruebas que fallan (`server/clases/baja_ingles_test.ts`): baja y reactivar solo admin (403), 404 sin registro,
   idempotencia, sin borrar resultados; `/ingles/data`, `/ingles/resumen` y `/ingles/actividades` sin la persona de
   baja; ella recibe `baja: true` y 403 `baja_ingles`; `/perfil` con `accesos.ingles: false`; Juegos con el mismo jugador
-- [x] 1.2 `server/alumnos.ts`: `baja` en `AlumnoRegistrado`, `sinBajas`, `enBajaIngles`, `handleBajaIngles`, `baja`
+- [x] 1.2 `server/clases/alumnos.ts`: `baja` en `AlumnoRegistrado`, `sinBajas`, `enBajaIngles`, `handleBajaIngles`, `baja`
   en `GET /ingles/alumnos`
 - [x] 1.3 `server/main.ts`: rutas `/ingles/grupos/baja` y `/reactivar` antes de exigir la base; `filasInglesActivas`
   en data, resumen y actividades; perfil sin Inglés
 
 ## 2. Frontend
 
-- [x] 2.1 `ingles/admin.js`: «🚪 Baja de Inglés» con confirmación, sección «🗂️ De baja de Inglés» con «↩️ Reactivar»,
+- [x] 2.1 `clases/ingles/admin.js`: «🚪 Baja de Inglés» con confirmación, sección «🗂️ De baja de Inglés» con «↩️ Reactivar»,
   conteos solo de activos
-- [x] 2.2 `ingles/app.js`: eventos y aviso amable a la alumna de baja con enlace a `ingles.html?modo=secundaria`;
+- [x] 2.2 `clases/ingles/app.js`: eventos y aviso amable a la alumna de baja con enlace a `ingles.html?modo=secundaria`;
   `?v=` en `ingles.html`
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)

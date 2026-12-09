@@ -71,7 +71,7 @@ desde la salida; al terminar el último, `fin` con el orden por golpes totales (
 Rendirse en sala: esa persona deja de tirar y sus hoyos pendientes cuentan con el límite; los demás siguen.
 
 ### 4. Sala de 2 a 4 personas, por turnos y sin bots
-- Mesa `{ max: 4, min: 2, bots: "nunca" }` en `server/salas.ts` y `juegos/mesas.js`.
+- Mesa `{ max: 4, min: 2, bots: "nunca" }` en `server/juegos/salas.ts` y `juegos/mesas.js`.
 - **Sin bots (decisión):** el golf es por turnos y cada tiro de bot agrega 3–6 s de espera a todos; con 3 bots una
   persona esperaría más de lo que juega. Quien quiera jugar solo tiene el recorrido individual (con avance y
   estrellas). Las pelotas no se estorban, así que un bot no agrega competencia real entre compañeros y compañeras.
@@ -133,7 +133,7 @@ Error por nivel: `ideal` 0, `dificil` ±0.6° / ±2, `medio` ±2° / ±5, `facil
   determinista sin agregar campos a la jugada.
 - [La línea guía ayuda mucho] → es geométrica (no cuenta arena, pendientes ni obstáculos móviles) y se detiene a 2
   rebotes; para niños y niñas es mejor ayudar de más.
-- [Varios agentes tocan `juegos.html`, `server/salas.ts`, `juegos/mesas.js`, `server/juegos.ts`, `correr.sh`] →
+- [Varios agentes tocan `juegos.html`, `server/juegos/salas.ts`, `juegos/mesas.js`, `server/juegos/juegos.ts`, `correr.sh`] →
   cambios de una o pocas líneas marcados `// golf`; el juego vive en archivos propios y no se tocan `fisica.js` ni
   `mesa-ui.js`.
 

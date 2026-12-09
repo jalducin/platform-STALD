@@ -12,8 +12,8 @@
 - `npx -y @fission-ai/openspec@1.4.1 validate karts-copa-espacio --strict`
 
 ## Resultados de pruebas
-- Dirigidas: `server/karts_espacio_test.ts` 15 pasaron, 0 fallaron (escrita primero, en rojo; TDD). Ajustadas sin fijar
-  listas: `server/karts_pistas_test.ts` (las 8 de antes + las que se agreguen).
+- Dirigidas: `server/juegos/karts_espacio_test.ts` 15 pasaron, 0 fallaron (escrita primero, en rojo; TDD). Ajustadas sin fijar
+  listas: `server/juegos/karts_pistas_test.ts` (las 8 de antes + las que se agreguen).
 - Suite del servidor: 696 pasaron, 0 fallaron, 6 omitidas (tras el merge); `deno lint` y `deno check` sin errores.
 - E2E (tras el merge): `karts` 251 PASS, `karts-vivo` 71 PASS, `juegos` 31 PASS, `categorias` 49 PASS; 0 FAIL.
   - Cada pista espacial: selección con 8 corredores, sus mecánicas, minimapa, su mecánica actúa (antiturbo, salto del

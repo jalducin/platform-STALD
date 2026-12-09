@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/karts_reversa_test.ts` (antes de implementar: falla, no existe el módulo; después: 8/8)
+- `npx -y deno test -A server/juegos/karts_reversa_test.ts` (antes de implementar: falla, no existe el módulo; después: 8/8)
 - `KARTS_SOLO=reversa CHROME=… bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 10071 --puerto-web 10081 karts`
   (antes de implementar: 3 PASS y fallas en todas las verificaciones de reversa; después: 34 PASS, 0 FAIL)
 - `CHROME=… bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 10071 --puerto-web 10081 karts mando`

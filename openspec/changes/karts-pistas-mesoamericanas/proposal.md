@@ -48,7 +48,7 @@ escenario), lo que dificulta agregar pistas sin tocar el código del juego.
 - **Datos:** el progreso de Karts (`/juegos/progreso/karts`) agrega la copa `mesoamerica` en `copas` (el servidor acepta ids de 2 a 12 letras) y las pistas
   nuevas en `records`, con la misma forma. **Matriz de acceso:** sin cambios (cada persona solo ve y guarda su
   progreso, igual que antes).
-- **Pruebas:** `server/karts_pistas_test.ts` (datos: trazados cerrados y manejables, minimapa coherente, copas) y
-  `tests/e2e/e2e-karts.js` (selector, vuelta completa en cada pista nueva con el piloto de prueba, Copa
+- **Pruebas:** `server/juegos/karts_pistas_test.ts` (datos: trazados cerrados y manejables, minimapa coherente, copas) y
+  `tests/e2e/juegos/e2e-karts.js` (selector, vuelta completa en cada pista nueva con el piloto de prueba, Copa
   Mesoamericana, fps con CPU ×4 y capturas).
 - **Acciones externas:** ninguna (Pages publica con el merge a `main`).

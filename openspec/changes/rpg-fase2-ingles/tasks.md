@@ -20,17 +20,17 @@
 - [x] 2.2 `comun/constancia.js`: función pura compartida (servidor con `import`, navegador con `<script>`)
 - [x] 2.3 Interruptor general: llave `ranking` (apagada) en `config/interruptores.json`, reusando `server/interruptores.ts`
   de `rpg-privacidad` (más `escribirInterruptor` y `olvidar()`); apagado por grupo en `gamificacion/config.json`
-- [x] 2.4 `server/gamificacion.ts`: `/gamificacion/perfil`, `/gamificacion/ranking`, `/profe/nicks[/aprobar|/rechazar]`
-  y `/profe/ranking`; `server/cache_ranking.ts` (60 s por grupo y semana) invalidada desde `server/juegos.ts` al
+- [x] 2.4 `server/clases/gamificacion.ts`: `/gamificacion/perfil`, `/gamificacion/ranking`, `/profe/nicks[/aprobar|/rechazar]`
+  y `/profe/ranking`; `server/cache_ranking.ts` (60 s por grupo y semana) invalidada desde `server/juegos/juegos.ts` al
   cambiar un nick; `gamificacion/` a Postgres en `server/db.ts`; rutas en `server/main.ts`
 
 ## 3. Página
 
-- [x] 3.1 `ingles/rpg-ingles.js`: tablero RPG en «🏠 Inicio» (nivel, rango, XP, insignias, racha y mundo) con
+- [x] 3.1 `clases/ingles/rpg-ingles.js`: tablero RPG en «🏠 Inicio» (nivel, rango, XP, insignias, racha y mundo) con
   `barraRpg` (cuarto parámetro opcional) y «🏆 Ranking de mi grupo» solo con el interruptor encendido
 - [x] 3.2 Admin: sección «🛡️ Nicks» (interruptor general y por grupo, «⏳ Por revisar», «👥 Todos los nicks», motivo en
   la misma fila)
-- [x] 3.3 `ingles/rpg-ingles.css` y `?v=` nuevos en `ingles.html`
+- [x] 3.3 `clases/ingles/rpg-ingles.css` y `?v=` nuevos en `ingles.html`
 
 ## 4. Pendientes que dependen de otros cambios
 

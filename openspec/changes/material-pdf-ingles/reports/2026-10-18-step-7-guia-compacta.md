@@ -5,12 +5,12 @@
 - Agente: Claude Code
 
 ## Comandos ejecutados
-- `npx -y deno run -A herramientas/material-ingles/generar-pdf.ts` → 2945 KB, 14 páginas
+- `npx -y deno run -A herramientas/clases/material-ingles/generar-pdf.ts` → 2945 KB, 14 páginas
 - Render de las 14 páginas a PNG con PyMuPDF (fuera del repo), más 2 páginas en escala de grises; revisión visual
-- `npx -y deno test -A server/material_pdf_test.ts server/material_indice_test.ts`
+- `npx -y deno test -A server/clases/material_pdf_test.ts server/clases/material_indice_test.ts`
 - `npx -y deno test -A server/` · `npx -y deno lint server/` · `npx -y deno check server/main.ts`
 - `cd tests/calidad && npm ci && npm run calidad`
-- Repo de datos: `npx -y deno run --allow-read server/validar_semana.ts <data> 2026-10-12` y `2026-10-19`
+- Repo de datos: `npx -y deno run --allow-read server/clases/validar_semana.ts <data> 2026-10-12` y `2026-10-19`
 
 ## Resultados de pruebas
 - Dirigidas: 8 pasaron, 0 fallaron (incluye la prueba nueva: 14 páginas, 40–45 ejercicios, recuadros de IA, y

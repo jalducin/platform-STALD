@@ -56,7 +56,7 @@ del audio y del libro de ortografía, ni ponerle su propia calificación a la cl
 | Sin sesión | 401 (como toda ruta con identidad) | 401 | 401 |
 
 El checklist, el audio y el libro **nunca** salen a la alumna. Se verifica con pruebas unitarias
-(`server/revision_test.ts`) y con la E2E `revision-profe` (403 para no admin, la alumna ve calificación y comentario y
+(`server/clases/revision_test.ts`) y con la E2E `revision-profe` (403 para no admin, la alumna ve calificación y comentario y
 no ve el checklist).
 
 ## Fuera de alcance (fase 2)
@@ -69,8 +69,8 @@ no ve el checklist).
 
 ## Impact
 
-- Superficies: `ingles.html` (y `secundaria.html`, que la usa), servidor Deno (`server/revision.ts` nuevo,
-  `server/main.ts`, `server/actividades.ts`, `server/db.ts`), Postgres (`stald_docs`, ruta nueva `revisiones/`, sin
+- Superficies: `ingles.html` (y `secundaria.html`, que la usa), servidor Deno (`server/clases/revision.ts` nuevo,
+  `server/main.ts`, `server/clases/actividades.ts`, `server/db.ts`), Postgres (`stald_docs`, ruta nueva `revisiones/`, sin
   migración). No toca `index.html`, `juegos.html`, Notion ni el repo de datos.
 - Contrato HTTP: rutas nuevas `GET` y `PUT /profe/revision`; campo nuevo opcional `revision` en los elementos de
   `GET /secundaria/actividades` (alumna). Documentado en `docs/backend-standards.md` y `docs/data-model.md`.

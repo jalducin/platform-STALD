@@ -1,5 +1,5 @@
 /* Copa completa de Karts en sala (openspec: karts-copa-en-sala). Reglas compartidas, sin DOM: las cargan juegos.html
-   (la página de la sala), el servidor (server/karts_copa.ts) y las pruebas de Deno. Requiere juegos/karts-pistas.js y
+   (la página de la sala), el servidor (server/juegos/karts_copa.ts) y las pruebas de Deno. Requiere juegos/karts-pistas.js y
    juegos/arcade.js antes.
    La sala corre las 4 carreras de la copa seguidas. Cada persona manda el resultado de cada carrera
    (`jugador.copa` = [{ k, ms, monedas, t, abandono? }]); con eso y la hora de inicio de la sala, el calendario es el mismo
@@ -23,7 +23,7 @@
   const CARRERAS = 4; // todas las copas tienen 4 pistas; el calendario usa pistasDe(…).length (karts-copa-sala-4)
   const INTERPODIO_MS = 10000; // tabla entre carreras (incluye los 3 s de cuenta regresiva del juego)
   const PLAZO_MS = 45000; // karts-copa-sala-4 + karts-plazo-45: tras la primera llegada, las demás tienen 45 s para terminar
-  const TOPE_RANKING = 2000; // igual que el tope de Karts en el catálogo (server/juegos.ts)
+  const TOPE_RANKING = 2000; // igual que el tope de Karts en el catálogo (server/juegos/juegos.ts)
   const NOMBRE = { ...Object.fromEntries(ORDEN.map(c => [c.id, c.nombre])), mixta: 'Copa mixta' };
   const EMOJI = { ...Object.fromEntries(ORDEN.map(c => [c.id, c.emoji])), mixta: '🎲' };
   const MIXTA = ['fiesta', 'mesoamerica']; // karts-copa-espacio: la mixta sigue tomando 2 y 2 de estas dos (por id)

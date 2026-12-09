@@ -4,13 +4,13 @@
 
 ## 1. Implementación
 
-- [x] 1.1 Pruebas que fallan (`server/misiones_ingles_test.ts`): aviso `misiones` (antes y después de abrir, otro grupo,
+- [x] 1.1 Pruebas que fallan (`server/clases/misiones_ingles_test.ts`): aviso `misiones` (antes y después de abrir, otro grupo,
   admin, almacén caído), entrega de un alumno de Inglés con el motor, bandeja del profe con `ambito: "ingles"`, pasos
   entregados → 20 puntos de constancia
-- [x] 1.2 `server/misiones.ts`: `hayMisionesVisibles` y `pasosEntregados` (aditivas); `server/actividades.ts` y
+- [x] 1.2 `server/clases/misiones.ts`: `hayMisionesVisibles` y `pasosEntregados` (aditivas); `server/clases/actividades.ts` y
   `server/main.ts`: campo `misiones` y `pasosMision` del ranking
 - [x] 1.3 Página: «⚔️ Misiones», tarjeta en Inicio, XP con misiones y «📥 Entregas» del admin, reusando
-  `ingles/secundaria-misiones.js`; `?v=` nuevos
+  `clases/secundaria/secundaria-misiones.js`; `?v=` nuevos
 - [x] 1.4 Misión de ejemplo para E2E (`tests/fixtures/datos/contenido/ingles/misiones/`), validada con 0 errores
 
 ## 2. Verificación (OBLIGATORIO)

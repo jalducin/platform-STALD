@@ -6,7 +6,7 @@
 
 ## Comandos ejecutados
 
-- `npx -y deno test -A server/mando_test.ts` (TDD: primero falló por no existir `juegos/mando.js`; luego en verde)
+- `npx -y deno test -A server/juegos/mando_test.ts` (TDD: primero falló por no existir `juegos/mando.js`; luego en verde)
 - `npx -y deno test -A server/`
 - `npx -y deno lint server/ juegos/mando.js`
 - `CHROME=…/chromium-1228/chrome-win64/chrome.exe bash tests/e2e/correr.sh --datos <copia de datos de prueba> --puerto-api 8969 --puerto-web 8949 mando plataformas dragon-run juegos`
@@ -15,7 +15,7 @@
 
 ## Resultados de pruebas
 
-- Dirigidas (Deno, `server/mando_test.ts`): 10 pasaron, 0 fallaron, 0 omitidas.
+- Dirigidas (Deno, `server/juegos/mando_test.ts`): 10 pasaron, 0 fallaron, 0 omitidas.
 - Suite Deno `server/`: 334 pasaron, 0 fallaron, 6 omitidas (las mismas de siempre). Lint: 78 archivos, sin problemas.
 - E2E (fase `base`): 4 corridas, 4 PASS, 0 FAIL, 0 omitidas — duración 3 min 59 s.
   - `mando`: 64 pasos PASS, 0 FAIL (nueva).

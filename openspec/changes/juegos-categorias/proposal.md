@@ -29,7 +29,7 @@ como un cuadro vacío).
   Dominó (🎲 ya es de Parchís y de la categoría Clásicos).
 - **Sin cambios** en las pestañas Partidas, Ranking (salvo el ícono del 🔥 ranking) y Admin, en las salas ni en los
   enlaces que abren una partida directo (`?sala=`).
-- **Pruebas:** E2E nueva `tests/e2e/e2e-categorias.js` (en `correr.sh`) y ayudantes en `tests/e2e/lib/menu.js`
+- **Pruebas:** E2E nueva `tests/e2e/juegos/e2e-categorias.js` (en `correr.sh`) y ayudantes en `tests/e2e/lib/menu.js`
   (`abrirCategoria`, `abrirJuego`, `recorrerMenu`, `contarMenu` por categorías) para las E2E que daban por hecho que
   todas las tarjetas estaban a la vista.
 - **Documentación:** `docs/frontend-standards.md`.
@@ -55,5 +55,5 @@ tocar el servidor.
   repo de datos ni Notion.
 - **Datos personales:** ninguno. En el navegador solo se guarda el id de la categoría abierta
   (`sessionStorage.juegos_categoria`) y va en la URL (`#cat=<id>`). Matriz de acceso: sin cambios.
-- **Pruebas:** `tests/e2e/e2e-categorias.js` (nueva) y las E2E que abren juegos desde el menú (ver `tasks.md`).
+- **Pruebas:** `tests/e2e/juegos/e2e-categorias.js` (nueva) y las E2E que abren juegos desde el menú (ver `tasks.md`).
 - **Acciones externas:** ninguna. Tras el merge (usuario): que el profe lo pruebe en un celular real.

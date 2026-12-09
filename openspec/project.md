@@ -15,7 +15,7 @@ resolver actividades, consultar su avance y jugar.
 ## Stack tecnológico
 
 - Lenguaje(s): HTML/CSS/JS vanilla (frontend), TypeScript sobre Deno (backend).
-- Framework(s): ninguno en frontend (módulos compartidos en `comun/`, `ingles/`, `juegos/` y `estilos/`); Deno
+- Framework(s): ninguno en frontend (módulos en `comun/`, `clases/` (Inglés y Secundaria), `juegos/` y `estilos/`); Deno
   Deploy (plan Pro) en backend (`server/main.ts`).
 - Datos (detalle en `docs/data-model.md`):
   - **Postgres de Supabase** (proyecto *Portafolio*): datos vivos de Inglés (alumnos y alumnas, grupos,
@@ -27,7 +27,7 @@ resolver actividades, consultar su avance y jugar.
   - **Notion** (API 2022-06-28): base de Secundaria. Inglés ya no lee Notion (cambio `cierre-tecnico`, fase 2):
     la base «📖 Clases Inglés» queda solo como historial y la identidad sale del registro `alumnos.json`.
 - Otros:
-  - **Supabase Realtime**: canal secreto por sala para las partidas multijugador (`server/realtime.ts`). Sin las
+  - **Supabase Realtime**: canal secreto por sala para las partidas multijugador (`server/juegos/realtime.ts`). Sin las
     variables `SUPABASE_*`, las salas usan sondeo.
   - **Supabase Auth**: inicio de sesión con correo y contraseña (`comun/auth.js`, `server/auth.ts`,
     `server/contrasena.ts`). El servidor toma el correo de la sesión verificada. Hasta el 2026-10-12

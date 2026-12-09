@@ -23,7 +23,7 @@ manda correos a los grupos: el Meet y el horario solo se ven en `/ingles/activid
 2. **Dos vistas del registro.** `filasIngles()` (completo) sigue para identidad: portal, Juegos, registro de Juegos y
    contraseña. `filasInglesActivas()` (sin bajas, `sinBajas`) para Inglés: `/ingles/data`, `/ingles/resumen` y
    `/ingles/actividades`. Así el jugador de Juegos conserva su id `a-<slug>` (ranking, avatar y apodo).
-3. **Rutas bajo `/ingles/grupos` pero atendidas por `server/alumnos.ts`** (`handleBajaIngles`), antes de exigir la
+3. **Rutas bajo `/ingles/grupos` pero atendidas por `server/clases/alumnos.ts`** (`handleBajaIngles`), antes de exigir la
    base de grupos: comparten `escribir` (reintento por conflicto y caché del registro).
 4. **Idempotencia:** baja sobre alguien ya de baja o reactivar a alguien activo → 200 `sinCambio: true` sin escribir.
    Correo inexistente en el registro → 404 `not_found`; cuerpo inválido → 400 `json_invalido`.

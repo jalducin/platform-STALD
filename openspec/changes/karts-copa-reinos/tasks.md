@@ -4,12 +4,12 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/karts_pistas_test.ts`: 4 pistas nuevas cerradas, sin encimarse, radio ≥ 100, referencia de 115 a
+- [x] 1.1 `server/juegos/karts_pistas_test.ts`: 4 pistas nuevas cerradas, sin encimarse, radio ≥ 100, referencia de 115 a
   140 s, textura ≤ 12.6 M px, minimapa legible, meta afuera, tramos interiores (≥ 600 px, ancho 0.8–1), mecánicas
   nuevas sobre el camino y deterministas (`alturaBloque`, `ladoRoca`, `centroCompuerta`), columnas sobre el camino,
   copas por dificultad con `requiere`, ids válidos y límites por pista
-- [x] 1.2 `server/karts_copa_test.ts`: sala de copa `reinos`, copa mixta de todas las copas, `COPAS_SALA` derivada
-- [x] 1.3 `server/carreras_test.ts`: sala en una pista nueva con su mínimo y su límite; `MAPAS_SALA` = pistas de sala
+- [x] 1.2 `server/juegos/karts_copa_test.ts`: sala de copa `reinos`, copa mixta de todas las copas, `COPAS_SALA` derivada
+- [x] 1.3 `server/juegos/carreras_test.ts`: sala en una pista nueva con su mínimo y su límite; `MAPAS_SALA` = pistas de sala
 
 ## 2. Pistas y reglas compartidas
 
@@ -19,7 +19,7 @@
 
 ## 3. Servidor
 
-- [x] 3.1 `server/carreras.ts`: `MAPAS_SALA.karts` desde `Arcade.PISTAS`
+- [x] 3.1 `server/juegos/carreras.ts`: `MAPAS_SALA.karts` desde `Arcade.PISTAS`
 
 ## 4. Juego y página de Juegos
 
@@ -30,9 +30,9 @@
 
 ## 5. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 5.1 `tests/e2e/e2e-karts.js`: selector con 16 pistas en 3 copas, candado y apertura de la copa, carrera 1 en Giza,
+- [x] 5.1 `tests/e2e/juegos/e2e-karts.js`: selector con 16 pistas en 3 copas, candado y apertura de la copa, carrera 1 en Giza,
   mecánicas nuevas, vuelta completa con el piloto de prueba, fps con CPU ×4, capturas afuera y adentro a 390×844 y
-  844×390; `tests/e2e/e2e-karts-vivo.js`: sala en una pista nueva y fps con 8 karts en vivo adentro
+  844×390; `tests/e2e/juegos/e2e-karts-vivo.js`: sala en una pista nueva y fps con 8 karts en vivo adentro
 
 ## 6. Ejecutar pruebas y verificar estado (OBLIGATORIO)
 

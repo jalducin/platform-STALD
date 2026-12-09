@@ -5,10 +5,10 @@
 
 ## 1. PR 1 · Misión principal de Secundaria
 
-- [x] 1.1 TDD: pruebas Deno de `SecundariaDatos.misionPrincipal` en `server/secundaria_tablero_test.ts` (atrasada antes
+- [x] 1.1 TDD: pruebas Deno de `SecundariaDatos.misionPrincipal` en `server/clases/secundaria_tablero_test.ts` (atrasada antes
   que hoy, hoy antes que adelantar, adelantar antes que bloqueada, bloqueada solo si no hay nada abierto, la de ayer que
   vence hoy, `dia` futuro abierto, todo hecho) — fallan antes de implementar
-- [x] 1.2 `misionPrincipal(items, hoy)` en `comun/secundaria-datos.js` y su uso en `ingles/secundaria-inicio.js` con el
+- [x] 1.2 `misionPrincipal(items, hoy)` en `comun/secundaria-datos.js` y su uso en `clases/secundaria/secundaria-inicio.js` con el
   motivo en la tarjeta; `?v=` en `ingles.html`
 - [x] 1.3 E2E `secundaria-dashboard`: la misión esperada sale de `SD.misionPrincipal` (con el fixture, «Fracciones»,
   atrasada del jueves 22) y un caso dibujado sin datos: atrasada antes que bloqueada
@@ -17,15 +17,15 @@
 
 ## 2. PR 2 · Entregas en la barra del profe
 
-- [x] 2.1 `barra: true` en `entregas` (`ingles/comun.js`), `pintarNav()` en el orden del catálogo y contador
-  `data-contador-entregas` repintado al llegar la bandeja (`ingles/app.js`, `ingles/secundaria-misiones.js`,
-  `ingles/ingles.css`); `?v=`
+- [x] 2.1 `barra: true` en `entregas` (`clases/ingles/comun.js`), `pintarNav()` en el orden del catálogo y contador
+  `data-contador-entregas` repintado al llegar la bandeja (`clases/ingles/app.js`, `clases/secundaria/secundaria-misiones.js`,
+  `clases/ingles/ingles.css`); `?v=`
 - [x] 2.2 E2E: `ingles-admin` (Entregas en la barra a 360 px, contador = `pendientes`, sin scroll horizontal) y
   `navegacion-dispositivos` (tope de «profe-grupos» 7 → 6; también en el spec de `navegacion-dispositivos`)
 
 ## 3. PR 3 · Secundaria: barra inferior en celular y pestañas en una fila
 
-- [x] 3.1 Barra `.sec-barra` y menú `#sec-mas` (`ingles/secundaria.js`), estilos y hueco (`ingles/secundaria.css`),
+- [x] 3.1 Barra `.sec-barra` y menú `#sec-mas` (`clases/secundaria/secundaria.js`), estilos y hueco (`clases/secundaria/secundaria.css`),
   fila de pestañas desde 720 px en una sola fila (`.sec-tabs-muchas` con 9); `?v=`
 - [x] 3.2 Ayudante E2E `tests/e2e/lib/secundaria.js` (`irPestanaSec`: fila, barra o «Más»); E2E que tocan pestañas a
   360 px (`misiones`, `secundaria-adelantar`, `secundaria-clases`, `navegacion-dispositivos`) lo usan;
@@ -40,9 +40,9 @@
 
 - [x] 4.1 `tests/fixtures/datos/contenido/profe/plan.json`: plan de ejemplo de 8 semanas con clases en los 9 mundos
   (las 3 semanas publicadas sin cambios); `ingles-diseno-profe`, `ruta-profe` y `profe-diseno` en verde con él
-- [x] 4.2 `server/salas_grandes_test.ts`: valores y llaves en lugar de texto suelto, más un caso fijo con «reloj» y
+- [x] 4.2 `server/juegos/salas_grandes_test.ts`: valores y llaves en lugar de texto suelto, más un caso fijo con «reloj» y
   uno de fuga real; 30/30 sola y 30/30 dentro de la suite completa (reporte `reports/2026-10-22-pr4-pruebas-estables.md`)
-- [x] 4.3 `tests/e2e/e2e-navegacion-dispositivos.js`: tope de 8 s con un reintento solo de la medición de tiempo (falla
+- [x] 4.3 `tests/e2e/plataforma/e2e-navegacion-dispositivos.js`: tope de 8 s con un reintento solo de la medición de tiempo (falla
   si se pasa dos veces), tiempo máximo observado en la tabla y `NAV_TOPE_MS` para probarlo
 
 ## 5. Verificación (OBLIGATORIO)

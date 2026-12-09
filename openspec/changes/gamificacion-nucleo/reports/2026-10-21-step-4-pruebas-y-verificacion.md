@@ -5,7 +5,7 @@
 - Agente: Claude (sesión principal) + subagente `verificador-pruebas`
 
 ## Comandos ejecutados
-- `npx -y deno test --allow-env --allow-read server/gamificacion_test.ts` (TDD: 11 de reglas en rojo → verde; 2 del
+- `npx -y deno test --allow-env --allow-read server/clases/gamificacion_test.ts` (TDD: 11 de reglas en rojo → verde; 2 del
   servidor en rojo → verde)
 - `npx -y deno test -A server/` (subagente `verificador-pruebas`)
 - `npx -y deno check server/main.ts`
@@ -14,7 +14,7 @@
   fixture, `HOY_FIJO=2026-10-27`, puerto 8901, sesión de prueba `Bearer prueba:<correo>`
 
 ## Resultados de pruebas
-- Dirigidas: 14 pasaron, 0 fallaron, 0 omitidas (`server/gamificacion_test.ts`, tras los hallazgos del revisor)
+- Dirigidas: 14 pasaron, 0 fallaron, 0 omitidas (`server/clases/gamificacion_test.ts`, tras los hallazgos del revisor)
 - Suite completa: 953 pasaron, 0 fallaron, 6 omitidas (sin `DATA_DIR`; antes de agregar la prueba 14)
 - `deno check` y `deno lint` (150 archivos): sin hallazgos
 - Duración: 1 m 44 s

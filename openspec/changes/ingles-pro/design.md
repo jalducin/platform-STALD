@@ -12,10 +12,10 @@
 
 ### 2. Estructura de la página
 - `ingles.html` queda como shell y carga, en orden y con `defer`, **scripts clásicos** (no módulos ES):
-  - `ingles/comun.js` con la configuración, `SECCIONES`, `api()`, el formato y los componentes;
-  - `ingles/reproductor.js`, `ingles/presentacion.js` (guion y Meet), `ingles/admin.js` (grupos, alumnos y alumnas,
-    juegos), `ingles/tablero.js` (vista del admin por secciones, mapa de calor y cajón), `ingles/alumno.js`,
-    `ingles/profe.js` (`?modo=profe`) y `ingles/app.js` (sesión, ruteo y eventos).
+  - `clases/ingles/comun.js` con la configuración, `SECCIONES`, `api()`, el formato y los componentes;
+  - `clases/ingles/reproductor.js`, `clases/ingles/presentacion.js` (guion y Meet), `clases/ingles/admin.js` (grupos, alumnos y alumnas,
+    juegos), `clases/ingles/tablero.js` (vista del admin por secciones, mapa de calor y cajón), `clases/ingles/alumno.js`,
+    `clases/ingles/profe.js` (`?modo=profe`) y `clases/ingles/app.js` (sesión, ruteo y eventos).
 - Así se reducen las ~1,400 líneas en un solo archivo y cada vista vive en su archivo.
 - **Por qué scripts clásicos y no módulos ES (decisión de implementación):** las vistas comparten mucho estado
   (`state`, `contentEl`, `escapeHtml`, `accionItem`…) y los E2E dependen del comportamiento actual. Con scripts
@@ -79,7 +79,7 @@
 - La lógica de calificación del servidor no cambia.
 
 ### 6. Hook para el inicio de sesión (Sprint 3)
-- Todas las peticiones de la página salen por `api(url, opts)` en `ingles/comun.js`. El login agregará ahí el
+- Todas las peticiones de la página salen por `api(url, opts)` en `clases/ingles/comun.js`. El login agregará ahí el
   encabezado `Authorization`. Ojo: un encabezado propio vuelve a activar la verificación previa de CORS
   (`ahorro-peticiones`), y el servidor debe permitir `authorization` en `Access-Control-Allow-Headers`.
 - Resultado: barras por tema, con su retroalimentación, y la revisión de errores.

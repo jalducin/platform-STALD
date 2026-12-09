@@ -32,7 +32,7 @@ abierta y las fechas son ritmo sugerido.
   «↩️ Reactivar»). Los campos del alta y de grupos llevan etiqueta visible.
 - **Botones reales** en toda la vista del profe: 44 px o más (incluye `.btn.sm`, selectores, campos, casillas, celdas
   del mapa, pestañas de la ruta y «← Inicio» / «🎮 Juegos»), foco visible, hover y deshabilitado. Claro y oscuro.
-- **Ruta del profe con la experiencia RPG** (`ingles/profe-rpg.js`): barra de nivel, rango, XP, insignias y racha;
+- **Ruta del profe con la experiencia RPG** (`clases/ingles/profe-rpg.js`): barra de nivel, rango, XP, insignias y racha;
   «⚔️ Misión principal activa»; «⚡ Retos de hoy · a tu ritmo»; pestaña «🌍 Mundos» con 9 mundos (Taller del Agente,
   Fábrica de Specs, Red de Conectores, Colmena de Subagentes, Biblioteca SDD, Arena en Acción, Proyecto Integrador,
   Torre de Minto y Forja de Skills); cada clase por pasos (Teoría → Video → Ejercicios → Libreta) como «⚔️ Misión» con
@@ -53,14 +53,14 @@ abierta y las fechas son ritmo sugerido.
 
 ## Impact
 
-- Superficies: `ingles.html` (enlaces y `?v=`), `index.html` (`gamificacion.js?v=`), `ingles/admin.js`,
-  `ingles/tablero.js`, `ingles/profe.js`, `ingles/profe-rpg.js` (nuevo), `ingles/panel-profe.css` (nuevo),
-  `ingles/reproductor.js` y `ingles/secundaria-clase.js` (clase por pasos también en `?modo=profe`),
+- Superficies: `ingles.html` (enlaces y `?v=`), `index.html` (`gamificacion.js?v=`), `clases/ingles/admin.js`,
+  `clases/ingles/tablero.js`, `clases/ingles/profe.js`, `clases/ingles/profe-rpg.js` (nuevo), `clases/ingles/panel-profe.css` (nuevo),
+  `clases/ingles/reproductor.js` y `clases/secundaria/secundaria-clase.js` (clase por pasos también en `?modo=profe`),
   `comun/gamificacion.js` (aditivo).
 - Sin cambios en el servidor, el contrato HTTP, Postgres, el repo de datos ni Notion.
 - Matriz de acceso: no cambia. El panel solo pinta lo que el servidor ya entrega al admin; la ruta, lo que
   `/ingles/profe/actividades` ya entrega al profe. Una alumna o alumno no recibe estos datos ni ve estas vistas.
-- Pruebas: `server/gamificacion_profe_test.ts` (reglas) y E2E nueva `ingles-diseno-profe` (fase `ingles`); se ajustan
+- Pruebas: `server/clases/gamificacion_profe_test.ts` (reglas) y E2E nueva `ingles-diseno-profe` (fase `ingles`); se ajustan
   `profe-diseno` (6 pestañas con plan y tope de altura con el tablero) y `peticiones` (+2 del admin: la bandeja).
 - Docs: `docs/frontend-standards.md`, `docs/pruebas.md`.
 - Acciones externas: ninguna.

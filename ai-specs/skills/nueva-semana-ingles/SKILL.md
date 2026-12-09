@@ -16,7 +16,7 @@ Flujo para armar la clase de la semana siguiente, normalmente el fin de semana a
 - **Privacidad.** El contenido (con respuestas) va solo al repo **privado** `jalducin/platform-STALD-data`.
   Trabaja en su copia del scratchpad, nunca dentro del repo público. No se permiten nombres ni correos de
   alumnos o alumnas en ningún texto. El correo de admin no se escribe en archivos.
-- **No subir sin validación sin errores** (`server/validar_semana.ts`) **ni sin la aprobación del usuario.**
+- **No subir sin validación sin errores** (`server/clases/validar_semana.ts`) **ni sin la aprobación del usuario.**
 - **El examen del viernes queda bloqueado hasta su día**: `disponibleDesde` = su fecha.
 - **Lenguaje inclusivo**: "alumnos y alumnas", "compañero o compañera".
 - Instrucciones en español; contenido en inglés; nivel A1 salvo que el usuario diga otro.
@@ -74,11 +74,11 @@ Mezcla alrededor de 70 % `opcion` y 30 % `escribir`. La plataforma baraja las pr
 reparte la posición de la respuesta correcta.
 
 **Material para descargar (PDF):** si el profe pide una guía de estudio, va en el repo público con su fuente HTML
-(`herramientas/material-ingles/`, ver [docs/data-model.md](../../../docs/data-model.md) § "Material de estudio en PDF").
+(`herramientas/clases/material-ingles/`, ver [docs/data-model.md](../../../docs/data-model.md) § "Material de estudio en PDF").
 Enlázala en la actividad con un tip `lectura` y sube el repo de datos solo cuando Pages ya sirva el PDF.
 Las guías son **mensuales**: mes 1 de 14 páginas (temas ligeros) y, **desde el mes 2, 20 páginas**; compactas para la
 libreta, con ejercicios y respuestas al final, y recuadros «🤖 Practica con IA» en los temas que el grupo necesita
-reforzar según sus resultados. **Toda guía nueva va también en el catálogo `ingles/material/indice.json`** (con `mes`
+reforzar según sus resultados. **Toda guía nueva va también en el catálogo `clases/ingles/material/indice.json`** (con `mes`
 y las `paginas` que imprime `generar-pdf.ts`): así queda siempre en «📚 Material de estudio», aunque la actividad
 venza. Pasos completos en el mismo § de `docs/data-model.md` («Cómo agregar una guía nueva»).
 
@@ -104,7 +104,7 @@ Orden sugerido: portada → agenda → retro → (teoría → práctica)× → j
 ## Paso 4: Validar
 
 ```bash
-npx -y deno run --allow-read server/validar_semana.ts "$DATA" <lunes>
+npx -y deno run --allow-read server/clases/validar_semana.ts "$DATA" <lunes>
 ```
 
 Debe salir con **0 errores** (código 0). Corrige y repite. Revisa los avisos. "Falta meetUrl" se acepta

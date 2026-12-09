@@ -6,7 +6,7 @@
 
 ## Comandos ejecutados
 
-- `npx -y deno test -A server/futbol_linea_test.ts` (antes de implementar: falla de tipos por el módulo inexistente, TDD)
+- `npx -y deno test -A server/juegos/futbol_linea_test.ts` (antes de implementar: falla de tipos por el módulo inexistente, TDD)
 - `npx -y deno test -A server/` · `npx -y deno lint server/` · `npx -y deno check server/main.ts`
 - `cd tests/calidad && npm run calidad` (y `node calidad.mjs --archivo …` sobre las versiones de `origin/main` para comparar)
 - `CHROME=… bash tests/e2e/correr.sh --datos <scratchpad>/data --puerto-api 9459 --puerto-web 9469 futbol futbol-en-linea juegos categorias partidas emocion`
@@ -15,7 +15,7 @@
 
 ## Resultados de pruebas
 
-- Dirigidas: `server/futbol_linea_test.ts` 8/8 y `server/futbol_red_test.ts` 8/8, `server/mesas_test.ts` 2/2.
+- Dirigidas: `server/juegos/futbol_linea_test.ts` 8/8 y `server/juegos/futbol_red_test.ts` 8/8, `server/juegos/mesas_test.ts` 2/2.
   - Partido completo simulado (150 ms, 10 % de pérdida, 20 % de desorden): mismo marcador en los dos aparatos, un aviso
     de gol por gol, p90 del peor jugador a 0.09 m de la posición del anfitrión en el mismo instante; 904 de 1000 fotos
     recibidas.
@@ -63,11 +63,11 @@ con Angel. La IA juega por su equipo · se cierra en 15 s»), `futbol-linea-844-
 
 ## Actualización 2026-10-13 — con `juegos/en-vivo.js` real (PR #189)
 
-- Merge de `origin/main` (dd375b2): conflictos en `server/salas.ts`, `juegos/mesas.js` y `tests/e2e/correr.sh`
+- Merge de `origin/main` (dd375b2): conflictos en `server/juegos/salas.ts`, `juegos/mesas.js` y `tests/e2e/correr.sh`
   resueltos conservando los dos lados (`karts` hasta 8 en vivo y `futbol` 1 vs 1; `karts-vivo` y `futbol-en-linea`).
 - Se usa el módulo real: la página de Juegos abre `EnVivo.puente` con el canal de la sala (un solo socket, evento
   `vivo`) y el iframe se conecta con `EnVivo.transporteMarco('futbol')`; la última foto sale con `enviarYa`.
-- Se borró el doble local (`server/futbol_red_canal.ts`); `server/futbol_red_test.ts` usa `EnVivo.conectar` sobre
+- Se borró el doble local (`server/futbol_red_canal.ts`); `server/juegos/futbol_red_test.ts` usa `EnVivo.conectar` sobre
   `EnVivo.redSimulada` (reloj de la prueba) y el E2E usa `EnVivo.simulado` con el relevo `tests/e2e/lib/vivo-relevo.js`
   (`?vivoSimulado=1`, 80 ms, 3 % de pérdida, desorden; `relevo.cortar` para las desconexiones; `noConecta` para el
   respaldo).

@@ -4,35 +4,35 @@
 
 ## 1. Reglas puras (TDD)
 
-- [x] 1.1 `server/profe_horario_test.ts` primero (falla sin el módulo): materia de respaldo por prefijo, nivel y título;
+- [x] 1.1 `server/clases/profe_horario_test.ts` primero (falla sin el módulo): materia de respaldo por prefijo, nivel y título;
   `materia` manda; catálogo; estados; fechas y días de oficina de `plan.diasOficina`; tareas del plan y del grupo;
   semana; progreso con y sin `plan.materias` (arreglo, objeto y forma del repo `{ materia, elementos, inicio, fin }`);
   agrupación por materia y línea
 - [x] 1.2 `comun/profe-horario-datos.js` (`globalThis.ProfeHorario`) hasta pasar las pruebas
-- [x] 1.3 Clases en vivo (rama `fix/horario-meets`): prueba primero en `server/profe_horario_test.ts` (falla sin el
+- [x] 1.3 Clases en vivo (rama `fix/horario-meets`): prueba primero en `server/clases/profe_horario_test.ts` (falla sin el
   cambio): un meet (`tipo: "meet"` o prefijo `meet-`) lleva `meet: true`, `hora` y `meetUrl`; su estado es `proxima`
   o `impartida`, nunca `vencida`; queda fuera de `progresoPorMateria` y de `contables`; `meet-` → Inglés por respaldo.
   Después, `ProfeHorario` hasta pasar
 - [x] 1.4 Meets fuera de pendientes (rama `fix/meets-fuera-de-pendientes`): prueba primero en
-  `server/profe_horario_test.ts` (falla sin el cambio) para `ProfeHorario.sinMeets` y `ProfeHorario.planSinMeets`
+  `server/clases/profe_horario_test.ts` (falla sin el cambio) para `ProfeHorario.sinMeets` y `ProfeHorario.planSinMeets`
   (mismo predicado `esMeet`, sin copiarlo)
 
 ## 2. Vista
 
-- [x] 2.1 `ingles/profe-horario.js`: pestañas «🗓️ Mi horario» (semana por días, hoy, 🏢 del plan, flechas y «Hoy»,
+- [x] 2.1 `clases/ingles/profe-horario.js`: pestañas «🗓️ Mi horario» (semana por días, hoy, 🏢 del plan, flechas y «Hoy»,
   reglas, estados vacíos, progreso) y «🧭 Por materia» (materias y líneas plegables); filtro compartido recordado
-- [x] 2.2 `ingles/profe-horario.css`: colores por materia en claro y oscuro, container queries, 44 px, foco visible,
+- [x] 2.2 `clases/ingles/profe-horario.css`: colores por materia en claro y oscuro, container queries, 44 px, foco visible,
   microanimaciones con `prefers-reduced-motion`
-- [x] 2.3 `ingles/profe.js`: pestañas `horario` y `materias` solo con plan; encabezado desde `plan.titulo` /
+- [x] 2.3 `clases/ingles/profe.js`: pestañas `horario` y `materias` solo con plan; encabezado desde `plan.titulo` /
   `plan.subtitulo` con respaldo «🍥 Mi propio camino ninja»; `index.html`: texto de la tarjeta «Mi ruta»
-- [x] 2.4 `ingles.html`: `profe.js?v=6`, `comun/profe-horario-datos.js?v=1`, `ingles/profe-horario.js?v=1`,
-  `ingles/profe-horario.css?v=1`
+- [x] 2.4 `ingles.html`: `profe.js?v=6`, `comun/profe-horario-datos.js?v=1`, `clases/ingles/profe-horario.js?v=1`,
+  `clases/ingles/profe-horario.css?v=1`
 - [x] 2.5 Clases en vivo en la vista: etiqueta «🎥 Clase en vivo», hora y liga «Abrir Meet» en lugar del botón; estados
   «🎥 Próxima» y «✓ Impartida» con contraste AA en claro y oscuro; fuera de los conteos de chips, cupo del día y
-  líneas; `ingles.html`: `comun/profe-horario-datos.js?v=2`, `ingles/profe-horario.js?v=2`, `ingles/profe-horario.css?v=2`
+  líneas; `ingles.html`: `comun/profe-horario-datos.js?v=2`, `clases/ingles/profe-horario.js?v=2`, `clases/ingles/profe-horario.css?v=2`
 
-- [x] 2.6 Meets fuera de pendientes: `ingles/profe.js` («🔥 Pendiente ahora», «Siguiente», «📅 Próximas», `hechosPlan` y
-  `pct`) e `ingles/profe-rpg.js` (misión, retos, mundos y XP) usan `ProfeHorario.sinMeets` / `planSinMeets`;
+- [x] 2.6 Meets fuera de pendientes: `clases/ingles/profe.js` («🔥 Pendiente ahora», «Siguiente», «📅 Próximas», `hechosPlan` y
+  `pct`) e `clases/ingles/profe-rpg.js` (misión, retos, mundos y XP) usan `ProfeHorario.sinMeets` / `planSinMeets`;
   `ingles.html` carga `comun/profe-horario-datos.js` antes de `profe.js` y sube los `?v=`
 
 ## 3. Verificación (OBLIGATORIO)

@@ -1,5 +1,5 @@
 /* Física de mesa determinista (openspec: futbolito-billar). Sin DOM ni dependencias: lo cargan juegos/futbolito.html,
-   juegos/billar.html y las pruebas de Deno (server/fisica_test.ts).
+   juegos/billar.html y las pruebas de Deno (server/juegos/fisica_test.ts).
    - Trigonometría propia solo con + − * / (Math.sin, Math.cos y Math.atan2 pueden variar en el último bit entre
      navegadores; la simulación de sala debe dar lo mismo en todos los aparatos).
    - Azar con semilla (igual que las salas de juegos.html).

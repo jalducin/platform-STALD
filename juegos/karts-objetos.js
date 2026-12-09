@@ -1,5 +1,5 @@
 /* Ítems entre personas en sala de Karts (openspec: karts-objetos-en-sala). Script clásico sin DOM: lo cargan
-   juegos/karts.html y las pruebas de Deno (server/karts_objetos_test.ts).
+   juegos/karts.html y las pruebas de Deno (server/juegos/karts_objetos_test.ts).
    Regla «la víctima decide»: cada aparato manda solo sobre su kart. Quien usa un ítem manda el evento `item` y crea su
    objeto con ese mismo evento; cada aparato simula el objeto igual (paso fijo de 1/60 s desde la hora de la carrera
    del evento) y revisa los golpes solo contra su kart. Aquí viven las partes puras: tablas de ítems, codificación de

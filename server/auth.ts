@@ -160,9 +160,17 @@ export async function generarEnlace(deps: { supabaseUrl: string; serviceKey: str
   return { enlace, codigo, tokenHash };
 }
 
+export interface Cuenta {
+  email: string;
+  creada: string;
+  confirmada: boolean;
+  ultimoAcceso: string | null;
+  ultimoEnvio: string | null;
+}
+
 // Cuentas de acceso de Supabase Auth (Admin API, llave de servicio; solo servidor) para la vista de jugadores del
 // admin (openspec: jugadores-admin). Sin correo normalizado no se incluye.
-export async function listarCuentas(deps: { supabaseUrl: string; serviceKey: string; fetch?: typeof fetch }): Promise<import("./jugadores.ts").Cuenta[]> {
+export async function listarCuentas(deps: { supabaseUrl: string; serviceKey: string; fetch?: typeof fetch }): Promise<Cuenta[]> {
   const base = deps.supabaseUrl.replace(/\/$/, "");
   const res = await (deps.fetch ?? fetch)(`${base}/auth/v1/admin/users?page=1&per_page=1000`, {
     headers: { "apikey": deps.serviceKey, "Authorization": `Bearer ${deps.serviceKey}` },

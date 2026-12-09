@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/karts_copa_sala_4_test.ts` (primero en rojo: 5 de 5 fallaban)
+- `npx -y deno test -A server/juegos/karts_copa_sala_4_test.ts` (primero en rojo: 5 de 5 fallaban)
 - `npx -y deno test -A server/`
 - `npx -y deno lint server/ juegos/karts-copa.js` y `npx -y deno check server/main.ts`
 - `KARTS_VIVO_SOLO=copa … bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 10191 --puerto-web 10201 karts-vivo`

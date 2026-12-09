@@ -5,7 +5,7 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 Ampliar `tests/e2e/e2e-karts.js` con el mando (toques reales por CDP, `hasTouch` + `isMobile`):
+- [x] 1.1 Ampliar `tests/e2e/juegos/e2e-karts.js` con el mando (toques reales por CDP, `hasTouch` + `isMobile`):
   - «🎮 Mando clásico» en el selector, elegido y recordado tras recargar; con él se ve `.mando` y no `#mandos`;
   - cruceta ◀ con toque real gira a la izquierda (y al soltar deja de girar);
   - A con «Con botón» acelera (sin A no avanza);

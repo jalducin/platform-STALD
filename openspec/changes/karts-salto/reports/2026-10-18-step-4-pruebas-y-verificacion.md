@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/karts_salto_test.ts` (antes de implementar: falla, no existe `juegos/karts-salto.js`;
+- `npx -y deno test -A server/juegos/karts_salto_test.ts` (antes de implementar: falla, no existe `juegos/karts-salto.js`;
   después: 9/9)
 - `KARTS_SOLO=salto KARTS_VIVO_SOLO=salto CHROME=… bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 10131 --puerto-web 10141 karts karts-vivo`
 - `CHROME=… bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 10131 --puerto-web 10141 karts karts-vivo mando`
@@ -35,7 +35,7 @@
   dentro de Juegos (≈ 358 px) por la columna nueva (se ajustaron anchos con `max-width: 380px` y `340px`), y la prueba
   de la cáscara medía antes de que el kart quedara derecho tras `ponerEn` (espera de 350 ms).
 - Calidad: `juegos/karts.html` 15 avisos (los mismos de antes; ninguno nuevo); `juegos/karts-salto.js` y
-  `server/karts_salto_test.ts` sin avisos.
+  `server/juegos/karts_salto_test.ts` sin avisos.
 - OpenSpec: `karts-salto` válido.
 
 ## Verificación de estado

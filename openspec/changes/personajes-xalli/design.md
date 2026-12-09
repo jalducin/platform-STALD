@@ -9,7 +9,7 @@
   cajas proyectado en 32 vistas y lo guarda en caché (`spriteKart(color, num, vista, phi)`); el piloto es una caja
   (`torso`) más un casco esférico blanco con franja del color del kart. `k.color` identifica a cada corredor en el
   minimapa, el podio y la etiqueta del rival. El color del taller (`prog.equipo.color`) se guarda en el progreso del
-  servidor con un validador de forma **exacta** (`server/progreso.ts`).
+  servidor con un validador de forma **exacta** (`server/juegos/progreso.ts`).
 - Preferencias del navegador que ya usan los juegos: `arcade_sonido` (compartida), `plataformas_control`,
   `karts_control`, `karts_acelerar`.
 - En una sala, cada quien juega solo su nivel o pista; Karts dibuja como fantasmas únicamente a los bots
@@ -93,7 +93,7 @@ Paty…) y sus números se quedan: con 7 bots y 3 personajes habría nombres rep
   deja elegido en el otro.
 
 Alternativas descartadas:
-- **Guardar en el progreso del servidor:** el validador es exacto (habría que cambiar `server/progreso.ts`, el modelo
+- **Guardar en el progreso del servidor:** el validador es exacto (habría que cambiar `server/juegos/progreso.ts`, el modelo
   de datos y desplegar servidor y páginas en orden), y en una sala el juego no recibe el progreso. Como es cosmético,
   basta el navegador, igual que los controles.
 - **Una preferencia por juego** (`plataformas_personaje`, `karts_personaje`): posible, pero los alumnos y alumnas
@@ -110,7 +110,7 @@ El ajolote ahora se llama **Xalli** en los textos que hablan del personaje (desc
 retrato, avisos). Se conservan el título «Axo y los 12 mundos», el id `plataformas`, `A.VEL_AXO`, los nombres de las
 funciones internas que no se ven y el catálogo de `juegos.html` y del servidor, para no romper avance ni ranking.
 **Renombrar el título es un cambio de una línea por superficie si el profe lo pide:** `<title>`/`h1` de
-`juegos/plataformas.html`, la tarjeta `t:` de `juegos.html` y `CATALOGO.plataformas.titulo` de `server/juegos.ts`
+`juegos/plataformas.html`, la tarjeta `t:` de `juegos.html` y `CATALOGO.plataformas.titulo` de `server/juegos/juegos.ts`
 (el id no cambia).
 
 ### 8. Rendimiento y movimiento reducido

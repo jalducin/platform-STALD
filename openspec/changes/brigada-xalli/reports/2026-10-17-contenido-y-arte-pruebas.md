@@ -11,15 +11,15 @@
   (altura máxima ≈ 57 px con SALTO 330 y GRAV 950; ejemplo: la plataforma de la selva en x = 2020 pedía 58 px).
 - `juegos/brigada-arte.js`: `BrigadaArte.enemigo`, `jefe`, `fondoLejos` y `fondoMedio` (funciones opcionales que
   usa `juegos/brigada.html`).
-- Pruebas: `server/brigada_misiones_test.ts` y la hoja de arte `tests/e2e/brigada-hoja-arte.html` con
-  `tests/e2e/hoja-brigada-arte.js`.
+- Pruebas: `server/juegos/brigada_misiones_test.ts` y la hoja de arte `tests/e2e/juegos/brigada-hoja-arte.html` con
+  `tests/e2e/juegos/hoja-brigada-arte.js`.
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/brigada_misiones_test.ts server/brigada_motor_test.ts`
+- `npx -y deno test -A server/juegos/brigada_misiones_test.ts server/juegos/brigada_motor_test.ts`
 - `npx -y deno test -A server/`
 - `npx -y deno lint` de los archivos nuevos y de `server/`
 - `cd tests/calidad && npm run calidad`
-- `CHROME=…/chromium-1228/chrome-win64/chrome.exe node tests/e2e/hoja-brigada-arte.js`
+- `CHROME=…/chromium-1228/chrome-win64/chrome.exe node tests/e2e/juegos/hoja-brigada-arte.js`
 - Diagnóstico del piloto automático (10 semillas × 1, 4 y 8 personajes × 4 misiones; script fuera del repo)
 
 ## Resultados de pruebas

@@ -26,8 +26,8 @@
 
 ## 4. Etiquetas de nivel
 
-- [x] 4.1 «🎓 Inglés A1» (`ingles/alumno.js`) y «Nv. N · rango» (`ingles/secundaria-inicio.js`,
-  `ingles/secundaria-clase.js`, estilo en `ingles/secundaria.css`); `?v=` en `ingles.html`
+- [x] 4.1 «🎓 Inglés A1» (`clases/ingles/alumno.js`) y «Nv. N · rango» (`clases/secundaria/secundaria-inicio.js`,
+  `clases/secundaria/secundaria-clase.js`, estilo en `clases/secundaria/secundaria.css`); `?v=` en `ingles.html`
 - [x] 4.2 E2E que leen el nivel: `ingles-pro`, `misiones`, `secundaria-dashboard`, `rpg-ingles`, `ingles-alumno-diseno`
   y `secundaria-clase`; escenarios de `rpg-fase2-ingles` y `secundaria-dashboard`
 
@@ -36,8 +36,8 @@
 - [x] 4b.1 `olvidar()` vence la caché sin perder el último valor (`/config` sigue con interruptores tras un cambio del
   profe); prueba en `interruptores_test`; `interruptores_main_test` ya no depende del orden
 - [x] 4b.2 `e2e-ruta-profe` sin `TypeError` si falta un elemento; comentario de `auth.js?v=9`; «🎓 Inglés A1» también
-  en las guías de material (`ingles/material.js?v=2`)
-- [x] 4b.3 «Lo siguiente →» (`.sec-siguiente`) no desborda a 360 px en ninguna vista (`ingles/ingles.css?v=11`); E2E
+  en las guías de material (`clases/ingles/material.js?v=2`)
+- [x] 4b.3 «Lo siguiente →» (`.sec-siguiente`) no desborda a 360 px en ninguna vista (`clases/ingles/ingles.css?v=11`); E2E
   `ingles-alumno-diseno` (título largo) y `secundaria-clase` lo comprueban
 - [x] 4b.4 `e2e-material`: espera la pestaña marcada tras el clic (carrera que salió tras el merge)
 

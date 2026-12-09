@@ -19,7 +19,7 @@
   examen de Secundaria para esa alumna (404 `no_encontrado`), `checks` enteros únicos dentro del rango, `calificacion`
   0–10 de medio en medio (400 `calificacion_invalida`), `comentario` texto ≤ 300 (400 `comentario_invalido`), `audio`
   y `libro` solo si la clase los pide (si no, se guardan en `false`).
-- **Qué pide cada clase** (`server/revision.ts`, `pideDeClase`): tips `tipo: "libreta"` con texto. Audio = alguna tarea
+- **Qué pide cada clase** (`server/clases/revision.ts`, `pideDeClase`): tips `tipo: "libreta"` con texto. Audio = alguna tarea
   de libreta que menciona «audio» o 🎙️. Libro = materia Español o alguna tarea que menciona «libro de ortografía».
   Esas tareas salen del checklist y quedan como su casilla propia.
 - **Semana.** `semana` = cualquier fecha AAAA-MM-DD; se normaliza a su lunes. Sin `semana`, la de hoy (hora de la Ciudad
@@ -36,7 +36,7 @@
   pestaña filtra las misiones con algún paso que vence esa semana y muestra estado, avance y evaluación con un botón a
   «📥 Entregas». La rúbrica sigue solo en «📥 Entregas».
 - **Calificación final y resumen** (`comun/revision-datos.js`, script clásico como `comun/secundaria-datos.js`; lo usan
-  la página y `server/revision_test.ts`). Un solo lugar:
+  la página y `server/clases/revision_test.ts`). Un solo lugar:
 
   ```js
   FORMULA_FINAL = { pesoEnLinea: 1, pesoProfe: 1 } // promedio simple
@@ -60,7 +60,7 @@
     correo); se marca al tocar el aviso o al ver la revisión en la clase o su resultado; si el profe la cambia, vuelve a
     ser nueva. Sin almacenamiento cuenta como vista. En la vista del profe «como la alumna» no hay aviso ni se marca.
   - Gamificación sin cambios: la calificación del profe no da XP (el contrato no lo pide).
-- **Página.** `ingles/secundaria-revision.js` (nuevo): pestaña `revision` (`#revision`, «📋 Revisión», corto «Revisión»,
+- **Página.** `clases/secundaria/secundaria-revision.js` (nuevo): pestaña `revision` (`#revision`, «📋 Revisión», corto «Revisión»,
   solo admin; en celular vive en «☰ Más»). Carga perezosa en `irPestanaSec` (primera vez que se abre, o al llegar con
   `#revision`). Cada tarjeta es un `<form>`; «💾 Guardar revisión» manda el `PUT` y repinta solo esa tarjeta y el
   resumen. Las casillas se guardan solas al marcarlas (sin perder lo escrito en la calificación o el comentario).
@@ -116,7 +116,7 @@ Las clases que reciben son las de `GET /profe/revision` (`intentosUsados`, `mejo
 
 ### Selectores de la E2E (`data-testid`)
 
-Acordados con la UI (ayudantes A y B) y usados por `tests/e2e/e2e-revision-profe.js` y `e2e-peticiones.js`:
+Acordados con la UI (ayudantes A y B) y usados por `tests/e2e/clases/e2e-revision-profe.js` y `e2e-peticiones.js`:
 
 - Profe, dentro de `#sec-revision` (pestaña `data-sec-tab="revision"`): `rev-semana` (con `data-lunes`),
   `rev-semana-anterior`, `rev-semana-hoy`, `rev-semana-siguiente`; `rev-resumen` con hijos
@@ -138,7 +138,7 @@ Acordados con la UI (ayudantes A y B) y usados por `tests/e2e/e2e-revision-profe
 
 ## Pruebas
 
-- Unitarias (`server/revision_test.ts`): semana normalizada y navegación; clases por día y abiertas; estado sin abrir /
+- Unitarias (`server/clases/revision_test.ts`): semana normalizada y navegación; clases por día y abiertas; estado sin abrir /
   borrador (N de M) / enviada con fuera de tiempo; qué pide cada clase; guardar y leer; validaciones 400; 404 de alumna o
   clase; matriz 403; revisión vacía se borra; la alumna recibe solo calificación y comentario; fórmula y resumen
   (`comun/revision-datos.js`); prefijo en Postgres.

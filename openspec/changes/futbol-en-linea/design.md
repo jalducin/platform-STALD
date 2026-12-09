@@ -21,7 +21,7 @@ EnVivo.simulado({ latencia, perdida, desorden }); // doble de pruebas con la mis
 ### 1. Sala y táctica
 - Mesa `futbol: { max: 2, min: 2, bots: "nunca" }` (server y página iguales). El anfitrión es `sala.host`.
 - Táctica en el asiento: `POST /unirse { tactica }` (también para quien ya está dentro, como el equipo de Futbolito);
-  `server/futbol_linea.ts › validarTactica` (formación de la lista y enteros 0–100). Se puede cambiar solo antes de
+  `server/juegos/futbol_linea.ts › validarTactica` (formación de la lista y enteros 0–100). Se puede cambiar solo antes de
   empezar (409 `ya_empezo`).
 - Clubes: los saca la semilla de la sala (`FutbolRed.clubesDeSala(seed, 24)`), dos distintos; partido de 3 minutos
   reales, sin fuera de lugar complicado (sí activado) y nivel humano para los dos equipos.
@@ -55,7 +55,7 @@ corto no se pierde) y el anfitrión ignora `s` viejos.
   las fotos, cierra con el marcador de la última foto y lo reporta con `corte: true`.
 
 ### 6. Resultado
-- `server/futbol_linea.ts`: `validarResultado(crudo, inicio, ahora)` (enteros 0–30, ≤ 1 + ms/10 000 goles, 10 s ≤ ms
+- `server/juegos/futbol_linea.ts`: `validarResultado(crudo, inicio, ahora)` (enteros 0–30, ≤ 1 + ms/10 000 goles, 10 s ≤ ms
   ≤ 20 min y ≤ ahora − inicio + 5 s) y `resultadoFutbol(sala, jugadores)` → `{ estado: confirmado | disputa |
   anfitrion | invitado | pendiente, goles, puntos: { id: n } }`.
 - Guardado en el asiento (`futbol: { goles, ms, corte?, t }`, solo el primero) y devuelto en la respuesta.

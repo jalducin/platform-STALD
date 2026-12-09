@@ -9,7 +9,7 @@ desde su vista de Inglés y que los pasos entregados cuenten en la constancia de
 ## What Changes
 
 - **Vista de alumnos y alumnas** (`ingles.html`): sección nueva «⚔️ Misiones» (fuera de la barra de abajo, que sigue con
-  6 pestañas para caber a 360 px) y tarjeta «⚔️ Misión principal del mundo» en «🏠 Inicio», que lleva a ella. Reusa **sin duplicar** la vista de `ingles/secundaria-misiones.js`: lista, detalle por pasos,
+  6 pestañas para caber a 360 px) y tarjeta «⚔️ Misión principal del mundo» en «🏠 Inicio», que lleva a ella. Reusa **sin duplicar** la vista de `clases/secundaria/secundaria-misiones.js`: lista, detalle por pasos,
   entrega solo en texto con recordatorio de privacidad, rúbrica, práctica de la teoría y aviso de evaluación nueva.
   «Continuar misión» lleva a `#misiones`.
 - **XP:** la barra RPG de Inglés suma la XP de las misiones evaluadas (`Gamificacion.xpTotalConMisiones`).
@@ -21,7 +21,7 @@ desde su vista de Inglés y que los pasos entregados cuenten en la constancia de
 - **Ranking:** `pasosEntregados(store, "ingles", slug)` alimenta los 20 puntos por paso de misión.
 - **Pruebas:** misión de ejemplo `tests/fixtures/datos/contenido/ingles/misiones/mis-ingles-e2e-hero-card.json`
   (contenido inventado, `alumnos: ["jesus"]`, validada con `--misiones ingles`), E2E `misiones-ingles` y
-  `server/misiones_ingles_test.ts`.
+  `server/clases/misiones_ingles_test.ts`.
 
 ## Capabilities
 
@@ -30,8 +30,8 @@ desde su vista de Inglés y que los pasos entregados cuenten en la constancia de
 
 ## Impact
 
-- `ingles.html`, `ingles/rpg-ingles.js`, `ingles/alumno.js`, `ingles/app.js`, `ingles/comun.js`, `ingles/tablero.js`.
-- `server/misiones.ts` (dos exportaciones nuevas y aditivas), `server/actividades.ts` (campo `misiones`) y
+- `ingles.html`, `clases/ingles/rpg-ingles.js`, `clases/ingles/alumno.js`, `clases/ingles/app.js`, `clases/ingles/comun.js`, `clases/ingles/tablero.js`.
+- `server/clases/misiones.ts` (dos exportaciones nuevas y aditivas), `server/clases/actividades.ts` (campo `misiones`) y
   `server/main.ts`.
 - Sin cambios en Postgres, Auth, Realtime ni Notion. El repo de datos no cambia: la misión real ya está.
 

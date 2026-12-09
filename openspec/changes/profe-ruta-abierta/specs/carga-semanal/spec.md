@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Validar la ruta del profe a su ritmo
-Con `--profe`, el validador (`server/validar_semana.ts <dir-datos> <lunes> --profe`) SHALL aceptar un
+Con `--profe`, el validador (`server/clases/validar_semana.ts <dir-datos> <lunes> --profe`) SHALL aceptar un
 `disponibleDesde` anterior al lunes de la semana y SHALL no exigir que el examen quede bloqueado hasta su día; SHALL
 seguir marcando error si `disponibleDesde` es posterior a `fechaLimite`. Sin `--profe` (semanas del grupo), las reglas
 de apertura SHALL ser las de siempre.

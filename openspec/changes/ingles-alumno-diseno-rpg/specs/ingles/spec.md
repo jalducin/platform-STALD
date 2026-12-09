@@ -8,7 +8,7 @@ La vista de alumnos y alumnas de `ingles.html` SHALL usar el lenguaje visual de 
 - modo claro y oscuro, sin scroll horizontal a 360 px.
 
 Al abrir una actividad, examen, refuerzo o reto del Meet, la vista SHALL guiar por pasos «1 Teoría → 2 Video →
-3 Ejercicios → 4 Libreta» con la misma clase de Secundaria (`ingles/secundaria-clase.js`, sin duplicarla):
+3 Ejercicios → 4 Libreta» con la misma clase de Secundaria (`clases/secundaria/secundaria-clase.js`, sin duplicarla):
 - la etiqueta SHALL ser el tipo y no «Misión», y el mundo SHALL ser el de Inglés;
 - al enviar, SHALL verse el resultado con «+N XP», el nivel y «Lo siguiente →».
 

@@ -4,23 +4,23 @@
 
 ## 1. Validador
 
-- [x] 1.1 Pruebas que fallan (`server/secundaria_clases_test.ts`): `--secundaria` valida una semana de 2/3 clases por día
+- [x] 1.1 Pruebas que fallan (`server/clases/secundaria_clases_test.ts`): `--secundaria` valida una semana de 2/3 clases por día
   sin avisos de patrón; examen mensual con ventana sin error; `materia` inválida es error; `materia` desconocida es
   aviso; sin la bandera se lee `contenido/semanas/`
-- [x] 1.2 `validateItem` (`server/motor.ts`) con `materia`; `validarSemana` con `AMBITO_SECUNDARIA` (`server/semana.ts`);
-  bandera `--secundaria` en `server/validar_semana.ts`
+- [x] 1.2 `validateItem` (`server/motor.ts`) con `materia`; `validarSemana` con `AMBITO_SECUNDARIA` (`server/clases/semana.ts`);
+  bandera `--secundaria` en `server/clases/validar_semana.ts`
 
 ## 2. Servidor
 
 - [x] 2.1 Prueba que falla: `/secundaria/actividades` deja pasar `materia` y no la inventa si falta
-- [x] 2.2 `meta` (`server/actividades.ts`) incluye `materia`; `Item.materia` en `server/motor.ts`
+- [x] 2.2 `meta` (`server/clases/actividades.ts`) incluye `materia`; `Item.materia` en `server/motor.ts`
 
 ## 3. Frontend
 
-- [x] 3.1 `ingles/secundaria.js`: «📚 Mis clases» con «☀️ Hoy», «📅 Esta semana» por día y «📝 Otras clases y
+- [x] 3.1 `clases/secundaria/secundaria.js`: «📚 Mis clases» con «☀️ Hoy», «📅 Esta semana» por día y «📝 Otras clases y
   exámenes»; chip y color por materia; materia deducida del título; pestaña «🗓️ Mi horario»
-- [x] 3.2 `ingles/ingles.css`: colores por materia (claro/oscuro) y horario responsive (7 columnas / lista a 360 px)
-- [x] 3.3 Títulos en `ingles/comun.js` y `ingles/app.js`; enlace «📚 Mis clases» en `secundaria.html`; `?v=` en
+- [x] 3.2 `clases/ingles/ingles.css`: colores por materia (claro/oscuro) y horario responsive (7 columnas / lista a 360 px)
+- [x] 3.3 Títulos en `clases/ingles/comun.js` y `clases/ingles/app.js`; enlace «📚 Mis clases» en `secundaria.html`; `?v=` en
   `ingles.html`
 
 ## 4. Revisar y actualizar pruebas existentes (OBLIGATORIO)
