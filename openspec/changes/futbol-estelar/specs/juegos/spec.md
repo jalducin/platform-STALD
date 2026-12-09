@@ -109,7 +109,7 @@ celular SHALL jugar 1 persona.
 - **THEN** juega sus partidos, los de la IA se resuelven solos y al final ve al campeón
 
 ### Requirement: Universo ficticio de Fútbol Estelar
-El universo SHALL generarse con un script determinista (`herramientas/generar-futbol.ts`) en
+El universo SHALL generarse con un script determinista (`herramientas/juegos/generar-futbol.ts`) en
 `juegos/datos/futbol.json`: Liga Volcán (Primera), Liga del Pacífico (Segunda) y Liga Norte (Tercera) con 8 clubes
 cada una y la Copa Continental de Clubes, clubes con nombre, siglas, colores, uniforme, escudo dibujado en canvas y
 estadio inventados, y 16 jugadores y jugadoras por club con nombres inventados, número, posición, atributos y algunas

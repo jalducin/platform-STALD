@@ -13,7 +13,7 @@ implementar las chicas, en PRs pequeños y en este orden:
 4. **Secundaria del profe en PC.** Con «📝 Resultados» y «📥 Entregas» son 9 pestañas y a 1100 px se parten en dos filas.
 5. **E2E `ingles-diseno-profe` «🌍 Mundos».** Espera los 9 mundos de la ruta, pero el `plan.json` de prueba solo tiene
    clases en 2: falla por datos, no por código.
-6. **Prueba inestable del CI** (`server/salas_grandes_test.ts:243`, Dibuja): falla cuando la palabra al azar es «reloj»,
+6. **Prueba inestable del CI** (`server/juegos/salas_grandes_test.ts:243`, Dibuja): falla cuando la palabra al azar es «reloj»,
    porque busca `"reloj"` en el JSON y `reloj` también es una llave de la respuesta.
 7. **E2E `navegacion-dispositivos` intermitente** por el tope «cada pantalla usable en < 8000 ms»: cuando la máquina
    corre otras suites, un flujo distinto cada vez se pasa una sola vez (Secundaria admin 9.3 s y luego 0.5–0.9 s al
@@ -27,9 +27,9 @@ profe) **no** entran: quedan como propuesta aparte en `openspec/changes/navegaci
 - **Misión principal (PR 1).** Regla pura nueva `SecundariaDatos.misionPrincipal(items, hoy)` en
   `comun/secundaria-datos.js` (probada en Deno) con esta prioridad: (1) lo atrasado y abierto, del más viejo al más
   nuevo; (2) lo de hoy; (3) lo próximo ya abierto (se puede adelantar: `dia` futuro y `disponibleDesde` ya pasó);
-  (4) solo si no hay nada abierto, la próxima clase bloqueada. `ingles/secundaria-inicio.js` la usa y dice el motivo
+  (4) solo si no hay nada abierto, la próxima clase bloqueada. `clases/secundaria/secundaria-inicio.js` la usa y dice el motivo
   («Atrasada», «Vence hoy», «Puedes adelantarla · Jue 29», «Próxima: Mié 28»). La ruta del profe
-  (`ingles/profe-rpg.js`) y el tablero de Inglés no usan esa función (la ruta del profe está toda abierta y no tiene
+  (`clases/ingles/profe-rpg.js`) y el tablero de Inglés no usan esa función (la ruta del profe está toda abierta y no tiene
   «atrasada»; el Inicio de Inglés muestra la misión del mundo, no una clase): no cambian.
 - **Entregas en la barra del profe (PR 2).** `📥 Entregas` pasa a la barra inferior del admin de Inglés
   (`barra: true` en `SECCIONES`): 5 secciones + «☰ Más» = 6, las mismas que ya caben en la barra de alumnos y alumnas
@@ -66,9 +66,9 @@ profe) **no** entran: quedan como propuesta aparte en `openspec/changes/navegaci
 
 - Superficies: `ingles.html` (Inglés, Secundaria y la ruta del profe) y `secundaria.html` (puente, sin cambios). No
   toca `index.html`, `juegos.html`, el servidor Deno, Postgres, Realtime, Auth, el repo de datos ni Notion.
-- Archivos: `comun/secundaria-datos.js`, `ingles/secundaria-inicio.js`, `ingles/secundaria.js`, `ingles/app.js`,
-  `ingles/comun.js`, `ingles/secundaria-misiones.js`, `ingles/secundaria.css`, `ingles/ingles.css`, `ingles.html`
-  (`?v=`); pruebas `server/secundaria_tablero_test.ts`, `server/salas_grandes_test.ts` y E2E
+- Archivos: `comun/secundaria-datos.js`, `clases/secundaria/secundaria-inicio.js`, `clases/secundaria/secundaria.js`, `clases/ingles/app.js`,
+  `clases/ingles/comun.js`, `clases/secundaria/secundaria-misiones.js`, `clases/secundaria/secundaria.css`, `clases/ingles/ingles.css`, `ingles.html`
+  (`?v=`); pruebas `server/clases/secundaria_tablero_test.ts`, `server/juegos/salas_grandes_test.ts` y E2E
   (`navegacion-dispositivos`, `secundaria-*`, `misiones`, `ingles-diseno-profe`, `ingles-admin`); docs
   `docs/frontend-standards.md`, `docs/pruebas.md`.
 - Peticiones: las mismas (el contador de Entregas usa la bandeja que el panel ya pide).

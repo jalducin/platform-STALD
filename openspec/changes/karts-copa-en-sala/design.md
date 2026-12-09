@@ -1,7 +1,7 @@
 ## Context
 
 - Salas de Arcade (`juegos-plataformas-karts`): la sala tiene una hora de inicio del servidor, cada persona manda su
-  tiempo una vez (`{ carrera }`, validado por `server/carreras.ts` con el reloj) y la página arma el podio con los
+  tiempo una vez (`{ carrera }`, validado por `server/juegos/carreras.ts` con el reloj) y la página arma el podio con los
   tiempos de las personas y los simulados de los bots (`Arcade.tiempoBot`). No hay proceso en el servidor que avance
   una partida: todo se deduce del estado guardado y de la hora.
 - Karts en vivo (`juegos-en-vivo`): el iframe abre el canal por el puente de la página; sin canal, fantasmas.
@@ -30,7 +30,7 @@ sala y los reportes de cada asiento (`copa: [{ k, ms, monedas, t, abandono? }]`)
   manda `{ copa: { carrera, abandono: true } }` (con `keepalive`); al volver a media carrera, también, y espera la
   siguiente. Sin ese aviso (se fue la red), cuenta el límite de la pista.
 
-### 2. Servidor (`server/karts_copa.ts`)
+### 2. Servidor (`server/juegos/karts_copa.ts`)
 - `POST /juegos/sala` de karts: `opciones.modo` `"copa"` (+ `copa` ∈ fiesta, mesoamerica, mixta; si no, 400
   `copa_invalida`), `"carrera"` o nada; otro valor 400 `modo_invalido`. `opciones.mapa` = 1.ª pista de la copa (la vista
   de una carrera y el registro siguen funcionando); la revancha copia las opciones y vuelve a sortear la mixta.

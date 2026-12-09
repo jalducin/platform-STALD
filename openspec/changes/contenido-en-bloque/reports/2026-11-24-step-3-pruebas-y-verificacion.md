@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/contenido_test.ts` (en rojo antes de implementar; verde después)
+- `npx -y deno test -A server/clases/contenido_test.ts` (en rojo antes de implementar; verde después)
 - `npx -y deno check server/main.ts`
 - `npx -y deno test -A server/`
 - Comparación del paquete real (`gh api …/tarball/<sha>`) contra `git ls-tree` de la copia local, con `ContenidoStore`

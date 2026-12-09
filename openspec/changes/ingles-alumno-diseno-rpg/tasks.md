@@ -4,9 +4,9 @@
 
 ## 1. Implementación
 
-- [x] 1.1 `claseEnPasos()` en `ingles/reproductor.js` (Secundaria y alumnos y alumnas de Inglés; el admin no)
-- [x] 1.2 `ingles/secundaria-clase.js`: etiqueta por tipo y mundo de Inglés fuera de Secundaria; «Lo siguiente →»
-- [x] 1.3 `ingles/rpg-ingles.css`: diseño RPG de toda la vista de alumnos y alumnas (`body.vista-alumno:not(.secundaria)`)
+- [x] 1.1 `claseEnPasos()` en `clases/ingles/reproductor.js` (Secundaria y alumnos y alumnas de Inglés; el admin no)
+- [x] 1.2 `clases/secundaria/secundaria-clase.js`: etiqueta por tipo y mundo de Inglés fuera de Secundaria; «Lo siguiente →»
+- [x] 1.3 `clases/ingles/rpg-ingles.css`: diseño RPG de toda la vista de alumnos y alumnas (`body.vista-alumno:not(.secundaria)`)
 - [x] 1.4 `?v=` nuevos en `ingles.html`
 
 ## 2. Verificación (OBLIGATORIO)

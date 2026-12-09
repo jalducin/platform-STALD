@@ -5,7 +5,7 @@
   es a los 3 s de tocar «Empezar»: el iframe se abre ya con la cuenta regresiva corriendo.
 - Personajes (`personajes-xalli`, `personajes-estilo-karts`): `juegos/personajes.js` es la fuente única de los 8
   (`Personajes.LISTA`, `normalizar`, `preferencia`, `retrato`). Script clásico sin DOM al cargar (solo `retrato` usa
-  `document`), ya probado en Deno (`server/personajes_test.ts`).
+  `document`), ya probado en Deno (`server/juegos/personajes_test.ts`).
 - Karts en vivo (`juegos-en-vivo`): cada kart manda `[…, personaje]` por el canal; antes del primer mensaje el kart
   remoto se dibujaba con un personaje provisional (`perOtros[n]`).
 - Patrón del asiento: la táctica de Fútbol en línea (`futbol-en-linea`) se guarda con `POST /unirse { tactica }`
@@ -21,9 +21,9 @@
 ## Decisions
 
 ### 1. Servidor: misma lista que la página, sin copiarla
-- `server/personajes.ts` importa `../juegos/personajes.js` (efecto: `globalThis.Personajes`) y exporta
+- `server/juegos/personajes.ts` importa `../juegos/personajes.js` (efecto: `globalThis.Personajes`) y exporta
   `PERSONAJES_IDS` y `esPersonaje(id)`. Así no hay una segunda lista que mantener: Deno Deploy ya sirve archivos de
-  `juegos/` al servidor (`server/salas_grandes.ts` importa `juegos/datos/ingles.json`).
+  `juegos/` al servidor (`server/juegos/salas_grandes.ts` importa `juegos/datos/ingles.json`).
 - Alternativa descartada: copiar los 8 ids en el servidor con una prueba que compare (duplicación).
 - `POST /juegos/sala/<código>/unirse { personaje }` (como `{ tactica }`):
   - sala que no es `karts` ni `plataformas` o id que no está en la lista → 400 `personaje_invalido`;

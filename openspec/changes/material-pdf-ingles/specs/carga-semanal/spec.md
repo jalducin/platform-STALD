@@ -1,9 +1,9 @@
 ## ADDED Requirements
 
 ### Requirement: Material de estudio descargable en PDF
-El proyecto SHALL publicar el material de estudio de Inglés como PDF estático en `ingles/material/<nombre>.pdf`,
-servido por GitHub Pages, con su fuente versionada en `herramientas/material-ingles/<nombre>.html` y un generador
-(`herramientas/material-ingles/generar-pdf.ts`) que lo regenera. La fuente SHALL NOT cargar recursos de internet ni
+El proyecto SHALL publicar el material de estudio de Inglés como PDF estático en `clases/ingles/material/<nombre>.pdf`,
+servido por GitHub Pages, con su fuente versionada en `herramientas/clases/material-ingles/<nombre>.html` y un generador
+(`herramientas/clases/material-ingles/generar-pdf.ts`) que lo regenera. La fuente SHALL NOT cargar recursos de internet ni
 contener datos de alumnos o alumnas. Una actividad de la semana SHALL enlazar el PDF con un tip `lectura` cuya `url`
 es la dirección absoluta de Pages, y el repo de datos SHALL subirse solo después de que Pages sirva el PDF.
 
@@ -12,12 +12,12 @@ es la dirección absoluta de Pages, y el repo de datos SHALL subirse solo despu�
 - **THEN** Pages responde 200 con `content-type: application/pdf` y se descarga la guía de los 3 tiempos + to be
 
 #### Scenario: Fuente sin PDF publicado
-- **WHEN** existe `herramientas/material-ingles/<nombre>.html` sin su `ingles/material/<nombre>.pdf`
-- **THEN** la prueba `server/material_pdf_test.ts` falla
+- **WHEN** existe `herramientas/clases/material-ingles/<nombre>.html` sin su `clases/ingles/material/<nombre>.pdf`
+- **THEN** la prueba `server/clases/material_pdf_test.ts` falla
 
 #### Scenario: Fuente que depende de internet
 - **WHEN** la fuente HTML carga una hoja de estilos, fuente, script o imagen de otro sitio, o contiene un correo
-- **THEN** la prueba `server/material_pdf_test.ts` falla
+- **THEN** la prueba `server/clases/material_pdf_test.ts` falla
 
 #### Scenario: Guía compacta para copiar en la libreta
 - **WHEN** se imprime la guía `guia-tres-tiempos-y-to-be.pdf`

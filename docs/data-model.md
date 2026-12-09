@@ -78,7 +78,7 @@ A1: ≥ 80 % "A1 sólido — listo para A2", 50–79 % "A1 en progreso", < 50 % 
 
 Sin datos personales. Se sirve junto a `juegos.html`.
 - `ingles.json` (nivel A1, español de México, sin nombres de alumnos ni alumnas reales; su forma la valida
-  `server/ingles_datos_test.ts`, cambio `juegos-ingles-gramatica`):
+  `server/juegos/ingles_datos_test.ts`, cambio `juegos-ingles-gramatica`):
   - `vocabulario[]` `{ en, es, emoji, tema }`;
   - `spelling[]` `{ en, es, nivel }`;
   - `verbos[]` `{ frase, opciones (3, sin repetir), correcta, es, tema, regla }` para 🧩 Completa y responde:
@@ -104,7 +104,7 @@ Sin datos personales. Se sirve junto a `juegos.html`.
   - `sinonimos[]` y `antonimos[]` `{ palabra, respuesta, distractores }`;
   - `oraciones[]` (texto).
 - `cultura.json` (sección «🧠 Cultura y Conocimiento», cambio `cultura-conocimiento`; su forma la valida
-  `server/cultura_datos_test.ts`):
+  `server/juegos/cultura_datos_test.ts`):
   - `categorias[]` `{ id, titulo, emoji }`: `historia-mexico`, `cultura-mexico`, `historia-mundial`, `geografia`,
     `capitales`, `banderas`, `ciencias`, `naturaleza`, `cuerpo-humano`, `arte`, `matematicas`, `tecnologia`, `ia` y
     `deportes`;
@@ -113,7 +113,7 @@ Sin datos personales. Se sirve junto a `juegos.html`.
     y se muestra al responder; sin preguntas repetidas;
   - `linea` para 📜 Línea del tiempo:
     - `temas[]` `{ id, titulo, emoji }`: `historia-mexico`, `historia-universal`, `inventos` y `ciencia` (iguales a
-      `TEMAS_LINEA` de `server/salas.ts` sin `todos`);
+      `TEMAS_LINEA` de `server/juegos/salas.ts` sin `todos`);
     - `sets[]` `{ tema, titulo, sucesos[] }`: al menos 5 sets por tema, cada uno con 6 a 8 sucesos
       `{ txt (máx. 80), anio (entero; negativo = antes de Cristo), dato (máx. 140) }`, sin años repetidos dentro del
       set (así cualquier selección tiene un solo orden correcto).
@@ -126,7 +126,7 @@ Sin datos personales. Se sirve junto a `juegos.html`.
     muestran (cambio `basta-mexicano`).
   - Además, en la raíz, `extras[]` `{ id, titulo, emoji, palabras[] }`: las 10 categorías divertidas que se pueden
     sumar (cambio `basta-divertida-una-robo`). `palabras` es un banco pequeño que sirve de diccionario y de respuestas
-    de los bots. Los ids deben ser iguales a `EXTRAS_BASTA` de `server/salas.ts` (lo revisa `server/basta_una_test.ts`).
+    de los bots. Los ids deben ser iguales a `EXTRAS_BASTA` de `server/juegos/salas.ts` (lo revisa `server/juegos/basta_una_test.ts`).
 - `loteria.json`: `cartas[]` `{ n, es, en, emoji, verso }`.
   - 54 cartas, con versos originales.
   - "El Ajolote", "El Colibrí" y "El Tlacuache" sustituyen a tres cartas tradicionales poco apropiadas
@@ -156,7 +156,7 @@ Sin datos personales. Se sirve junto a `juegos.html`.
   - quien no tiene inscripción cuenta en el primer grupo activo.
 - El contenido sigue en el repo: actividades, exámenes, semanas y ruta del profe. Una semana puede declarar
   `"grupos": ["<id>"]`; si no lo declara, aplica a todos.
-- La migración se hace con `herramientas/migrar-ingles.ts`, con las opciones `--prueba`, `--delta`, `--forzar` y
+- La migración se hace con `herramientas/clases/migrar-ingles.ts`, con las opciones `--prueba`, `--delta`, `--forzar` y
   `--juegos`. El repo de datos conserva la etiqueta `antes-de-postgres`.
 - **Gamificación de Inglés** (cambio `rpg-fase2-ingles`): `gamificacion/**` vive en `stald_docs` (prefijo en
   `PREFIJOS_INGLES`; ruta nueva, sin migración). Sin correos ni calificaciones:
@@ -195,7 +195,7 @@ Fuente canónica del formato. El contenido **incluye las respuestas** y por eso 
 - `contenido/semanas/<lunes>.json`: `{ id, titulo, elementos: [{ id, tipo, fecha }] }`. Ritmo: martes y
   jueves `actividad`, viernes `examen`, sábado `refuerzo`, domingo `meet`. Una semana se puede subir por
   adelantado: es visible desde el **domingo anterior**, y lo que se abre el lunes se puede adelantar ese domingo
-  (cambio `semana-desde-domingo`). Reglas de validación: `server/semana.ts`; flujo: skill
+  (cambio `semana-desde-domingo`). Reglas de validación: `server/clases/semana.ts`; flujo: skill
   `nueva-semana-ingles`.
 - `contenido/actividades/<id>.json` y `contenido/examenes/<id>.json`:
   - Campos generales: `id`, `tipo`, `titulo`, `nivel`, `descripcion`, `disponibleDesde`, `fechaLimite`,
@@ -236,37 +236,37 @@ Fuente canónica del formato. El contenido **incluye las respuestas** y por eso 
     - `centro` (≤ 80): requerido en `ramas`. `derecha` (2–8 pasos): requerido en `comparar`; `columnas?`:
       `[encabezado izquierdo, encabezado derecho]` (≤ 60 cada uno). En otros tipos esos campos se ignoran.
     - `titulo?` (≤ 120) y `nota?` (≤ 300, pie del diagrama).
-    - Todo texto se muestra escapado (sin HTML). El validador de semana (`server/diagrama.ts`, desde
-      `server/validar_semana.ts`) marca como error lo que no cumpla esta forma.
+    - Todo texto se muestra escapado (sin HTML). El validador de semana (`server/clases/diagrama.ts`, desde
+      `server/clases/validar_semana.ts`) marca como error lo que no cumpla esta forma.
   - `tips[]`: `{ tipo: "libreta" | "video" | "lectura", texto, url? }`. Los videos son enlaces de **búsqueda** de
     YouTube; `lectura` enlaza documentación oficial verificada o material propio, como los PDF de estudio.
   - **Material de estudio en PDF** (cambio `material-pdf-ingles`): vive en el repo **público** porque no tiene datos
-    personales. Fuente `herramientas/material-ingles/<nombre>.html` → generador
-    `herramientas/material-ingles/generar-pdf.ts` → `ingles/material/<nombre>.pdf`, que sirve GitHub Pages. La
+    personales. Fuente `herramientas/clases/material-ingles/<nombre>.html` → generador
+    `herramientas/clases/material-ingles/generar-pdf.ts` → `clases/ingles/material/<nombre>.pdf`, que sirve GitHub Pages. La
     actividad lo enlaza con un tip `lectura` y la URL absoluta de Pages; el repo de datos se sube después de que Pages
     sirva el PDF. Primera guía: `guia-tres-tiempos-y-to-be.pdf` (actividad `guia-2026-10-23`): 14 páginas carta para copiar
     en la libreta, con recuadros «🤖 Practica con IA» en los temas más bajos de `resultados/`, 44 ejercicios y
-    respuestas al final (`server/material_pdf_test.ts` vigila las 14 páginas y los 40–45 ejercicios).
-  - **Catálogo `ingles/material/indice.json`** (cambio `ingles-material-estudio`): arreglo público, sin datos
+    respuestas al final (`server/clases/material_pdf_test.ts` vigila las 14 páginas y los 40–45 ejercicios).
+  - **Catálogo `clases/ingles/material/indice.json`** (cambio `ingles-material-estudio`): arreglo público, sin datos
     personales, que alimenta la sección «📚 Material de estudio» de `ingles.html` (alumnos y alumnas, admin, ruta
     del profe y entrada sin sesión; siempre disponible, sin fechas ni candados):
     `[{ "id", "titulo", "descripcion", "temas": [..], "nivel", "mes", "paginas", "url", "fecha" }]`.
     - `id` = nombre del PDF sin `.pdf` (y de su fuente HTML); `url` =
-      `https://jalducin.github.io/platform-STALD/ingles/material/<id>.pdf`; `mes` = mes del curso (1, 2, …; la
+      `https://jalducin.github.io/platform-STALD/clases/ingles/material/<id>.pdf`; `mes` = mes del curso (1, 2, …; la
       sección ordena del más reciente al primero); `paginas` = páginas reales del PDF; `fecha` = publicación.
-    - `server/material_indice_test.ts` falla si falta un campo, la URL no es la de Pages, el PDF no existe, las
+    - `server/clases/material_indice_test.ts` falla si falta un campo, la URL no es la de Pages, el PDF no existe, las
       páginas no coinciden, hay un PDF sin entrada o el catálogo trae correos o teléfonos.
   - **Guías mensuales (petición del profe).** Una guía por mes del curso: el mes 1 tiene 14 páginas (temas ligeros);
     **desde el mes 2, 20 páginas**. Cada guía es compacta para pasarla a la libreta, trae ejercicios con las
     respuestas al final y recuadros «🤖 Practica con IA» en los temas que el grupo necesita reforzar según sus
     resultados (temas a reforzar del resumen del grupo y del examen).
   - **Cómo agregar una guía nueva:**
-    1. Fuente `herramientas/material-ingles/<id>.html` (HTML + CSS, tamaño carta, sin recursos de internet ni
+    1. Fuente `herramientas/clases/material-ingles/<id>.html` (HTML + CSS, tamaño carta, sin recursos de internet ni
        datos de alumnos o alumnas).
-    2. `npx -y deno run -A herramientas/material-ingles/generar-pdf.ts <id>` (o `--todas`); el generador imprime las
+    2. `npx -y deno run -A herramientas/clases/material-ingles/generar-pdf.ts <id>` (o `--todas`); el generador imprime las
        páginas del PDF.
-    3. Agregar la entrada a `ingles/material/indice.json` con `mes` y esas `paginas`.
-    4. `npx -y deno test -A server/material_indice_test.ts server/material_pdf_test.ts`.
+    3. Agregar la entrada a `clases/ingles/material/indice.json` con `mes` y esas `paginas`.
+    4. `npx -y deno test -A server/clases/material_indice_test.ts server/clases/material_pdf_test.ts`.
     5. PR y merge: Pages publica el PDF y el catálogo; la sección lo muestra sola, sin tocar código. Si una
        actividad lo enlaza (tip `lectura` con la `url`), subir el repo de datos después de que Pages sirva el PDF.
   - `banco[]`: ejercicios `{ id, tema, tipo: "opcion" | "escribir" | "pronunciar" | "ordenar" | "emparejar",
@@ -368,7 +368,7 @@ Fuente canónica del formato. El contenido **incluye las respuestas** y por eso 
     - en Batalla naval, `flota` (5 barcos con sus casillas 0–99) y `flotaT` (hora en que se acomodó), y `jugadas[]`
       `{ n, accion: "disparar" | "rendirse" | "reclamar", c?, r?, barco?, t }`. El resultado `r` lo pone el
       servidor. **`flota` es privada:** solo la recibe su dueño mientras se juega (ver `vistaJugadores` en
-      `server/tablero.ts`).
+      `server/juegos/tablero.ts`).
   - En Lotería, `loteria` guarda la hora del primer grito. Las tablas y el orden de las cartas salen de
     la semilla.
 - `juegos/salas-semana/<lunes>.json`: `{ salas: [{ codigo, juego, host, creada }] }`, índice para el
@@ -484,7 +484,7 @@ Fuente canónica del formato. El contenido **incluye las respuestas** y por eso 
     `examenes/<id>.json`; el día de cada clase es su `fechaLimite`;
   - se ven en `ingles.html?modo=secundaria` (adonde lleva `secundaria.html`; abre en el tablero «🏠 Inicio», cambio `secundaria-dashboard`) y el servidor los atiende
     en `/secundaria/actividades`;
-  - se validan con `deno run --allow-read server/validar_semana.ts <datos> <lunes> --secundaria`: sin patrón de
+  - se validan con `deno run --allow-read server/clases/validar_semana.ts <datos> <lunes> --secundaria`: sin patrón de
     días, `disponibleDesde` dentro de `<lunes>…fechaLimite` y el examen mensual puede tener ventana;
   - la identidad es el primer nombre de la persona en las filas de Secundaria; su slug es el de `alumnos` y
     `resultados/`;
@@ -532,7 +532,7 @@ tuviera más, cada uno sería una selección nueva.
 
 ## Misiones principales (repo privado y `stald_docs`, cambio `rpg-fase2-misiones`)
 
-Requisitos: `openspec/changes/rpg-fase2-misiones/specs/`. Validador: `deno run --allow-read server/validar_semana.ts
+Requisitos: `openspec/changes/rpg-fase2-misiones/specs/`. Validador: `deno run --allow-read server/clases/validar_semana.ts
 <datos> --misiones <secundaria | ingles>` (sin `<lunes>`; código 1 con errores). Ámbitos: `secundaria` →
 `contenido/secundaria/`, `ingles` (grupo de Inglés) → `contenido/ingles/`.
 
@@ -540,7 +540,7 @@ Requisitos: `openspec/changes/rpg-fase2-misiones/specs/`. Validador: `deno run -
 misionPrincipal? }] }`. `id` = nombre sin acentos con guiones (`valle-de-los-numeros`); un mundo que comparten dos
 materias lleva `-<clave>` (`estudio-y-arena-artes`). `desde`/`hasta` AAAA-MM-DD o `null` (todo el ciclo). Dos mundos de
 la misma materia no se enciman (salvo los paralelos de la fuente: Laberinto Sintaxis y Núcleo IA). En Secundaria los
-nombres y fechas deben ser los de `comun/gamificacion.js` (fuente); se genera con `deno run -A server/generar_mundos.ts
+nombres y fechas deben ser los de `comun/gamificacion.js` (fuente); se genera con `deno run -A server/clases/generar_mundos.ts
 <datos>`. Si no se puede leer, la página usa la derivación de la Fase 1. Sociales rota por mes desde febrero de 2027
 (eso lo calcula `comun/gamificacion.js`, no el catálogo).
 
@@ -562,7 +562,7 @@ nombres y fechas deben ser los de `comun/gamificacion.js` (fuente); se genera co
 
 **Práctica de la teoría** (clases de Secundaria y misiones): `teoria[i].practica[] = { id, pregunta, opciones?,
 correcta?, aceptadas?, pista? }` (opción múltiple con `correcta` = índice, o abierta con `aceptadas`). `correcta` y
-`aceptadas` **nunca** llegan al navegador (`teoriaPublica`, `server/practica.ts`); se comprueba con
+`aceptadas` **nunca** llegan al navegador (`teoriaPublica`, `server/clases/practica.ts`); se comprueba con
 `POST /practica/comprobar`. No cuenta para la calificación.
 
 **Entrega `entregas/<misión>/<slug>.json`** (`stald_docs`, Postgres; nunca en el repo de contenido):
@@ -573,7 +573,7 @@ aTiempo, xp, comentario, fecha }, historial: [{ accion, paso?, fecha }] }`. Sin 
 en ese momento.
 
 **Retención:** cada 31 de agosto (12:00 UTC) un `Deno.cron` de Deno Deploy (`server/main.ts`) borra el texto de todas
-las entregas y conserva la evaluación, con concurrencia optimista y reintento; a mano, `server/retencion_entregas.ts
+las entregas y conserva la evaluación, con concurrencia optimista y reintento; a mano, `server/clases/retencion_entregas.ts
 --confirmar` con las llaves (sale con 1 si alguna quedó pendiente). El borrado por persona alcanza también entregas de
 misiones que ya no están en el repo de datos; el profe también puede borrar el contenido de una entrega o de
 una persona desde la bandeja.

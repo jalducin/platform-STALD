@@ -4,15 +4,15 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/futbol_red_test.ts`: cuantización de la foto (tamaño y error ≤ 0.05 m), interpolación, predicción y
+- [x] 1.1 `server/juegos/futbol_red_test.ts`: cuantización de la foto (tamaño y error ≤ 0.05 m), interpolación, predicción y
   reconciliación, entrada empacada, y partido completo simulado con latencia, pérdida y desorden (posiciones dentro de
   tolerancia y mismo marcador)
-- [x] 1.2 `server/futbol_linea_test.ts`: mesa 1 vs 1 sin bots, táctica válida e inválida, resultado confirmado, en
+- [x] 1.2 `server/juegos/futbol_linea_test.ts`: mesa 1 vs 1 sin bots, táctica válida e inválida, resultado confirmado, en
   disputa, solo de una persona, marcador o duración imposibles y una sola vez por persona
 
 ## 2. Servidor
 
-- [x] 2.1 `server/futbol_linea.ts` (táctica, resultado y puntos) y `server/salas.ts`: `futbol` en `JUEGOS_PARTIDA` y
+- [x] 2.1 `server/juegos/futbol_linea.ts` (táctica, resultado y puntos) y `server/juegos/salas.ts`: `futbol` en `JUEGOS_PARTIDA` y
   `MESAS`, `{ tactica }` en `/unirse`, `{ futbol }` en `/respuesta` (marcado `// futbol-en-linea`)
 
 ## 3. Netcode y juego
@@ -29,8 +29,8 @@
 
 ## 5. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 5.1 `server/mesas_test.ts` y E2E existentes que cuenten juegos de sala; E2E nuevo
-  `tests/e2e/e2e-futbol-en-linea.js` (2 contextos, canal simulado) en `tests/e2e/correr.sh`
+- [x] 5.1 `server/juegos/mesas_test.ts` y E2E existentes que cuenten juegos de sala; E2E nuevo
+  `tests/e2e/juegos/e2e-futbol-en-linea.js` (2 contextos, canal simulado) en `tests/e2e/correr.sh`
 
 ## 6. Ejecutar pruebas y verificar estado (OBLIGATORIO)
 

@@ -4,10 +4,10 @@
 
 ## 1. Pruebas primero (OBLIGATORIO)
 
-- [x] 1.1 Step 1 — Revisar y actualizar pruebas existentes (OBLIGATORIO): `server/karts_pistas_test.ts`,
+- [x] 1.1 Step 1 — Revisar y actualizar pruebas existentes (OBLIGATORIO): `server/juegos/karts_pistas_test.ts`,
       `karts_espacio_test.ts`, `karts_curvas_test.ts`, `karts_puntos_reglas_test.ts`, `karts_puntos_copas_test.ts` y
       las demás que fijan 2 vueltas o la versión 3
-- [x] 1.2 Nueva `server/karts_3_vueltas_test.ts` en rojo: 3 vueltas en las 16 pistas; referencia = largo × 3; límites
+- [x] 1.2 Nueva `server/juegos/karts_3_vueltas_test.ts` en rojo: 3 vueltas en las 16 pistas; referencia = largo × 3; límites
       recalculados; plausibilidad del servidor (`reglasCarrera`); bots; `RECORD_MAX_MS` coherente (récord de 12 min
       válido, copa nunca perdida); `migrarRecords` v3 → v4 y v2 → v4; formas aceptadas/rechazadas por el servidor;
       reversa sin contar vueltas
@@ -17,7 +17,7 @@
 - [x] 2.1 `juegos/karts-pistas.js`: `vueltas: 3` en las 16 pistas, `VERSION_PISTAS` 4, `recordsV3` en
       `migrarRecords` (`'vueltas'`), `RECORD_MAX_MS` 20 min (`// karts-3-vueltas`)
 - [x] 2.2 `juegos/arcade.js`: `VUELTAS = 3`
-- [x] 2.3 `server/progreso.ts`: forma `pistasV` 4 + `recordsV3`, sin romper las anteriores
+- [x] 2.3 `server/juegos/progreso.ts`: forma `pistasV` 4 + `recordsV3`, sin romper las anteriores
 - [x] 2.4 `juegos/karts.html`: `progresoNuevo` con `recordsV3`, aviso «¡Ahora son 3 vueltas!» y etiqueta «2 vueltas»
       en el selector de pistas
 - [x] 2.5 Subir `?v=` por encima de `main`

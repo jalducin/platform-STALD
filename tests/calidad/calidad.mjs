@@ -23,7 +23,7 @@ import { CLAVES } from './eslint.config.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..', '..');
-const CARPETAS_JS = ['juegos', 'ingles', 'comun', 'server'];
+const CARPETAS_JS = ['juegos', 'clases', 'comun', 'server'];
 const IGNORAR = new Set(['node_modules', 'datos', '.git', '.claude', '.worktrees']);
 
 const args = process.argv.slice(2);

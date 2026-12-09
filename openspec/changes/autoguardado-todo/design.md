@@ -18,7 +18,7 @@
 - **Paso.** `PUT …/borrador` acepta `paso` (entero 0…n-1; si no, se ignora). La página lo manda con cada guardado y,
   al cambiar de pregunta (botones ←/→ o foco en otra pregunta en la vista de lista), sube de inmediato si hay algo
   pendiente o el paso cambió. Al restaurar se abre en ese paso (modo paso) o se desplaza a esa pregunta (lista).
-- **Recargar.** `ingles/app.js` recuerda `#ver/<id>` al cargar y, si el elemento sigue disponible para resolverse, lo
+- **Recargar.** `clases/ingles/app.js` recuerda `#ver/<id>` al cargar y, si el elemento sigue disponible para resolverse, lo
   reabre una sola vez. `openItem` ignora la respuesta si la persona ya se fue a otra vista mientras cargaba.
 - **Dos navegadores.** Gana la última escritura (el borrador es un solo documento). Si un navegador envía, el otro
   recibe 409 `intento_invalido` al guardar y avisa «Este intento ya se envió desde otro aparato o navegador».
@@ -32,8 +32,8 @@
 
 ## Pruebas
 
-- Unitarias: `server/borrador_misiones_test.ts` (guardar/recuperar, no es entrega, admin no lo ve, 4 000, paso inválido,
-  matriz 403/404, entregar borra el paso, evaluada 409, borrado a petición, retención) y `server/borrador_test.ts`
+- Unitarias: `server/clases/borrador_misiones_test.ts` (guardar/recuperar, no es entrega, admin no lo ve, 4 000, paso inválido,
+  matriz 403/404, entregar borra el paso, evaluada 409, borrado a petición, retención) y `server/clases/borrador_test.ts`
   (paso).
 - E2E `autoguardado-todo`: cada flujo con recarga, otro navegador, no calificado, envío y limpieza; dos navegadores a la
   vez en la clase de Secundaria; misión sin red con «Reintentar».

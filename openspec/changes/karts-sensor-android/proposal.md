@@ -21,7 +21,7 @@ La investigación (ver `design.md`) dice:
 
 - `juegos/karts.html`: `iniciarCarrera` ya no activa el sensor en sala (`!op.sala`); lo hace solo `sensorEnSala`
   (silencioso si existe `requestPermission`), que deja el sensor elegido y abre ⚙️ con «📱 Activar sensor».
-- `tests/e2e/e2e-karts.js`:
+- `tests/e2e/juegos/e2e-karts.js`:
   - Los contextos táctiles conceden `accelerometer` y `gyroscope` (como Chrome real, que los permite por omisión).
   - Nueva parte `probarSensorPermiso` (también suelta con `KARTS_SOLO=sensor`): nativo con sensores permitidos;
     nativo sin conceder (lo que resuelva el navegador); simulado `granted`; ausente (Android con Chrome < 151);

@@ -5,7 +5,7 @@
 
 ## 1. Reglas puras (TDD)
 
-- [x] 1.1 Pruebas que fallan (`server/secundaria_tablero_test.ts`):
+- [x] 1.1 Pruebas que fallan (`server/clases/secundaria_tablero_test.ts`):
   - día de la clase, estado de la tarjeta, «Hoy te toca», progreso de la semana, racha;
   - promedio por materia, Mis materias (orden, mundos y etapa actual), último tema, horario de 7 días, materia;
   - contrato de `/secundaria/actividades` (alumna y admin con `?alumna=`)
@@ -13,16 +13,16 @@
 
 ## 2. Frontend
 
-- [x] 2.1 `ingles/secundaria.js`:
+- [x] 2.1 `clases/secundaria/secundaria.js`:
   - pestañas Inicio, Esta semana, Mi horario, Mis materias (y Resultados del admin) con hash;
   - carga de `/perfil` y de la vista del admin;
   - día de la clase en Hoy, Semana y Horario
-- [x] 2.2 `ingles/secundaria-inicio.js`:
+- [x] 2.2 `clases/secundaria/secundaria-inicio.js`:
   - tablero RPG: barra de nivel, misión principal, retos diarios, indicadores, actividad reciente, promedios,
     insignias y accesos;
   - Mis materias con su camino de mundos; selector del admin
-- [x] 2.3 `ingles/secundaria.css` (botones reales, pestañas, tablero RPG en claro y oscuro) y `estilos/materias.css`
-  (movido de `ingles/ingles.css`)
+- [x] 2.3 `clases/secundaria/secundaria.css` (botones reales, pestañas, tablero RPG en claro y oscuro) y `estilos/materias.css`
+  (movido de `clases/ingles/ingles.css`)
 - [x] 2.4 `index.html`: bloque «🗓️ Mi horario» (7 días, «Hoy te toca», botones)
 - [x] 2.5 `ingles.html` e `index.html`: scripts y estilos nuevos con `?v=`; `ingles.css?v=7`, `secundaria.js?v=5`
 

@@ -23,8 +23,8 @@ Se entrega en dos PR del mismo cambio.
   - Slug: `slugSecundaria` si lo tiene; si no, el de su `nombre`. La baja de Inglés no quita Secundaria.
 - **Sin Notion nunca falla:** si nadie tiene Secundaria por el registro, se intentan las filas de Notion (aviso en el
   log, como mucho cada 10 min); si Notion falla, no hay token o la base no existe → lista vacía, sin `upstream_error`.
-- `server/secundaria_registro.ts` (nuevo) y `filasSecundaria()` en `server/main.ts` para `/perfil`,
-  `/secundaria/actividades`, Juegos, registro de Juegos y contraseña. `Identidad.slug?` en `server/actividades.ts`.
+- `server/clases/secundaria_registro.ts` (nuevo) y `filasSecundaria()` en `server/main.ts` para `/perfil`,
+  `/secundaria/actividades`, Juegos, registro de Juegos y contraseña. `Identidad.slug?` en `server/clases/actividades.ts`.
 - `POST /ingles/grupos/secundaria { email, secundaria }` (solo admin, reversible) y `secundaria` en
   `GET /ingles/alumnos`. Al marcar guarda `slugSecundaria` si su slug de Notion difiere.
 - `GET /secundaria/actividades` del admin: `alumnas` (sin correos) y `?alumna=<slug>` con la vista de esa alumna.
@@ -52,8 +52,8 @@ Se entrega en dos PR del mismo cambio.
 
 ## Impact
 
-- **Superficies:** servidor Deno (`server/main.ts`, `server/actividades.ts`, `server/alumnos.ts`,
-  `server/secundaria_registro.ts`), `secundaria.html`, `ingles.html` (modo Secundaria y registro del admin, PR 2),
+- **Superficies:** servidor Deno (`server/main.ts`, `server/clases/actividades.ts`, `server/clases/alumnos.ts`,
+  `server/clases/secundaria_registro.ts`), `secundaria.html`, `ingles.html` (modo Secundaria y registro del admin, PR 2),
   `index.html` (perfil, PR 2). Postgres: solo la entrada de `alumnos.json` cuando el profe marca a alguien (por la
   página). Notion: ya no se lee. Repo de datos: sin cambios.
 - **Matriz de acceso:**

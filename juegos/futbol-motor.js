@@ -1,5 +1,5 @@
 /* Motor de «⚽ Fútbol Estelar 2010» (openspec: futbol-estelar). Sin DOM ni dependencias: lo cargan juegos/futbol.html,
-   juegos/futbol-liga.js y las pruebas de Deno (server/futbol_motor_test.ts). Determinista: todo el azar sale de la
+   juegos/futbol-liga.js y las pruebas de Deno (server/juegos/futbol_motor_test.ts). Determinista: todo el azar sale de la
    semilla del partido, así que las mismas entradas dan el mismo partido.
    Unidades: metros y segundos. Cancha de 105 × 68 con el centro en (0, 0): x a lo largo, y a lo ancho (positivo = la
    banda lejana de la cámara) y z la altura. Cada equipo ataca hacia `lado` (+1 o −1) y cambia en el medio tiempo.

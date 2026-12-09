@@ -10,7 +10,7 @@ afuera: el inicio, las pestañas, Mis materias y el portal.
    en la misma página (`data-action="abrir-item"`), sin enlaces profundos nuevos, y «Atrás» vuelve al tablero.
    `secundaria.html` sigue siendo el puente y conserva `?api=`, `?alumna=` y el `#hash`.
 2. **Archivos nuevos en lugar de crecer los compartidos:**
-   - `ingles/secundaria-inicio.js` (dibujo) y `ingles/secundaria.css` (estilos), para no chocar con PR #225;
+   - `clases/secundaria/secundaria-inicio.js` (dibujo) y `clases/secundaria/secundaria.css` (estilos), para no chocar con PR #225;
    - `comun/secundaria-datos.js`: reglas puras, cargadas también por el portal y probadas en Deno.
    - `comun/gamificacion.js` (cambio `gamificacion-nucleo`) es la fuente de materias, día de la clase y mundos;
      `secundaria-datos.js` las reusa.
@@ -32,7 +32,7 @@ afuera: el inicio, las pestañas, Mis materias y el portal.
      Secundaria (`display=swap`; si no cargan, queda la fuente del sistema). Es la excepción de CDN que pide
      `frontend-standards §1`.
    - El portal sigue con la fuente del sistema, consistente con el resto.
-10. **Colores por materia compartidos:** se movieron de `ingles/ingles.css` a `estilos/materias.css` para que el portal
+10. **Colores por materia compartidos:** se movieron de `clases/ingles/ingles.css` a `estilos/materias.css` para que el portal
     los use sin duplicarlos. `.mat-otra` cae a `--bg` donde no existe `--card-2`.
 11. **Portal:** una petición más (`/secundaria/actividades`, dos para el admin) solo si `accesos.secundaria`. Si falla,
     aparece un aviso corto con el botón a Secundaria.
@@ -46,5 +46,5 @@ afuera: el inicio, las pestañas, Mis materias y el portal.
 
 ## Riesgos
 
-- Choques con PR #225 en `ingles.html` e `ingles/ingles.css`: se hace merge de `main` antes de fusionar y se sube el
+- Choques con PR #225 en `ingles.html` e `clases/ingles/ingles.css`: se hace merge de `main` antes de fusionar y se sube el
   `?v=` por encima.

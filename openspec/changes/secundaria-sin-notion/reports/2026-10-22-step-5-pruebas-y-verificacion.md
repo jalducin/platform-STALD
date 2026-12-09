@@ -15,14 +15,14 @@
   y `curl` (script `curl-manual.sh` en la carpeta de trabajo)
 
 ## Resultados de pruebas
-- Dirigidas: `server/secundaria_sin_notion_test.ts` 22 pasaron, `server/secundaria_sin_notion_main_test.ts` 4
-  pasaron, `server/secundaria_test.ts` sin cambios y en verde.
+- Dirigidas: `server/clases/secundaria_sin_notion_test.ts` 22 pasaron, `server/clases/secundaria_sin_notion_main_test.ts` 4
+  pasaron, `server/clases/secundaria_test.ts` sin cambios y en verde.
 - Suite completa: 937 pasaron, 0 fallaron, 6 omitidas (marcadas `ignore` desde antes). Check y lint sin hallazgos.
 - E2E:
   - `secundaria-clases` (con `--hoy 2026-10-27`): PASS 27/27.
   - `examen-secundaria`: PASS 10/10, tras adaptar la prueba al puente (ya no hay enlace «📚 Mis clases» en
     `secundaria.html`: la página lleva directo a la vista).
-  - `login`: PASS 67/67. Requirió que `ingles/secundaria.js` no ponga `?email=` en la URL cuando hay sesión (antes lo
+  - `login`: PASS 67/67. Requirió que `clases/secundaria/secundaria.js` no ponga `?email=` en la URL cuando hay sesión (antes lo
     hacía `secundaria.html`).
   - `portal`: PASS 16/16 sola. Una vez falló «Inglés entra sin volver a pedir el correo» al correr junto a otras
     pruebas; no se reprodujo al repetirla y la línea base sobre `origin/main` pasa: se considera intermitente.
@@ -72,7 +72,7 @@
 - Evidencia de producción (lectura hecha por la sesión principal, sin escribir): los resultados de Secundaria de
   Sofía están en `resultados/sec-mensual-2026-09/sofia.json` (y su borrador en `borradores/…/sofia.json`); no hay
   nada bajo `sofy`. Con el PR 1 entraba como `sofy` y no veía su examen de septiembre.
-- Pruebas: `server/secundaria_sin_notion_test.ts` y `server/secundaria_sin_notion_main_test.ts` (alias
+- Pruebas: `server/clases/secundaria_sin_notion_test.ts` y `server/clases/secundaria_sin_notion_main_test.ts` (alias
   `["sofia","sofy"]` → `sofia`; `slugSecundaria` manda; clase para `["sofia","ana"]` no cruza identidades; su resultado
   anterior bajo `sofia` se ve y el intento nuevo queda en el mismo documento).
 - Suite completa: 940 pasaron, 0 fallaron, 6 omitidas (subagente `verificador-pruebas`: 938 antes de la prueba de la

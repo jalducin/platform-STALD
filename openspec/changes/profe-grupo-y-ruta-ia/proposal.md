@@ -18,7 +18,7 @@ suya»). Además, la vista dice «Mi ruta de Inglés» aunque el plan sea de IA.
   existe (si no, el genérico «Mi ruta de Inglés»). La etiqueta de los elementos propios pasa de «🎓 Ruta» a
   «🎓 Mis clases». El Plan del mes tolera planes sin Busuu ni niveles (campos opcionales).
 - **Portal (`index.html`):** la tarjeta del profe dice «Mi ruta» (sin «de Inglés»).
-- **Pruebas:** `server/profe_test.ts` con semanas del grupo + semanas propias; E2E `e2e-ruta-profe` y
+- **Pruebas:** `server/clases/profe_test.ts` con semanas del grupo + semanas propias; E2E `e2e-ruta-profe` y
   `e2e-profe-diseno` cubren la vista con y sin ruta propia.
 
 ## Capabilities
@@ -28,10 +28,10 @@ suya»). Además, la vista dice «Mi ruta de Inglés» aunque el plan sea de IA.
 
 ## Impact
 
-- Superficies: servidor Deno (`server/actividades.ts`), `ingles.html` (`ingles/comun.js`, `ingles/profe.js`),
+- Superficies: servidor Deno (`server/clases/actividades.ts`), `ingles.html` (`clases/ingles/comun.js`, `clases/ingles/profe.js`),
   `index.html` (portal). El contenido de la ruta de IA (repo de datos) lo carga otro paso; este cambio es solo código.
 - Contrato HTTP: aditivo (`semanaPropia`, `semanaSiguientePropia`); cambia el significado de `semana` en la ruta del
-  profe con ruta propia (antes la propia, ahora la del grupo). Única consumidora: `ingles/profe.js`.
+  profe con ruta propia (antes la propia, ahora la del grupo). Única consumidora: `clases/ingles/profe.js`.
 - Matriz de acceso: sin cambios. Solo el admin abre `/ingles/profe/*`; alumnos y alumnas reciben 403 y nunca ven
   elementos del profe (ni en su lista ni por id); los resultados del profe (`profe.json`) siguen fuera de las vistas
   del grupo.

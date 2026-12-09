@@ -25,7 +25,7 @@ Al borrar `contenido/profe/` (repo de datos), la vista del profe seguía listand
 
 ## Impact
 
-- Superficies: servidor Deno (`server/actividades.ts`), `ingles.html` (`ingles/comun.js`, `ingles/profe.js`),
+- Superficies: servidor Deno (`server/clases/actividades.ts`), `ingles.html` (`clases/ingles/comun.js`, `clases/ingles/profe.js`),
   `index.html` (portal), repo de datos.
 - Matriz de acceso: sin cambios. Solo el admin abre `/ingles/profe/actividades`; sus intentos siguen fuera de las
   vistas del grupo; alumnos y alumnas no ven nada del profe.

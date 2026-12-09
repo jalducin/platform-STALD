@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/basta_una_test.ts`: primero en rojo, porque faltaban `EXTRAS_BASTA`, `juegos/basta.js` y
+- `npx -y deno test -A server/juegos/basta_una_test.ts`: primero en rojo, porque faltaban `EXTRAS_BASTA`, `juegos/basta.js` y
   `juegos/una.js`; después en verde.
 - `npx -y deno test -A server/`
 - `npx -y deno lint server/` (también `juegos/basta.js` y `juegos/una.js`)
@@ -13,7 +13,7 @@
 - `bash tests/e2e/correr.sh --datos <copia de datos de prueba> --puerto-api 8917 --puerto-web 8895 juegos partidas revancha basta-rondas una-sala una-robo clasicos`
 
 ## Resultados de pruebas
-- Dirigidas: `server/basta_una_test.ts`, 11 pasaron y 0 fallaron.
+- Dirigidas: `server/juegos/basta_una_test.ts`, 11 pasaron y 0 fallaron.
   - Un caso nuevo vino de la E2E: el aviso trataba la carta con id 0 como «sin jugable». Se corrigió en
     `Una.avisoRobo` y se agregó la prueba.
 - Suite Deno: 326 pasaron, 0 fallaron y 6 omitidas (antes eran 315). Lint limpio. OpenSpec válido.

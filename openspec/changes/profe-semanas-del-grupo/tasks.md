@@ -9,14 +9,14 @@
 
 ## 2. Servidor
 
-- [x] 2.1 Pruebas que fallan (`server/profe_test.ts`): sin ruta propia, `semana`/`semanaSiguiente` del grupo, `plan: null`
+- [x] 2.1 Pruebas que fallan (`server/clases/profe_test.ts`): sin ruta propia, `semana`/`semanaSiguiente` del grupo, `plan: null`
   y solo lo del grupo; con ruta propia, conserva su semana
-- [x] 2.2 Respaldo a las semanas del grupo en `listarActividades` (`server/actividades.ts`)
+- [x] 2.2 Respaldo a las semanas del grupo en `listarActividades` (`server/clases/actividades.ts`)
 
 ## 3. Frontend
 
-- [x] 3.1 `ingles/comun.js` e `index.html`: «Mi ruta de Inglés», sin C1
-- [x] 3.2 `ingles/profe.js`: sin `plan`, sin pestaña Plan del mes ni barra «Ruta del mes»; pestaña guardada inválida → Esta semana
+- [x] 3.1 `clases/ingles/comun.js` e `index.html`: «Mi ruta de Inglés», sin C1
+- [x] 3.2 `clases/ingles/profe.js`: sin `plan`, sin pestaña Plan del mes ni barra «Ruta del mes»; pestaña guardada inválida → Esta semana
 
 ## 4. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 

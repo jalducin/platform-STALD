@@ -4,14 +4,14 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/arena_motor_test.ts`: física determinista (balón, paredes, postes, choques, embestida y giro con
+- [x] 1.1 `server/juegos/arena_motor_test.ts`: física determinista (balón, paredes, postes, choques, embestida y giro con
   recarga), detección de gol y saque, fin por goles y por tiempo con gol de oro, IA (Fácil vencible, Difícil > Fácil),
   reparto de equipos y puntos
-- [x] 1.2 `server/arena_red_test.ts`: foto cuantizada (tamaño 2v2 y 3v3, error ≤ 0.05), entrada con contador de
+- [x] 1.2 `server/juegos/arena_red_test.ts`: foto cuantizada (tamaño 2v2 y 3v3, error ≤ 0.05), entrada con contador de
   presiones, partido 2 vs 2 con `EnVivo.redSimulada` (latencia, pérdida y desorden): mismo marcador, robot propio
   predicho cerca del autoritativo, desconexión con IA y regreso, caída del anfitrión; mensajes por segundo medidos
-- [x] 1.3 `server/arena_test.ts`: catálogo, sala 2v2/1v1/1v2/3v3, equipos y robot, equipo lleno, resultado confirmado,
-  en disputa, imposible, una vez por persona, puntos de ranking del servidor; `server/mesas_test.ts` con la mesa nueva
+- [x] 1.3 `server/juegos/arena_test.ts`: catálogo, sala 2v2/1v1/1v2/3v3, equipos y robot, equipo lleno, resultado confirmado,
+  en disputa, imposible, una vez por persona, puntos de ranking del servidor; `server/juegos/mesas_test.ts` con la mesa nueva
 
 ## 2. Motor y red (sin DOM)
 
@@ -20,8 +20,8 @@
 
 ## 3. Servidor
 
-- [x] 3.1 `server/arena.ts` (opciones, equipo, robot, resultado) y cambios marcados `// futbolito-arena` en
-  `server/salas.ts` (JUEGOS_PARTIDA, MESAS, /unirse, /respuesta, vista) y `server/juegos.ts` (CATALOGO y puntos de sala)
+- [x] 3.1 `server/juegos/arena.ts` (opciones, equipo, robot, resultado) y cambios marcados `// futbolito-arena` en
+  `server/juegos/salas.ts` (JUEGOS_PARTIDA, MESAS, /unirse, /respuesta, vista) y `server/juegos/juegos.ts` (CATALOGO y puntos de sala)
 
 ## 4. Juego
 
@@ -38,7 +38,7 @@
 
 ## 6. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 6.1 Pruebas del servidor y E2E existentes que cuenten juegos o mesas; E2E nuevo `tests/e2e/e2e-futbolito-arena.js`
+- [x] 6.1 Pruebas del servidor y E2E existentes que cuenten juegos o mesas; E2E nuevo `tests/e2e/juegos/e2e-futbolito-arena.js`
   (solo con toques reales, mando, teclado, gol, sala 2 vs 2 con 4 contextos en canal simulado, desconexión, respaldo,
   podio, capturas y fps con CPU ×4) en `tests/e2e/correr.sh`
 

@@ -1,6 +1,6 @@
 ## Context
 
-`ingles.html` como admin (`ingles/app.js`, `loadFor`) hoy hace, tras `/config`:
+`ingles.html` como admin (`clases/ingles/app.js`, `loadFor`) hoy hace, tras `/config`:
 
 ```
 (actividades ‖ data) ──► isAdmin ──► (juegos/admin/resumen ‖ alumnos ‖ grupos) ──► render ──► (resumen ‖ profe/entregas)
@@ -28,7 +28,7 @@ La oleada 3 depende de saber que es admin (lo dice `/ingles/data`) y la 4 se lan
 ## Decisions
 
 ### 1. `armarPanel` reutiliza los manejadores existentes
-`server/panel.ts` recibe cuatro funciones que devuelven `Response` (las mismas rutas internas de `main.ts`:
+`server/clases/panel.ts` recibe cuatro funciones que devuelven `Response` (las mismas rutas internas de `main.ts`:
 `rutaGrupos`, `rutaAlumnos`, `rutaResumen`, `handleProfeEntregas`) y las corre con `Promise.all`, cada una envuelta:
 - 200 → su cuerpo, recortado: `alumnos` → `[{ nombre, baja? }]`; `entregas` → `{ pendientes, ingles, secundaria }`;
 - otro status → `{ error: body.error ?? "upstream_error" }` (+ `detalle` si lo trae);
@@ -75,7 +75,7 @@ Antes: `POST /ingles/grupos/ocultar` → `GET /ingles/grupos` → `GET /ingles/r
   actualizan para abrir la pestaña, como haría el profe.
 - **`ingles-diseno-profe` intercepta `GET /ingles/grupos`** para simular dos grupos → ahora intercepta la respuesta
   del panel (`/ingles/data?incluir=panel` y `/ingles/panel`) y cambia su parte `grupos`.
-- **Choque con `navegacion-mejoras` (PR 2)** en `ingles/app.js` y `ingles/secundaria-misiones.js` → cambios aditivos,
+- **Choque con `navegacion-mejoras` (PR 2)** en `clases/ingles/app.js` y `clases/secundaria/secundaria-misiones.js` → cambios aditivos,
   merge de `main` frecuente; si chocan, este PR se fusiona después.
 
 ## Migration Plan

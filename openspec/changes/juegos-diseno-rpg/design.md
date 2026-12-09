@@ -1,7 +1,7 @@
 ## Contexto
 
 Juegos tiene su propio sistema de tokens (`juegos/app/juegos.css`, acento rosa y morado) y una clase `.btn` que
-usan cientos de pantallas y salas. Secundaria usa `estilos/stald.css` (tokens base) e `ingles/secundaria.css`
+usan cientos de pantallas y salas. Secundaria usa `estilos/stald.css` (tokens base) e `clases/secundaria/secundaria.css`
 (tokens `--rpg-*` y componentes del tablero). La inspiración visual es el archivo local del profe
 `estilos/nexus_academy_dashboard.html` (no versionado, con Tailwind). Se toma su estética: paneles, barras,
 etiquetas, brillo y números en Orbitron si está instalada. No se usan su CDN ni sus íconos.
@@ -11,7 +11,7 @@ etiquetas, brillo y números en Orbitron si está instalada. No se usan su CDN n
 1. **`estilos/ui.css` solo con lo RPG.** No se enlaza `estilos/stald.css` en Juegos: sus `.card`, `.tabs`, `.chip` y
    `.btn` chocarían con los de `juegos.css` y cambiarían todas las salas. `ui.css` trae solo los tokens `--rpg-*` y
    componentes con prefijo `rpg-`, con respaldos (`var(--r-md, 18px)`). Así sirve con los dos sistemas de tokens.
-   Secundaria lo enlaza antes de `ingles/secundaria.css`, que deja de repetir esas reglas.
+   Secundaria lo enlaza antes de `clases/secundaria/secundaria.css`, que deja de repetir esas reglas.
    - Alternativa descartada: unificar Juegos con `stald.css`. Es un cambio enorme y arriesgado para las salas
      (E2E de 60 juegos).
 2. **Primer PR pequeño** con `ui.css` y los artefactos de este cambio, para que el agente de Inglés lo reuse. El

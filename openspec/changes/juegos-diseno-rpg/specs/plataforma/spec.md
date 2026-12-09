@@ -14,7 +14,7 @@ se ve Secundaria.
 
 #### Scenario: Secundaria igual que antes
 - **WHEN** se abre `ingles.html?modo=secundaria` con `estilos/ui.css` enlazado y sin esos tokens en
-  `ingles/secundaria.css`
+  `clases/secundaria/secundaria.css`
 - **THEN** el tablero RPG se ve igual y su E2E (`secundaria-dashboard`) pasa
 
 #### Scenario: Juegos usa los mismos tokens

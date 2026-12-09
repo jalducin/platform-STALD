@@ -6,14 +6,14 @@
 
 ## Comandos ejecutados
 
-- `npx -y deno test -A server/resumen_test.ts` (TDD: primero falló por falta de `calcularRacha` y `server/resumen.ts`)
+- `npx -y deno test -A server/clases/resumen_test.ts` (TDD: primero falló por falta de `calcularRacha` y `server/clases/resumen.ts`)
 - `npx -y deno test -A server/`
 - `npx -y deno check server/main.ts`
 - `npx -y deno lint server/`
 - Servidor local: API Deno en el puerto 8797 (`DATA_DIR` con una copia de los datos, `ROWS_FIXTURE`,
   `PERMITIR_HOY=1`) y estáticos en el 8775 (`python -m http.server`).
 - Postgres de prueba: tablas `stald_test_*` (nunca `stald_`). Antes de cada bloque: limpiar, copiar los datos,
-  `herramientas/migrar-ingles.ts --datos <copia>` y crear `grupo-1`. La llave de servicio solo vivió en variables del
+  `herramientas/clases/migrar-ingles.ts --datos <copia>` y crear `grupo-1`. La llave de servicio solo vivió en variables del
   proceso.
 - E2E (Playwright, scripts en el scratchpad `s2/`, copias ajustadas de los originales):
   `e2e-alta-alumnos`, `e2e-inicio-lunes`, `e2e-segunda-oportunidad`, `e2e-pronunciacion`, `e2e-profe-grupo`,
@@ -22,7 +22,7 @@
 
 ## Resultados de pruebas
 
-- Dirigidas (`server/resumen_test.ts`): 10 pasaron, 0 fallaron (racha: hoy, ayer, huecos, repetidos, cruce de mes,
+- Dirigidas (`server/clases/resumen_test.ts`): 10 pasaron, 0 fallaron (racha: hoy, ayer, huecos, repetidos, cruce de mes,
   fechas futuras y hora de CDMX; resumen: solo admin, celdas por estado, profe fuera, indicadores, prórroga, filtro y
   calendario por grupo, una consulta por columna con `PgStore`; prórroga: dar, quitar, permisos y validación).
 - Suite completa del servidor: 180 pasaron, 0 fallaron, 6 omitidas. `deno check` y `deno lint` sin errores.

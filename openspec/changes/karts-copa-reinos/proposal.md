@@ -45,7 +45,7 @@ _Ninguna._
 ## Impact
 
 - Superficies: `juegos.html` (Juegos: `?v=`), `juegos/karts-pistas.js`, `juegos/karts-reinos.js` (nuevo),
-  `juegos/karts.html`; servidor Deno (pruebas; `server/carreras.ts` ya deriva las pistas de sala).
+  `juegos/karts.html`; servidor Deno (pruebas; `server/juegos/carreras.ts` ya deriva las pistas de sala).
 - Matriz de acceso: sin cambios. El progreso de Karts sigue siendo solo de su dueño; la copa nueva agrega llaves de
   copa y de pista (ids públicos), sin datos personales.
 - Coordinación: el sprint 35 (Copa del Espacio) tocó los mismos archivos y llegó antes a `main`; los cambios van

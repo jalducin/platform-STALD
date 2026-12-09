@@ -27,7 +27,7 @@ dos juegos nuevos, con arte propio y sin marcas: **⚽ Futbolito** (futbolito de
     tras cada tiro). Si entra una sola persona, juega contra un bot.
 - **Motores sin DOM** compartidos por los juegos y probados con Deno: `juegos/fisica.js` (trigonometría
   determinista, azar con semilla y línea de turnos de sala), `juegos/futbolito-motor.js` y `juegos/billar-motor.js`.
-- **Servidor** (`server/salas.ts`, `server/juegos.ts`): `futbolito` y `billar` en `JUEGOS_PARTIDA`; `validarJugada`
+- **Servidor** (`server/juegos/salas.ts`, `server/juegos/juegos.ts`): `futbolito` y `billar` en `JUEGOS_PARTIDA`; `validarJugada`
   para sus tiros (y `rendirse`); una partida terminada (ya hay `final`) rechaza jugadas nuevas con 409
   `partida_terminada`; mesa `{ max: 2, asientos: 2, min: 2 }` en `MESAS` y en `juegos/mesas.js`; catálogo con título
   para el ranking «🔥 Juegos» y tope de 1000.
@@ -49,15 +49,15 @@ dos juegos nuevos, con arte propio y sin marcas: **⚽ Futbolito** (futbolito de
 ## Impact
 
 - **Superficies:** `juegos.html`, `juegos/futbolito.html`, `juegos/billar.html`, `juegos/fisica.js`,
-  `juegos/futbolito-motor.js`, `juegos/billar-motor.js`, `juegos/mesas.js`, servidor Deno (`server/salas.ts`,
-  `server/juegos.ts`). No toca `index.html`, `ingles.html`, `secundaria.html`, Notion, Postgres `stald_*`,
+  `juegos/futbolito-motor.js`, `juegos/billar-motor.js`, `juegos/mesas.js`, servidor Deno (`server/juegos/salas.ts`,
+  `server/juegos/juegos.ts`). No toca `index.html`, `ingles.html`, `secundaria.html`, Notion, Postgres `stald_*`,
   Supabase Auth ni Realtime (Realtime sigue igual: solo avisa los cambios de la sala).
 - **Datos:** el repo privado guarda las jugadas de sala como los demás juegos por turnos
   (`juegos/salas/<código>/<id>.json`, `jugadas[]`) y las partidas en `juegos/semanas/…`. Sin correos ni datos
   nuevos. **Matriz de acceso:** sin cambios; cada jugador escribe solo su archivo de la sala y solo jugadores de la
   sala (y el admin) la leen.
-- **Pruebas:** Deno (`server/futbolito_billar_test.ts`: validación, fin de partida, mesas, catálogo y motores
-  deterministas) y E2E `tests/e2e/e2e-futbolito.js` y `tests/e2e/e2e-billar.js` (individual con toques reales, sala
+- **Pruebas:** Deno (`server/juegos/futbolito_billar_test.ts`: validación, fin de partida, mesas, catálogo y motores
+  deterministas) y E2E `tests/e2e/juegos/e2e-futbolito.js` y `tests/e2e/juegos/e2e-billar.js` (individual con toques reales, sala
   con 1 persona + bot y con 2 personas, capturas a 390 px y en horizontal); conteo del menú robusto en `e2e-juegos`,
   `e2e-fusion`, `e2e-clasicos` y `e2e-karts`.
 - **Acciones externas** (usuario, tras el merge): publicación en GitHub Pages y Deno Deploy (merge a `main`) y

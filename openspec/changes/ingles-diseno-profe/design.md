@@ -1,7 +1,7 @@
 ## Context
 
-`ingles.html` pinta la vista del admin con `renderAdmin` (`ingles/tablero.js`) y la ruta del profe con `renderProfe`
-(`ingles/profe.js`). Las dos ponen `body.vista-admin`. El diseño RPG de Secundaria vive en `ingles/secundaria.css`
+`ingles.html` pinta la vista del admin con `renderAdmin` (`clases/ingles/tablero.js`) y la ruta del profe con `renderProfe`
+(`clases/ingles/profe.js`). Las dos ponen `body.vista-admin`. El diseño RPG de Secundaria vive en `clases/secundaria/secundaria.css`
 (tokens `--rpg-*` en `:root`, en claro y oscuro) y `estilos/stald.css` (tokens base, `.btn`, `.barra`, `.chip`).
 Otros dos agentes trabajan en paralelo: la vista de alumnos y alumnas (`alumno.js`, `ingles.css`) y ocultar grupos.
 
@@ -13,7 +13,7 @@ rediseñar la vista de alumnos y alumnas.
 
 ## Decisions
 
-1. **CSS propio y acotado** (`ingles/panel-profe.css`, todo bajo `.vista-admin` o con prefijo `pp-`/`reg-`), cargado
+1. **CSS propio y acotado** (`clases/ingles/panel-profe.css`, todo bajo `.vista-admin` o con prefijo `pp-`/`reg-`), cargado
    después de `estilos/ui.css` (CSS común del diseño RPG, cambio `juegos-diseno-rpg`) para reusar `--rpg-*`,
    `.rpg-etiqueta`, `.rpg-num` y `.rpg-xp-barra`. Así no se pisa con el agente de la vista de alumnos (que edita
    `ingles.css`). Alternativa descartada: editar `ingles.css`, con más riesgo de conflictos.
@@ -47,7 +47,7 @@ rediseñar la vista de alumnos y alumnas.
    - `insigniasDe({ …, mapa })`: si viene `mapa`, «Mundo completado» sale de él (antes: de las materias de Secundaria).
    Alternativa descartada: generalizar `mapaMundos`/`mapaRpg` con un parámetro de catálogo; esas funciones están
    atadas a `MATERIAS` y a fechas de calendario, y cambiarlas arriesgaba Secundaria.
-10. **Tablero** en `ingles/profe-rpg.js` (solo dibuja): reusa `barraRpg` de `secundaria-inicio.js` y las clases CSS de
+10. **Tablero** en `clases/ingles/profe-rpg.js` (solo dibuja): reusa `barraRpg` de `secundaria-inicio.js` y las clases CSS de
    Secundaria (`rpg-mision`, `sec-tarjeta`, `sec-materia`, `sec-secuencia`, `rpg-xp-barra`). Rango en masculino
    (`GENERO_PROFE = 'm'`), la forma con la que la plataforma nombra al profe.
 11. **Clase por pasos**: `claseEnPasos()` (reproductor) incluye `MODO_PROFE`; `secundaria-clase.js` pone «⚔️ Misión»,

@@ -1,6 +1,6 @@
 ## Context
 
-Las salas (`server/salas.ts`) guardan un archivo por jugador en `juegos/salas/<código>/<id>.json`; `estado()` lista esa
+Las salas (`server/juegos/salas.ts`) guardan un archivo por jugador en `juegos/salas/<código>/<id>.json`; `estado()` lista esa
 carpeta (sin subcarpetas: `GitHubStore.list` solo devuelve archivos y `MemoryStore.list` descarta rutas con `/`). El
 GET de la sala ya deja pasar al admin con su id como `yo` y cada función que oculta secretos recibe ese `yo`
 (`ocultarJugadas` de ppt, `vistaJugadores` de naval, `vistaGrande` de Dibuja). El canal de Realtime publica una vista
@@ -33,7 +33,7 @@ letras y forma, solo las palabras reveladas), y los resultados ya públicos de F
 la misma vista, así que **el espectador nunca ve más que lo que ya viaja por el canal a cualquier jugador**. Se usa para
 el espectador y el admin; el espectador recibe `espectador: true`, `soyHost: false` y `viendo`.
 
-Tabla de secretos (prueba `server/espectador_test.ts`):
+Tabla de secretos (prueba `server/juegos/espectador_test.ts`):
 
 | Juego | Secreto | Cómo se protege |
 |---|---|---|

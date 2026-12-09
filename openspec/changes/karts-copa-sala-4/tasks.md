@@ -4,7 +4,7 @@
 
 ## 1. Diagnóstico y pruebas que fallan (TDD)
 
-- [x] 1.1 Pruebas Deno rojas en `server/karts_copa_sala_4_test.ts`: copa de 4 carreras con 2 personas + bots y una
+- [x] 1.1 Pruebas Deno rojas en `server/juegos/karts_copa_sala_4_test.ts`: copa de 4 carreras con 2 personas + bots y una
       carrera perdida, reportes duplicados, quien no termina (NT por avance), cierre por los 30 s, podio solo al
       final y carrera suelta con plazo
 - [x] 1.2 Causa confirmada escrita en design.md §1
@@ -17,8 +17,8 @@
 
 ## 3. Servidor
 
-- [x] 3.1 `server/karts_copa.ts`: reporte con `avance` opcional cuando `ms` es null
-- [x] 3.2 `server/salas.ts` y `server/carreras.ts`: carrera suelta de Karts con plazo (`carrera_cerrada`, ranking)
+- [x] 3.1 `server/juegos/karts_copa.ts`: reporte con `avance` opcional cuando `ms` es null
+- [x] 3.2 `server/juegos/salas.ts` y `server/juegos/carreras.ts`: carrera suelta de Karts con plazo (`carrera_cerrada`, ranking)
 
 ## 4. Página y juego
 
@@ -29,8 +29,8 @@
 
 ## 5. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 5.1 Ajustar `server/karts_copa_test.ts` y demás pruebas que asumían «esperados» o cierre solo por límite
-- [x] 5.2 E2E (`tests/e2e/e2e-karts-vivo.js`): copa en sala de 4 carreras con 2 personas: 4 tablas entre carreras,
+- [x] 5.1 Ajustar `server/juegos/karts_copa_test.ts` y demás pruebas que asumían «esperados» o cierre solo por límite
+- [x] 5.2 E2E (`tests/e2e/juegos/e2e-karts-vivo.js`): copa en sala de 4 carreras con 2 personas: 4 tablas entre carreras,
       un solo podio final; cuenta de 30 s tras la primera llegada (gancho de prueba para acortar el tiempo)
 
 ## 6. Ejecutar pruebas y verificar estado (OBLIGATORIO)

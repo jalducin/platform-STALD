@@ -4,11 +4,11 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/emocion_test.ts` (Deno, AudioContext falso): todas las recetas, gol (tribuna + fanfarria),
+- [x] 1.1 `server/juegos/emocion_test.ts` (Deno, AudioContext falso): todas las recetas, gol (tribuna + fanfarria),
   cuenta regresiva a 1 s, racha que sube con tope, silencio (`arcade_sonido`, `juegos_emocion`, `silencio()`), sin
   gesto, sin AudioContext o con error al crearlo, espera mínima (`repetido`), ducking solo en stingers grandes,
   capa de tensión (sube, se apaga con 0, silencio y calma) y registro acotado a 200.
-- [x] 1.2 `tests/e2e/e2e-emocion.js`: eventos en Futbolito (gol, 4-4 con tensión, silbato y victoria), Golf (hoyo),
+- [x] 1.2 `tests/e2e/juegos/e2e-emocion.js`: eventos en Futbolito (gol, 4-4 con tensión, silbato y victoria), Golf (hoyo),
   Karts (última vuelta y podio), quiz (final), podio de una partida y revancha; silencio de Arcade y «Efectos de
   emoción: No» (con el sonido clásico de vuelta); sin AudioContext; autoplay bloqueado (`sin-gesto`); muestras WAV de
   cada stinger con `OfflineAudioContext` en `tests/e2e/salida/emocion/` (duración, pico < 1 y RMS > 0). Agregarla a

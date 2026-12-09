@@ -61,7 +61,7 @@ paga otra vuelta de red y otra verificación previa (`OPTIONS`), más el dibujo 
 | Sin sesión (o `?email=` del admin) | 401 | 401 (como hoy) |
 
 El panel no lleva correos: `alumnos` solo trae nombre y fecha de baja; `entregas` solo conteos. Los correos siguen solo
-en `GET /ingles/alumnos` (pestaña «➕ Registro»). Se verifica con pruebas Deno (`server/panel_main_test.ts`).
+en `GET /ingles/alumnos` (pestaña «➕ Registro»). Se verifica con pruebas Deno (`server/clases/panel_main_test.ts`).
 
 ## Capabilities
 
@@ -77,9 +77,9 @@ en `GET /ingles/alumnos` (pestaña «➕ Registro»). Se verifica con pruebas De
 
 - Superficies: `ingles.html` (admin) y servidor Deno. No toca `index.html`, `juegos.html`, `secundaria.html`, Postgres
   (esquema), Realtime, Auth, el repo de datos ni Notion.
-- Código: `server/panel.ts` (nuevo), `server/main.ts`; `ingles/app.js`, `ingles/admin.js`, `ingles/tablero.js`,
-  `ingles/rpg-ingles.js`, `?v=` en `ingles.html`.
-- Pruebas: `server/panel_main_test.ts` (nueva), E2E `peticiones` (tope), `ingles-admin`, `ingles-diseno-profe`,
+- Código: `server/clases/panel.ts` (nuevo), `server/main.ts`; `clases/ingles/app.js`, `clases/ingles/admin.js`, `clases/ingles/tablero.js`,
+  `clases/ingles/rpg-ingles.js`, `?v=` en `ingles.html`.
+- Pruebas: `server/clases/panel_main_test.ts` (nueva), E2E `peticiones` (tope), `ingles-admin`, `ingles-diseno-profe`,
   `ocultar-grupos`, `puntos-tipo` (abren la pestaña antes de leerla).
 - Docs: `docs/backend-standards.md`, `docs/frontend-standards.md`, `docs/pruebas.md`; la propuesta
   `navegacion-rendimiento` anota que su parte 2 la hace este cambio.

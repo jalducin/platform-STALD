@@ -4,7 +4,7 @@
 es una curva Catmull-Rom cerrada por puntos de control (`Arcade.muestrearPista`, muestras cada 8 px) con medio ancho
 `mitad`. Hoy el trazado y la física de las 4 pistas viven en `juegos/arcade.js` (que también usan las salas de
 `juegos.html`) y la paleta del cielo (`TEMAS`) y el escenario (`DECOR_POR_PISTA`) en `juegos/karts.html`. El servidor
-solo conoce las 4 pistas de sala (`server/carreras.ts`, `MAPAS_SALA`).
+solo conoce las 4 pistas de sala (`server/juegos/carreras.ts`, `MAPAS_SALA`).
 
 ## Goals / Non-Goals
 

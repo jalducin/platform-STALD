@@ -4,7 +4,7 @@
 Preparación, validación y publicación de la semana siguiente de Inglés en el repo privado de datos (validador y flujo «nueva semana»). Origen: nueva-semana-ingles.
 ## Requirements
 ### Requirement: Validar una semana antes de publicarla
-El sistema SHALL ofrecer un validador (`server/validar_semana.ts <dir-datos> <lunes>`) que revise la
+El sistema SHALL ofrecer un validador (`server/clases/validar_semana.ts <dir-datos> <lunes>`) que revise la
 semana completa. Reporta **errores** (bloquean) y **avisos**, y termina con código 1 si hay errores.
 
 #### Scenario: Semana válida

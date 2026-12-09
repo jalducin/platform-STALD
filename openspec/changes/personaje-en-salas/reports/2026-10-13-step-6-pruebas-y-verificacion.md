@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/personaje_sala_test.ts` (primero en rojo: faltaba `server/personajes.ts`; luego en verde)
+- `npx -y deno test -A server/juegos/personaje_sala_test.ts` (primero en rojo: faltaba `server/juegos/personajes.ts`; luego en verde)
 - `npx -y deno test -A server/`
 - `npx -y deno lint server/`
 - `cd tests/calidad && npm run calidad` (antes y después del cambio)
@@ -15,7 +15,7 @@
 - curl contra un servidor local (puerto 9731) con una copia desechable de los datos (ver «Verificación manual»)
 
 ## Resultados de pruebas
-- Dirigidas (`server/personaje_sala_test.ts`): 6 pasaron, 0 fallaron (misma lista que `juegos/personajes.js`;
+- Dirigidas (`server/juegos/personaje_sala_test.ts`): 6 pasaron, 0 fallaron (misma lista que `juegos/personajes.js`;
   guardar en Karts y en Axo; id inválido y sala de otro juego → 400 `personaje_invalido`; sala empezada → 409
   `ya_empezo`; persona fuera de la sala entra con su personaje o 409 `sala_llena`).
 - Servidor completo: 615 pasaron, 0 fallaron, 6 omitidas (las de Postgres sin variables). `deno lint`: 110 archivos

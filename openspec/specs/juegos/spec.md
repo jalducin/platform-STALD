@@ -1355,7 +1355,7 @@ elección.
 - **AND** si Marisol vuelve a elegir en la ronda 0, se conserva la primera
 
 ### Requirement: Mesas de los clásicos rápidos en partida
-Los clásicos rápidos SHALL declarar su mesa en la tabla común (`MESAS` de `server/salas.ts` y `juegos/mesas.js`,
+Los clásicos rápidos SHALL declarar su mesa en la tabla común (`MESAS` de `server/juegos/salas.ts` y `juegos/mesas.js`,
 openspec: mesas-con-bots):
 - Gato y Conecta 4: `{ max: 2, asientos: 2, min: 2 }`: 1 vs 1 entre dos personas o una persona contra un bot;
 - Piedra, papel o tijera: `{ max: 8, asientos: 4, min: 2 }`: con bots, completan 4 lugares y cada persona que entra
@@ -1798,7 +1798,7 @@ Inteligencia artificial y Deportes.
 - Cada pregunta SHALL tener 4 opciones distintas, una correcta y un dato breve.
 - El dato SHALL mostrarse al responder, tanto al acertar como al fallar.
 - El contenido SHALL ser de nivel secundaria y verificable, sin fechas dudosas ni temas polémicos.
-- `server/cultura_datos_test.ts` SHALL validar la forma, las categorías, los mínimos y el dato de cada pregunta.
+- `server/juegos/cultura_datos_test.ts` SHALL validar la forma, las categorías, los mínimos y el dato de cada pregunta.
 
 #### Scenario: Categorías nuevas
 - **WHEN** alguien abre el Maratón de cultura

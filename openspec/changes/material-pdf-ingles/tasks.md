@@ -4,7 +4,7 @@
 
 ## 1. Guía en PDF (repo público)
 
-- [x] 1.1 Fuente `herramientas/material-ingles/guia-tres-tiempos-y-to-be.html`: portada con índice, línea del tiempo,
+- [x] 1.1 Fuente `herramientas/clases/material-ingles/guia-tres-tiempos-y-to-be.html`: portada con índice, línea del tiempo,
   *to be* (presente, usos, there is/are, was/were, will be, errores), presente simple, pasado regular e irregulares,
   futuro con *will* (+ going to), gran cuadro, mini historia; colores que se leen en gris; sin recursos de internet
 - [x] 1.2 Práctica ampliada (petición del profe): 71 ejercicios por sección y de menor a mayor dificultad (A *to be* 15,
@@ -12,8 +12,8 @@
   página «Escribe sobre ti» y **respuestas al final**
 - [x] 1.3 Recursos oficiales de Cambridge verificados con curl (200 y título correcto); se descartó `short-answers`
   (la URL responde 200 pero muestra otra página)
-- [x] 1.4 Generador `herramientas/material-ingles/generar-pdf.ts` (chrome-headless-shell de Playwright o `CHROME`) →
-  `ingles/material/guia-tres-tiempos-y-to-be.pdf`
+- [x] 1.4 Generador `herramientas/clases/material-ingles/generar-pdf.ts` (chrome-headless-shell de Playwright o `CHROME`) →
+  `clases/ingles/material/guia-tres-tiempos-y-to-be.pdf`
 - [x] 1.5 Revisar las 19 páginas renderizadas a PNG (y una en escala de grises): nada cortado, tablas y bloques sin
   partirse entre páginas, acentos correctos; índice con los números de página reales
 
@@ -29,7 +29,7 @@
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 3.1 Prueba nueva `server/material_pdf_test.ts` (cada fuente con su PDF publicado; fuente sin recursos externos
+- [x] 3.1 Prueba nueva `server/clases/material_pdf_test.ts` (cada fuente con su PDF publicado; fuente sin recursos externos
   ni correos). Las pruebas existentes no cambian: el cambio no toca el servidor ni las páginas
 
 ## 4. Ejecutar pruebas y verificar estado (OBLIGATORIO)
@@ -64,8 +64,8 @@
 - [x] 7.5 Revisión de las 14 páginas en PNG (y en gris): nada partido ni desbordado, acentos e índice correctos
 - [x] 7.6 Repo de datos: textos de `guia-2026-10-23`, `act-2026-10-23`, `meet-2026-10-25` y `meet-2026-11-01` con
   14 páginas, 44 ejercicios y las páginas nuevas; `validar_semana.ts` de `2026-10-12` y `2026-10-19` sin errores
-- [x] 7.7 Revisar y actualizar pruebas (OBLIGATORIO): `server/material_pdf_test.ts` verifica 14 páginas, 40–45 ejercicios y recuadros de IA;
-  `ingles/material/indice.json` con `paginas: 14` (lo vigila `server/material_indice_test.ts`)
+- [x] 7.7 Revisar y actualizar pruebas (OBLIGATORIO): `server/clases/material_pdf_test.ts` verifica 14 páginas, 40–45 ejercicios y recuadros de IA;
+  `clases/ingles/material/indice.json` con `paginas: 14` (lo vigila `server/clases/material_indice_test.ts`)
 - [x] 7.8 Ejecutar pruebas (OBLIGATORIO): `deno test -A server/`, `deno lint server/` y `npm run calidad`; reporte en
   `openspec/changes/material-pdf-ingles/reports/2026-10-18-step-7-guia-compacta.md`
 - [ ] 7.9 Verificación manual (OBLIGATORIO) — EL AGENTE EJECUTA: tras el merge, Pages sirve el PDF nuevo (200,

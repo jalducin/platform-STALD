@@ -36,7 +36,7 @@ por toque y no repiten al sostener, y la barra de fuerza es delgada y salta al t
 - **Servidor**: `MESAS.futbolito` con formatos (`2v2` → `{ max: 4, asientos: 4, min: 2 }`, igual en
   `juegos/mesas.js`); `opciones.formato` validado; preferencia de equipo con `POST /juegos/sala/<código>/unirse
   { equipo }` antes de empezar (409 `equipo_lleno`); `validarJugada` acepta `barra` 0…7 en Futbolito (obligatoria en
-  2 vs 2) y valida dueño de la barra (`server/futbolito.ts`).
+  2 vs 2) y valida dueño de la barra (`server/juegos/futbolito.ts`).
 
 ## Capabilities
 
@@ -51,14 +51,14 @@ por toque y no repiten al sostener, y la barra de fuerza es delgada y salta al t
 
 - **Superficies:** `juegos/futbolito.html`, `juegos/billar.html`, `juegos/futbolito-motor.js`, `juegos/fisica.js`,
   `juegos/mesa-ui.js`, `juegos/mesas.js`, `juegos.html` (cambios chicos marcados `// futbolito-equipos`: formato al
-  crear, equipos en la sala de espera, mesa de hasta 4 en el puente de sala), servidor Deno (`server/salas.ts` con
-  cambios chicos marcados, `server/futbolito.ts` nuevo). No toca `index.html`, `ingles.html`, `secundaria.html`,
+  crear, equipos en la sala de espera, mesa de hasta 4 en el puente de sala), servidor Deno (`server/juegos/salas.ts` con
+  cambios chicos marcados, `server/juegos/futbolito.ts` nuevo). No toca `index.html`, `ingles.html`, `secundaria.html`,
   Notion, Postgres `stald_*`, Supabase Auth ni Realtime.
 - **Datos:** el repo privado guarda `equipo` (0 | 1, opcional) en el archivo de cada jugador de la sala y `barra` en
   las jugadas de Futbolito. Sin correos ni datos personales nuevos. **Matriz de acceso:** sin cambios; cada jugador
   escribe solo su archivo de la sala (su equipo y sus jugadas) y solo los jugadores de la sala y el admin la leen.
-- **Pruebas:** Deno (`server/futbolito_equipos_test.ts`: formatos, mesa, equipo, dueño de la barra; reparto y línea
-  de equipos de los motores; `server/mesas_test.ts`) y E2E `e2e-futbolito` y `e2e-billar` ampliadas (toques reales,
+- **Pruebas:** Deno (`server/juegos/futbolito_equipos_test.ts`: formatos, mesa, equipo, dueño de la barra; reparto y línea
+  de equipos de los motores; `server/juegos/mesas_test.ts`) y E2E `e2e-futbolito` y `e2e-billar` ampliadas (toques reales,
   mando, teclado, sala 2 vs 2 con 2 personas + 2 bots).
 - **Coordinación:** otro agente parte `juegos.html` en módulos (`organizar-codigo`) y otro hace Golf; este cambio
   trabaja primero en sus archivos y deja los cambios compartidos chicos y marcados. Sin push, PR ni merge: integra el

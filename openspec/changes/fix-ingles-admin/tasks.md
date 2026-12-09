@@ -11,16 +11,16 @@
 
 ## 2. Resumen que no se cae
 
-- [x] 2.1 Pruebas primero (rojo): `server/resumen_resiliente_main_test.ts` (Notion caído → 200 sin llamadas a Notion;
+- [x] 2.1 Pruebas primero (rojo): `server/clases/resumen_resiliente_main_test.ts` (Notion caído → 200 sin llamadas a Notion;
   timeout en una columna → 200 con aviso; grupos caídos → 200 con aviso; `detalle` del admin; marcar Secundaria con
   Notion caído)
-- [x] 2.2 `server/resumen.ts`: reintento por columna, columna fuera y `avisos`; grupos que fallan → sin filtro y aviso
+- [x] 2.2 `server/clases/resumen.ts`: reintento por columna, columna fuera y `avisos`; grupos que fallan → sin filtro y aviso
 - [x] 2.3 `server/main.ts`: `detalle` solo para el admin en el 500 genérico; la ruta en el registro
 
 ## 3. Botón en la tarjeta del grupo
 
-- [x] 3.1 E2E primero (rojo con el `tablero.js` de `main`): `tests/e2e/e2e-ingles-admin.js` y su lugar en `correr.sh`
-- [x] 3.2 `ingles/tablero.js`: «👁️ Ocultar del panel» / «👁️ Mostrar en el panel» en cada tarjeta; tarjetas sin
+- [x] 3.1 E2E primero (rojo con el `tablero.js` de `main`): `tests/e2e/clases/e2e-ingles-admin.js` y su lugar en `correr.sh`
+- [x] 3.2 `clases/ingles/tablero.js`: «👁️ Ocultar del panel» / «👁️ Mostrar en el panel» en cada tarjeta; tarjetas sin
   esperar al resumen; `#resumen-error` con motivo y «🔄 Reintentar»; `#resumen-avisos`; `?v=7` en `ingles.html`
 - [x] 3.3 `e2e-ocultar-grupos`: selectores acotados a `#grupos-admin`
 - [x] 3.4 `e2e-ingles-diseno-profe`: acepta «Nv. N» (etiqueta de #240) en el rango de la ruta RPG

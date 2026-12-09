@@ -1,6 +1,6 @@
 /* Motor de «Billar bola 8» (openspec: futbolito-billar). Sin DOM; requiere juegos/fisica.js. Determinista: solo
    + − * / y Math.sqrt en la simulación, paso fijo de 1/240 s y estado redondeado tras cada tiro, para que la sala
-   1 vs 1 se reproduzca igual en todos los aparatos. Lo usan juegos/billar.html y server/fisica_test.ts. */
+   1 vs 1 se reproduzca igual en todos los aparatos. Lo usan juegos/billar.html y server/juegos/fisica_test.ts. */
 (function (raiz) {
   'use strict';
   const F = raiz.Fisica;

@@ -46,8 +46,8 @@ esa regla.
   `secundaria.html`, Postgres `stald_*`, Supabase, Notion ni `.env`.
 - **Datos:** ninguno nuevo. Los eventos en vivo solo llevan números, el tipo de ítem y el id de la sala (sin correos
   ni nombres). **Matriz de acceso:** sin cambios (solo participantes de la sala reciben y aceptan eventos).
-- **Coordinación:** el sprint 34 (Copa Reinos Antiguos) toca `karts.html`, `karts-pistas.js` y `server/carreras.ts`;
+- **Coordinación:** el sprint 34 (Copa Reinos Antiguos) toca `karts.html`, `karts-pistas.js` y `server/juegos/carreras.ts`;
   la lógica va en un archivo aparte y antes del PR se mezcla `origin/main` conservando ambos lados.
-- **Pruebas:** `server/karts_objetos_test.ts` (unitarias) y `tests/e2e/e2e-karts-vivo.js` (cohete, cáscara, rayo,
+- **Pruebas:** `server/juegos/karts_objetos_test.ts` (unitarias) y `tests/e2e/juegos/e2e-karts-vivo.js` (cohete, cáscara, rayo,
   estrella, latencia y pérdida sin duplicados, respaldo con tabla reducida, fps con 8 karts e ítems).
 - **Acciones externas:** ninguna (Pages y Deno Deploy publican con el merge a `main`).

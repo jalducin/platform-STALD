@@ -4,15 +4,15 @@
 
 ## 1. Servidor (TDD, cambios marcados `// espectador`)
 
-- [x] 1.1 Prueba que falla: `server/espectador_test.ts` (espectar sala llena y empezada; 403 al jugar; no cuenta para
+- [x] 1.1 Prueba que falla: `server/juegos/espectador_test.ts` (espectar sala llena y empezada; 403 al jugar; no cuenta para
   cupo, mesa, empezar, podio, revancha ni ranking; cupo de 30; `ya_en_sala`; `salir`; sin registro 403; «viendo»;
   topic solo en juegos en vivo; tabla de juegos con secretos: naval, ppt, Dibuja, canal/secreto)
-- [x] 1.2 `server/salas.ts`: `POST /espectar`, `vistaPublica` (canal y espectador/admin), `ESPECTADOR_EN_VIVO`,
+- [x] 1.2 `server/juegos/salas.ts`: `POST /espectar`, `vistaPublica` (canal y espectador/admin), `ESPECTADOR_EN_VIVO`,
   `MAX_ESPECTADORES`, conteo «viendo» con caché
 
 ## 2. En vivo en solo escucha (TDD)
 
-- [x] 2.1 Prueba que falla en `server/en_vivo_test.ts`: un espectador que inyecta eventos (con su id) es descartado por
+- [x] 2.1 Prueba que falla en `server/juegos/en_vivo_test.ts`: un espectador que inyecta eventos (con su id) es descartado por
   quienes juegan; `escucha: true` no envía nada (ni latidos); el puente en solo escucha no reenvía
 - [x] 2.2 `juegos/en-vivo.js`: opción `escucha`
 
@@ -30,7 +30,7 @@
 
 ## 4. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 4.1 Nueva E2E `tests/e2e/e2e-espectador.js` (sala llena de cartas con mesa pública sin manos, Karts en vivo con
+- [x] 4.1 Nueva E2E `tests/e2e/juegos/e2e-espectador.js` (sala llena de cartas con mesa pública sin manos, Karts en vivo con
   cámara y eventos sin efecto, Fútbol en línea, Brigada, podio y revancha; capturas a 390×844 y 844×390) y agregarla a
   `correr.sh`
 - [x] 4.2 Revisar que las pruebas de salas, realtime, naval y clásicos sigan pasando (vista del admin)

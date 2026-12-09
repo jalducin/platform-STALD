@@ -30,7 +30,7 @@ uno chistoso y uno astuto.
 - **Selectores con 8** en Axo y en Karts: rejilla de 4×2 con retrato y nombre, y una línea con el título y la
   personalidad (y el peso en Karts) del elegido; caben sin desplazamiento lateral desde 320 px. Los bots usan a los 7
   que la persona no eligió.
-- **Pruebas:** unitarias en Deno (`server/personajes_test.ts`) y E2E ampliadas (`e2e-karts.js`, `e2e-plataformas.js`).
+- **Pruebas:** unitarias en Deno (`server/juegos/personajes_test.ts`) y E2E ampliadas (`e2e-karts.js`, `e2e-plataformas.js`).
 
 Fuera de alcance: pistas y copas nuevas (otro cambio), habilidades especiales, mostrar el personaje de otras personas
 en una sala, cambiar física o puntos.
@@ -50,6 +50,6 @@ en una sala, cambiar física o puntos.
   `secundaria.html`, Supabase, el repo de datos ni Notion.
 - **Datos personales:** ninguno. `arcade_personaje` sigue en el navegador; el progreso no cambia de forma. Matriz de
   acceso sin cambios.
-- **Pruebas:** `server/personajes_test.ts` (nuevo), `tests/e2e/e2e-karts.js`, `tests/e2e/e2e-plataformas.js`,
+- **Pruebas:** `server/juegos/personajes_test.ts` (nuevo), `tests/e2e/juegos/e2e-karts.js`, `tests/e2e/juegos/e2e-plataformas.js`,
   `tests/e2e/lib/personajes.js`.
 - **Acciones externas:** ninguna. Pendiente para el usuario: que el profe pruebe los personajes en un celular real.

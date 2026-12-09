@@ -32,7 +32,7 @@ horquillas (150°–230° con radio ≤ 220 px). La usan las pruebas; el juego n
 ### 5. Récords por trazado (VERSION_PISTAS 3)
 Se reutiliza el esquema de karts-pistas-grandes: `pistasV` sube a 3 y las pistas rediseñadas llevan `trazado: 3`.
 Migración en `karts.html` (`migrarRecords`): sin `pistasV` → todo a `recordsV1` (como antes); con `pistasV: 2` → solo
-los récords de las pistas con `trazado: 3` pasan a `recordsV2`. `server/progreso.ts` acepta 3 formas: anterior (5
+los récords de las pistas con `trazado: 3` pasan a `recordsV2`. `server/juegos/progreso.ts` acepta 3 formas: anterior (5
 llaves), `pistasV: 2` + `recordsV1` (pestaña vieja) y `pistasV: 3` + `recordsV1` + `recordsV2`. Una pestaña vieja que
 recibe `pistasV: 3` intentaría guardar `pistasV: 2` con `recordsV2`: el servidor lo rechaza y no se pierde nada.
 

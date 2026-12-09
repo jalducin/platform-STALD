@@ -4,7 +4,7 @@
 
 ## 1. Datos de pistas (TDD)
 
-- [x] 1.1 Prueba que falla: `server/karts_pistas_test.ts` (8 pistas, trazados cerrados sin cruces y con radio de giro
+- [x] 1.1 Prueba que falla: `server/juegos/karts_pistas_test.ts` (8 pistas, trazados cerrados sin cruces y con radio de giro
   manejable, mecánicas dentro de la pista, minimapa encuadrado, copas con 4 pistas que existen, salas con las 4
   originales)
 - [x] 1.2 `juegos/karts-pistas.js` con las 8 pistas, las copas, `encuadrarMinimapa`, `colocarMecanicas`, `colocarFijos` y `ladoTrajinera`; `juegos/arcade.js` lee
@@ -21,7 +21,7 @@
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 3.1 `tests/e2e/e2e-karts.js`: selector con 8 pistas y descripciones, vuelta completa con el piloto de prueba en
+- [x] 3.1 `tests/e2e/juegos/e2e-karts.js`: selector con 8 pistas y descripciones, vuelta completa con el piloto de prueba en
   cada pista nueva, cada mecánica, Copa Mesoamericana (empieza en La Venta y continúa tras recargar), fps con CPU ×4
   por pista y capturas de cerca a 390×844 y 844×390
 

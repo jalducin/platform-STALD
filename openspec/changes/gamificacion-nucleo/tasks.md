@@ -4,7 +4,7 @@
 
 ## 1. Módulo de gamificación
 
-- [x] 1.1 Pruebas que fallan (`server/gamificacion_test.ts`): XP (bonus, 🎯 al doble, sin calificación), XP total,
+- [x] 1.1 Pruebas que fallan (`server/clases/gamificacion_test.ts`): XP (bonus, 🎯 al doble, sin calificación), XP total,
   nivel y rango (con y sin género), mundos por fecha, mapa de mundos, insignias, `insigniaNueva`, retos diarios,
   actividad reciente, materia y día de la clase
 - [x] 1.2 `comun/gamificacion.js` (script clásico, `globalThis.Gamificacion`)
@@ -13,7 +13,7 @@
 
 - [x] 2.1 Pruebas que fallan: el envío responde `aTiempo`; el listado trae `mejorATiempo` del mejor intento (tardío
   → `false`) y `null` sin intentos
-- [x] 2.2 `server/actividades.ts`: `mejorATiempo(r)` en el listado y `aTiempo`/`mejorATiempo` en el `POST`
+- [x] 2.2 `server/clases/actividades.ts`: `mejorATiempo(r)` en el listado y `aTiempo`/`mejorATiempo` en el `POST`
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 

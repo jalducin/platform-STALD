@@ -33,8 +33,8 @@ Ninguna.
 
 ## Impact
 
-- Superficies: `ingles.html` (`?v=` de `ingles/secundaria-revision.js` 2 → 3 y `ingles/secundaria.css` 15 → 16),
-  `ingles/secundaria-revision.js`, `ingles/secundaria.css`, `tests/e2e/e2e-revision-profe.js`,
+- Superficies: `ingles.html` (`?v=` de `clases/secundaria/secundaria-revision.js` 2 → 3 y `clases/secundaria/secundaria.css` 15 → 16),
+  `clases/secundaria/secundaria-revision.js`, `clases/secundaria/secundaria.css`, `tests/e2e/clases/e2e-revision-profe.js`,
   `docs/frontend-standards.md`.
 - Sin cambios en el servidor Deno, Postgres, el contrato HTTP ni el repo de datos.
 - Privacidad y acceso: sin cambio; la pestaña sigue siendo solo del admin. `localStorage` guarda solo `todo` o

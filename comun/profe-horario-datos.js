@@ -1,6 +1,6 @@
 // Horario y materias de la ruta del profe (openspec: profe-horario-materias): funciones puras, sin DOM ni peticiones.
-// Las usan ingles/profe-horario.js (pestañas «🗓️ Mi horario» y «🧭 Por materia» de ingles.html?modo=profe) y
-// server/profe_horario_test.ts. Solo leen lo que ya devuelve /ingles/profe/actividades (`plan` e `items`).
+// Las usan clases/ingles/profe-horario.js (pestañas «🗓️ Mi horario» y «🧭 Por materia» de ingles.html?modo=profe) y
+// server/clases/profe_horario_test.ts. Solo leen lo que ya devuelve /ingles/profe/actividades (`plan` e `items`).
 // Script clásico: expone `globalThis.ProfeHorario`.
 // Reglas de su calendario (se muestran, no se calculan ni se validan aquí): los días de oficina salen de
 // `plan.diasOficina` (fechas AAAA-MM-DD que publica el repo de datos; sin el campo no hay días de oficina) y llevan
@@ -8,7 +8,7 @@
 (function (g) {
   'use strict';
 
-  // Catálogo en el orden en que se muestran. `clave` = clase de color `ph-m-<clave>` (ingles/profe-horario.css).
+  // Catálogo en el orden en que se muestran. `clave` = clase de color `ph-m-<clave>` (clases/ingles/profe-horario.css).
   const MATERIAS_PROFE = [
     { clave: 'ingles', nombre: 'Inglés', icono: '🗣️' },
     { clave: 'ia', nombre: 'IA · Agentic Engineer', icono: '🤖' },

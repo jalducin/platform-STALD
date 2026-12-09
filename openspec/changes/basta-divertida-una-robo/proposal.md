@@ -52,12 +52,12 @@ El profe pidió dos ajustes a los clásicos:
   - `juegos.html` (Basta individual y en sala, ¡Una! individual y en sala);
   - módulos nuevos `juegos/basta.js` y `juegos/una.js`;
   - `juegos/datos/basta.json`, con `extras` en la raíz;
-  - servidor Deno: `server/salas.ts`, con `EXTRAS_BASTA` y la validación de `opciones.extra` y de `robar`/`pasar`.
+  - servidor Deno: `server/juegos/salas.ts`, con `EXTRAS_BASTA` y la validación de `opciones.extra` y de `robar`/`pasar`.
 - No toca Postgres, Supabase (Auth ni Realtime), el repo privado de datos ni Notion.
 - Datos personales: no se agregan. `opciones.extra` solo guarda ids de categorías. La matriz de acceso de las salas no
   cambia: quien está en la sala ve las opciones de la sala, igual que hoy.
 - Pruebas:
-  - nueva `server/basta_una_test.ts`;
+  - nueva `server/juegos/basta_una_test.ts`;
   - E2E `clasicos`, `basta-rondas`, `una-sala` y `una-robo`, actualizadas.
 - Docs: `docs/data-model.md`, `docs/backend-standards.md` y `docs/frontend-standards.md`.
 - Acciones externas: ninguna. Deno Deploy y Pages publican con el merge a `main`, que hace el usuario.

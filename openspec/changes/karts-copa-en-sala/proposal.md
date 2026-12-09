@@ -10,7 +10,7 @@ Karts corre una sola carrera; las copas de 4 pistas (puntos por lugar, tabla, po
 - **La sala corre las 4 carreras seguidas**: puntos por lugar como en el individual (15, 12, 10, 8, 6, 4, 2, 1; no
   terminar = 0), tabla entre carreras con cuenta regresiva de 10 s, la siguiente empieza sola para todos y, al final,
   podio de la copa con suspenso (`Emocion.podio`), tabla de las 4 carreras y revancha (la mixta sortea otras pistas).
-- **Servidor** (`server/karts_copa.ts`, reglas compartidas en `juegos/karts-copa.js`): opciones `modo: "copa"` y
+- **Servidor** (`server/juegos/karts_copa.ts`, reglas compartidas en `juegos/karts-copa.js`): opciones `modo: "copa"` y
   `copa`; `POST /respuesta { copa: { carrera, ms, monedas } }` o `{ copa: { carrera, abandono: true } }` validado como
   una carrera suelta (mínimo y límite de su pista y reloj desde el inicio de esa carrera); orden obligatorio (409
   `carrera_fuera_de_turno` / `carrera_cerrada`); cierre al reportar todas las personas esperadas o al vencer el límite
@@ -36,8 +36,8 @@ _Ninguna._
 ## Impact
 
 - Superficies: `juegos.html` (carga `juegos/karts-copa.js`), `juegos/app/arcade.js`, `juegos/app/salas.js`,
-  `juegos/app/arranque.js`, `juegos/karts.html`; servidor Deno (`server/karts_copa.ts` nuevo, `server/salas.ts`,
-  `server/juegos.ts`); `tests/e2e/correr.sh` (tiempo de `karts-vivo`).
+  `juegos/app/arranque.js`, `juegos/karts.html`; servidor Deno (`server/juegos/karts_copa.ts` nuevo, `server/juegos/salas.ts`,
+  `server/juegos/juegos.ts`); `tests/e2e/correr.sh` (tiempo de `karts-vivo`).
 - Matriz de acceso: los resultados de cada carrera son del asiento (tiempo y monedas, sin datos personales); los ve
   quien ya ve la sala (mismas reglas de `GET /juegos/sala/<código>`) y solo su dueño los escribe (jugador de la sesión).
 - Depende de `karts-pistas-grandes` (límites por pista). No se escribe en tablas `stald_`. Sin acciones externas.

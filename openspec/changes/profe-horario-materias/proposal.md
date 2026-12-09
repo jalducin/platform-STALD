@@ -38,8 +38,8 @@ y las mismas actividades de tu grupo…») y digan lo de su plan («🍥 Mi prop
   subtítulo con sus materias). El panel «⏱️ horas por semana» ya sale de `plan.horasSemana` y `plan.reparto` (sin
   texto fijo). **Tarjeta «Mi ruta» del portal**: «🍥 Mi camino ninja · IA, Staff, Tech Lead, Inglés y Cultura
   General, con todo abierto para avanzar a mi ritmo».
-- Reglas puras en `comun/profe-horario-datos.js` (`globalThis.ProfeHorario`), dibujo en `ingles/profe-horario.js` y
-  estilos en `ingles/profe-horario.css`. Nada cambia en el servidor: `meta()` ya pasa `materia` y `nivel`, y
+- Reglas puras en `comun/profe-horario-datos.js` (`globalThis.ProfeHorario`), dibujo en `clases/ingles/profe-horario.js` y
+  estilos en `clases/ingles/profe-horario.css`. Nada cambia en el servidor: `meta()` ya pasa `materia` y `nivel`, y
   `plan.json` se devuelve tal cual.
 - Sin cambios de funciones: liga a cada actividad, «Mis clases», «Esta semana», Mundos, Plan del mes, Mi grupo, Hechas
   y la experiencia RPG siguen igual.
@@ -60,9 +60,9 @@ y las mismas actividades de tu grupo…») y digan lo de su plan («🍥 Mi prop
   `plan.materiaDelGrupo`, `plan.diasOficina`, `plan.titulo`, `plan.subtitulo`.
 - **Acceso:** sin cambios. La ruta del profe la ve solo el admin (`/ingles/profe/actividades`); no se agregan datos de
   alumnas ni alumnos.
-- **Archivos:** `comun/profe-horario-datos.js`, `ingles/profe-horario.js`, `ingles/profe-horario.css` (nuevos);
-  `ingles/profe.js`, `ingles.html` (`?v=`), `index.html`; pruebas `server/profe_horario_test.ts`,
-  `tests/e2e/e2e-profe-horario.js` con `tests/fixtures/profe-horario.json`, `tests/e2e/e2e-profe-diseno.js` (8
+- **Archivos:** `comun/profe-horario-datos.js`, `clases/ingles/profe-horario.js`, `clases/ingles/profe-horario.css` (nuevos);
+  `clases/ingles/profe.js`, `ingles.html` (`?v=`), `index.html`; pruebas `server/clases/profe_horario_test.ts`,
+  `tests/e2e/clases/e2e-profe-horario.js` con `tests/fixtures/profe-horario.json`, `tests/e2e/clases/e2e-profe-diseno.js` (8
   pestañas) y `tests/e2e/correr.sh`; docs `docs/data-model.md`, `docs/frontend-standards.md`, `docs/pruebas.md`.
 - **Acciones externas:** el coordinador publica `plan.diasOficina` y el nuevo `plan.titulo`/`subtitulo` en el repo de
   datos (responsable: coordinador). Mientras no exista `diasOficina`, la vista no muestra sellos 🏢.

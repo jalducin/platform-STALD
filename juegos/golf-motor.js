@@ -1,7 +1,7 @@
 /* Motor de «⛳ Golf» (openspec: golf). Sin DOM; requiere juegos/fisica.js. Determinista: solo + − * / y Math.sqrt en
    la simulación, paso fijo de 1/240 s, obstáculos que dependen del `reloj` (subpasos, entero) y estado redondeado tras
    cada tiro, para que la sala de 2 a 4 personas se reproduzca igual en todos los aparatos. Lo usan juegos/golf.html y
-   las pruebas de Deno (server/golf_motor_test.ts). Decisiones en openspec/changes/golf/design.md. */
+   las pruebas de Deno (server/juegos/golf_motor_test.ts). Decisiones en openspec/changes/golf/design.md. */
 (function (raiz) {
   'use strict';
   const F = raiz.Fisica;

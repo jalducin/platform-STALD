@@ -27,8 +27,8 @@ cada juego tendría que inventar su sonido.
   física (los cambia el sprint 24a en paralelo).
 - **Gancho de pruebas:** `Emocion.eventos()` registra cada evento pedido, si sonó y por qué no (silencio, sin gesto,
   repetido, sin audio), y emite el evento DOM `emocion`.
-- **Pruebas:** unitarias de Deno (`server/emocion_test.ts`, con un AudioContext falso) y E2E nueva
-  `tests/e2e/e2e-emocion.js` (eventos en cada juego, silencio, sin AudioContext, autoplay bloqueado y muestras WAV
+- **Pruebas:** unitarias de Deno (`server/juegos/emocion_test.ts`, con un AudioContext falso) y E2E nueva
+  `tests/e2e/juegos/e2e-emocion.js` (eventos en cada juego, silencio, sin AudioContext, autoplay bloqueado y muestras WAV
   renderizadas con OfflineAudioContext, medidas sin saturación ni silencio).
 
 ## Capabilities

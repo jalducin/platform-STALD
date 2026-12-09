@@ -6,9 +6,9 @@
 
 ## Comandos ejecutados
 - `openspec validate ingles-material-estudio --strict` → válido
-- `npx -y deno test -A server/material_indice_test.ts` → primero **falla** (sin `indice.json`, TDD) y luego 5/5
+- `npx -y deno test -A server/clases/material_indice_test.ts` → primero **falla** (sin `indice.json`, TDD) y luego 5/5
 - `npx -y deno test -A server/` · `npx -y deno lint server/` · `npx -y deno check server/main.ts`
-- `npx -y deno run -A herramientas/material-ingles/generar-pdf.ts --todas` → «19 páginas («paginas»: 19 en
+- `npx -y deno run -A herramientas/clases/material-ingles/generar-pdf.ts --todas` → «19 páginas («paginas»: 19 en
   indice.json)»; el PDF regenerado se descartó (`git checkout`) para no cambiar el publicado
 - `CHROME=… bash tests/e2e/correr.sh --datos <copia> --puerto-api 10271 --puerto-web 10281 material actividades-datos profe-grupo ruta-profe portal login`
 - `… --hoy 2026-11-05 material` (después de que vence `guia-2026-10-23`, entrega 2026-10-24)
@@ -22,7 +22,7 @@
 - E2E `material` con `--hoy 2026-11-05` (actividad ya vencida): 56 PASS, 0 FAIL.
 - `e2e-ingles-pro.js` (conteos de pestañas: alumno 6, admin escritorio 11) solo corre con `--pg`; no se corrió para
   no tocar Postgres.
-- Calidad: 317 avisos antes y 317 después (0 nuevos; el único aviso nuevo, S2681 en `ingles/material.js`, se corrigió).
+- Calidad: 317 avisos antes y 317 después (0 nuevos; el único aviso nuevo, S2681 en `clases/ingles/material.js`, se corrigió).
 
 ## Qué cubre `e2e-material.js`
 - Alumna 390×844 y escritorio, admin 390 («☰ Más») y escritorio, profe en `?modo=profe` 390 y escritorio, sin sesión

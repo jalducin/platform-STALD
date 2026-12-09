@@ -53,7 +53,7 @@ Línea base medida en este cambio con caché vacía y red 4G simulada (perfil «
 - Superficies: `juegos.html` y el código del cliente de Juegos (`juegos/app/*.js`, `juegos/tablero-ui.js`,
   `juegos/clasicos-rapidos-ui.js`). No toca `index.html`, `ingles.html`, `secundaria.html`, el servidor Deno, Postgres,
   Realtime, Auth, el repo de datos ni Notion.
-- Pruebas: `tests/e2e/e2e-juegos-carga.js` (nueva) y `tests/e2e/correr.sh`; ajustes en las E2E que evaluaban motores
+- Pruebas: `tests/e2e/juegos/e2e-juegos-carga.js` (nueva) y `tests/e2e/correr.sh`; ajustes en las E2E que evaluaban motores
   recién abierta la página (cargan antes su paquete con `cargarPaquete`).
 - Docs: `docs/frontend-standards.md` (estructura de `juegos/app/` y `?v=` de los archivos perezosos), `docs/pruebas.md`;
   `openspec/changes/navegacion-rendimiento/proposal.md` anota que la parte 1 la cubre este cambio.

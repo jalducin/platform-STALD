@@ -1,8 +1,8 @@
 ## Context
 
-La guía en PDF vive en el repo público (`ingles/material/`, cambio `material-pdf-ingles`) y solo se enlaza desde una
+La guía en PDF vive en el repo público (`clases/ingles/material/`, cambio `material-pdf-ingles`) y solo se enlaza desde una
 actividad con fechas (`guia-2026-10-23`) y desde tips del Meet. `ingles.html` es una página estática con secciones
-por hash (`SECCIONES` en `ingles/comun.js`), una ruta del profe con pestañas (`ingles/profe.js`) y una caja de
+por hash (`SECCIONES` en `clases/ingles/comun.js`), una ruta del profe con pestañas (`clases/ingles/profe.js`) y una caja de
 entrada sin sesión (`StaldAuth.pintarEntrada`).
 
 ## Goals / Non-Goals
@@ -15,18 +15,18 @@ datos, cambiar las reglas de disponibilidad de las actividades.
 
 ## Decisions
 
-- **Catálogo estático en Pages** (`ingles/material/indice.json`), junto a los PDF. Es público y sin datos personales,
-  así que no necesita servidor ni sesión. Alternativa descartada: una ruta en Deno que liste `ingles/material/`
+- **Catálogo estático en Pages** (`clases/ingles/material/indice.json`), junto a los PDF. Es público y sin datos personales,
+  así que no necesita servidor ni sesión. Alternativa descartada: una ruta en Deno que liste `clases/ingles/material/`
   (más código, y el servidor no tiene el repo público en disco).
 - **Forma del catálogo:** `{ id, titulo, descripcion, temas[], nivel, mes, paginas, url, fecha }`.
   - `mes` = mes del curso (1, 2, …): las guías son **mensuales** (mes 1: 14 páginas, temas ligeros; desde el mes 2:
     20 páginas). La sección ordena por `mes` (el más reciente primero) y lo muestra como «🗓️ Mes N»; no es un candado.
-  - `id` = nombre del PDF sin `.pdf` y de su fuente HTML (`herramientas/material-ingles/<id>.html`).
+  - `id` = nombre del PDF sin `.pdf` y de su fuente HTML (`herramientas/clases/material-ingles/<id>.html`).
   - `url` = dirección absoluta de Pages (la misma que usan los tips de las actividades). La página **no** usa la
-    `url` tal cual: arma la dirección relativa `ingles/material/<id>.pdf` desde donde se sirvió el catálogo, para que
+    `url` tal cual: arma la dirección relativa `clases/ingles/material/<id>.pdf` desde donde se sirvió el catálogo, para que
     funcione igual en Pages y en el servidor local de pruebas.
   - `fecha` = publicación (AAAA-MM-DD); desempata dentro del mismo mes, no se muestra como límite.
-- **Un solo componente** `ingles/material.js` (`renderMaterial()`, `htmlMaterialLista()` y `mostrarMaterialPublico()`): lo usan la vista de alumno o
+- **Un solo componente** `clases/ingles/material.js` (`renderMaterial()`, `htmlMaterialLista()` y `mostrarMaterialPublico()`): lo usan la vista de alumno o
   alumna, la del admin, la ruta del profe y la entrada sin sesión. El catálogo se pide una vez al cargar la página; la
   sección se pinta con un marcador `[data-material]` que se rellena cuando llega (no retrasa el resto de Inglés).
 - **Dónde se ve:**

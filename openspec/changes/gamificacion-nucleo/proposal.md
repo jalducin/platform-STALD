@@ -21,7 +21,7 @@ la respuesta del envío tampoco.
   - `insigniasDe(estado)`, `insigniaNueva(antes, despues)`: insignias derivadas (no se guardan).
   - `retosDiarios(items, hoy)`, `actividadReciente(items, n)`.
   - Catálogo de materias y `materiaDe`, `diaDeClase`, `estaHecha` (los reusará el tablero).
-- **Servidor (`server/actividades.ts`)**, campos nuevos (aditivos):
+- **Servidor (`server/clases/actividades.ts`)**, campos nuevos (aditivos):
   - listado (`/ingles/actividades`, `/secundaria/actividades`, ruta del profe) para alumno o alumna:
     `mejorATiempo: boolean | null` por elemento;
   - `POST …/actividades/<id>` guardado: `aTiempo` (el intento recién enviado) y `mejorATiempo`.
@@ -41,7 +41,7 @@ Fuera de este PR: el tablero (lo pinta `secundaria-dashboard`) y el «+XP» de l
 ## Impact
 
 - Superficies: módulo nuevo `comun/gamificacion.js` (todavía sin página que lo cargue), servidor Deno
-  (`server/actividades.ts`). Sin cambios en Postgres, Notion ni en el repo de datos.
+  (`server/clases/actividades.ts`). Sin cambios en Postgres, Notion ni en el repo de datos.
 - Matriz de acceso (sin cambios; los campos nuevos solo describen intentos propios):
 
   | Quién | `GET /secundaria/actividades` | `POST /secundaria/actividades/<id>` |

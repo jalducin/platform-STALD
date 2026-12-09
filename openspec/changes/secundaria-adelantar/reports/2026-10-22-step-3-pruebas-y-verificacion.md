@@ -5,9 +5,9 @@
 - Agente: Claude Code (Opus 5.5), con los subagentes `verificador-pruebas` y `revisor-solo-lectura`
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/secundaria_adelantar_test.ts`
+- `npx -y deno test -A server/clases/secundaria_adelantar_test.ts`
 - `npx -y deno test -A server/` · `npx -y deno check server/main.ts` · `npx -y deno lint server/` (verificador-pruebas)
-- `npx -y deno run --allow-read server/validar_semana.ts tests/fixtures/datos 2026-10-19 --secundaria` (y `2026-11-02`)
+- `npx -y deno run --allow-read server/clases/validar_semana.ts tests/fixtures/datos 2026-10-19 --secundaria` (y `2026-11-02`)
 - `CHROME=<chrome del sistema> bash tests/e2e/correr.sh --datos <copia de solo lectura> --hoy 2026-10-22 --puerto-api 8921 --puerto-web 8922 secundaria-adelantar`
 - `... --hoy 2026-10-27 ... examen-secundaria secundaria-clases secundaria-clase secundaria-dashboard autoguardado`
 - `... (hoy por omisión 2026-10-04) ... examen-secundaria portal login peticiones material`

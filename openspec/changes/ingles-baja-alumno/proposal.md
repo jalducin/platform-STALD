@@ -7,7 +7,7 @@ mueve de grupo. Hace falta una baja **reversible** que conserve resultados e his
 
 ## What Changes
 
-- **Servidor (`server/alumnos.ts`, `server/main.ts`):**
+- **Servidor (`server/clases/alumnos.ts`, `server/main.ts`):**
   - Campo nuevo opcional `baja: "AAAA-MM-DD"` (fecha CDMX) en la entrada de `alumnos.json`.
   - `POST /ingles/grupos/baja` `{ email }` (solo admin): marca la baja con la fecha de hoy. No borra resultados,
     avance, borradores ni inscripciones. Repetirla no cambia nada (`sinCambio: true`).
@@ -21,14 +21,14 @@ mueve de grupo. Hace falta una baja **reversible** que conserve resultados e his
   - `GET /perfil` responde `accesos.ingles: false` para quien está de baja; su nombre, Secundaria y Juegos no cambian.
   - La identidad de Juegos, el registro de Juegos y el alta de contraseña siguen leyendo el registro completo
     (incluye bajas): su jugador `a-<slug>`, su ranking y su avatar no cambian.
-- **Vista (`ingles/admin.js`, `ingles/app.js`, `ingles.html`):**
+- **Vista (`clases/ingles/admin.js`, `clases/ingles/app.js`, `ingles.html`):**
   - En «Registro» (lista «👥 Alumnos y alumnas», junto a su grupo) cada persona activa tiene «🚪 Baja de Inglés» con
     confirmación («Sus resultados se conservan como historial»).
   - Debajo, «🗂️ De baja de Inglés» lista a quienes están de baja con su fecha y «↩️ Reactivar».
   - El contador de la lista y el de cada grupo cuentan solo a las personas activas.
   - La alumna de baja que abre `ingles.html` ve: «Ya no estás en Inglés en línea; tus clases de Inglés siguen en
     Secundaria», con enlace a `ingles.html?modo=secundaria` (conserva `?api=`) y a Juegos; su sesión sigue abierta.
-- **Pruebas:** Deno (`server/baja_ingles_test.ts`) y E2E nueva `baja-ingles`.
+- **Pruebas:** Deno (`server/clases/baja_ingles_test.ts`) y E2E nueva `baja-ingles`.
 
 ## Capabilities
 

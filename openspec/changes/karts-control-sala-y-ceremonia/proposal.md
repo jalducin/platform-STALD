@@ -41,9 +41,9 @@ servidor Deno, Postgres, Realtime, Auth, repo de datos ni Notion.
 ## Impact
 
 - `juegos/karts-ceremonia.js` (nuevo), `juegos/karts.html`, `juegos/app/arcade.js`, `juegos/app/salas.js`,
-  `juegos/app/arranque.js`, `juegos.html` (`?v=`), `server/karts_ceremonia_test.ts` (nuevo),
-  `tests/e2e/e2e-karts-vivo.js`, `tests/e2e/e2e-karts.js`, `docs/frontend-standards.md`.
-- Coordinación: 43a (copa de 2 de 4 carreras, `karts-copa.js`, `server/karts_copa.ts`, `app/arcade.js`) y 43b (3
+  `juegos/app/arranque.js`, `juegos.html` (`?v=`), `server/juegos/karts_ceremonia_test.ts` (nuevo),
+  `tests/e2e/juegos/e2e-karts-vivo.js`, `tests/e2e/juegos/e2e-karts.js`, `docs/frontend-standards.md`.
+- Coordinación: 43a (copa de 2 de 4 carreras, `karts-copa.js`, `server/juegos/karts_copa.ts`, `app/arcade.js`) y 43b (3
   vueltas, `karts-pistas.js`). Este cambio solo agrega UI marcada `// karts-control-sala` y `// karts-ceremonia`.
 - Acciones externas: ninguna. Matriz de acceso: no toca datos de alumnos y alumnas; los nombres del podio son los
   que ya se ven en la sala (escapados).

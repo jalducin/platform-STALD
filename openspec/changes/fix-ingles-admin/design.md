@@ -31,8 +31,8 @@ El mensaje de la excepción puede traer rutas o nombres de tabla. Solo lo ve el 
 
 ## 4. Botón en la tarjeta
 
-- Se reutiliza `data-action="ocultar-grupo"` (manejador `onClick` de `ingles/app.js` → `ocultarGrupo` de
-  `ingles/admin.js`): no se duplica lógica.
+- Se reutiliza `data-action="ocultar-grupo"` (manejador `onClick` de `clases/ingles/app.js` → `ocultarGrupo` de
+  `clases/ingles/admin.js`): no se duplica lógica.
 - `gruposDelPanel()` ya filtra los ocultos salvo con el interruptor; al ocultar, la tarjeta desaparece sola; con el
   interruptor reaparece marcada.
 - `renderTarjetasGrupo(null)` pinta las tarjetas sin resumen (avance «—»), para que el botón no dependa de que el

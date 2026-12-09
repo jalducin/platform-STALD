@@ -225,7 +225,7 @@ function esperaEspectadorArcade(body, humanos, juego, mapa, t) {
 }
 
 // karts-copa-sala-4: cierre de la carrera suelta con los tiempos que ya tiene el servidor: en Karts, todas llegaron, el plazo
-// tras la primera llegada o el límite (KartsCopa.cierreCarrera, igual que server/carreras.ts); en Axo, como antes.
+// tras la primera llegada o el límite (KartsCopa.cierreCarrera, igual que server/juegos/carreras.ts); en Axo, como antes.
 function cierreArcade(s, juego, mapa) {
   const e = sala.estado, ahora = ahoraServidor(), limite = Arcade.limiteSala(juego, mapa);
   const reportes = e.jugadores.map(j => j.carrera);

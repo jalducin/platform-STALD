@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de estudio: los 3 tiempos + to be</title>
+<!--
+  Fuente del PDF de estudio de Inglés (openspec: material-pdf-ingles; versión compacta de 14 páginas con IA).
+  Se imprime a PDF tamaño carta con herramientas/clases/material-ingles/generar-pdf.ts → clases/ingles/material/guia-tres-tiempos-y-to-be.pdf
+  Sin recursos de internet: fuentes del sistema (Segoe UI / Arial y Segoe UI Emoji) y SVG en línea.
+  Colores pensados para imprimir también en blanco y negro: cada tiempo lleva además su símbolo y su tipo de borde.
+  Pensada para copiarse en la libreta: tablas cortas, una regla por recuadro y 2–3 ejemplos.
+-->
+<style>
+  @page {
+    size: letter;
+    margin: 13mm 14mm 15mm 14mm;
+    @bottom-left { content: "Los 3 tiempos en inglés + el verbo to be · Guía de estudio"; font: 7.5pt "Segoe UI", Arial, sans-serif; color: #666; }
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 7.5pt "Segoe UI", Arial, sans-serif; color: #666; }
+  }
+  @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  :root {
+    --tinta: #1d2330;
+    --suave: #5a6170;
+    --linea: #c9ced8;
+    --be: #6a3fa0;      --be-f: #f1ebf9;
+    --pres: #17804a;    --pres-f: #e6f4ec;
+    --pas: #b85400;     --pas-f: #fdf0e3;
+    --fut: #1c5bb8;     --fut-f: #e7effb;
+    --mal: #b3261e;     --bien: #17804a;
+    --nota: #fff7d6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; color: var(--tinta); background: #fff;
+    font: 10pt/1.38 "Segoe UI", "Helvetica Neue", Arial, "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  }
+  .emo { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+  .pagina { break-after: page; }
+  .pagina:last-child { break-after: auto; }
+  h1, h2, h3 { margin: 0; line-height: 1.15; }
+  h2.seccion {
+    font-size: 19pt; padding: 7px 12px; border-radius: 8px; margin-bottom: 9px; color: #fff;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2.seccion .num { font-size: 10pt; background: rgba(255,255,255,.22); border: 1.5px solid #fff; border-radius: 99px; padding: 1px 9px; }
+  h2.seccion small { font-size: 10pt; font-weight: 500; opacity: .95; margin-left: auto; white-space: nowrap; }
+  h3 { break-after: avoid; font-size: 12.5pt; margin: 9px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid var(--linea); }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 6px; padding-left: 20px; }
+  li { margin: 1.5px 0; }
+  .en { font-weight: 600; }
+  .es { color: var(--suave); }
+  .chico { font-size: 8.8pt; }
+
+  /* Colores por tema: fondo + símbolo + tipo de borde (se distinguen en gris) */
+  .c-be   { --c: var(--be);   --f: var(--be-f); }
+  .c-pres { --c: var(--pres); --f: var(--pres-f); }
+  .c-pas  { --c: var(--pas);  --f: var(--pas-f); }
+  .c-fut  { --c: var(--fut);  --f: var(--fut-f); }
+  .c-gris { --c: #3d4452; --f: #eef0f4; }
+  h2.seccion { background: var(--c); }
+  .b-pres { border: 2px solid var(--c) !important; }
+  .b-pas  { border: 2px dashed var(--c) !important; }
+  .b-fut  { border: 4px double var(--c) !important; }
+
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; break-inside: avoid; font-size: 9.6pt; }
+  th, td { border: 1px solid var(--linea); padding: 2.6px 6px; vertical-align: top; text-align: left; }
+  thead th { background: var(--c, #3d4452); color: #fff; font-weight: 700; }
+  tbody tr:nth-child(even) td { background: var(--f, #f5f6f8); }
+  td.k { font-weight: 700; white-space: nowrap; }
+  .t-centro td, .t-centro th { text-align: center; }
+
+  .caja { border: 1.6px solid var(--c, #3d4452); border-radius: 8px; padding: 7px 10px; margin: 7px 0; background: var(--f, #fafafa); break-inside: avoid; }
+  .caja > .tit { font-weight: 800; color: var(--c, #3d4452); margin-bottom: 2px; }
+  .nota { background: var(--nota); border: 1.4px solid #d9b100; border-radius: 8px; padding: 6px 10px; margin: 7px 0; break-inside: avoid; }
+  .errores { break-inside: avoid; }
+  .errores td:first-child { color: var(--mal); }
+  .errores td:nth-child(2) { color: var(--bien); font-weight: 700; }
+  .mal { color: var(--mal); }
+  .bien { color: var(--bien); font-weight: 700; }
+  .formula { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #fff; border: 1px dashed var(--c, #888); border-radius: 6px; padding: 2px 7px; display: inline-block; margin: 1px 0; font-size: 9.6pt; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .dos > *, .tres > * { min-width: 0; }
+  .sello { display: inline-block; font-size: 8pt; font-weight: 700; border-radius: 99px; padding: 0 7px; border: 1.2px solid var(--c); color: var(--c); background: #fff; }
+  .v-pres { color: var(--pres); font-weight: 700; }
+  .v-pas  { color: var(--pas);  font-weight: 700; text-decoration: underline dashed; text-underline-offset: 2px; }
+  .v-fut  { color: var(--fut);  font-weight: 700; text-decoration: underline double; text-underline-offset: 2px; }
+  .v-be   { color: var(--be);   font-weight: 700; }
+
+  /* Portada */
+  .portada { display: block; }
+  .portada .banda { background: linear-gradient(135deg, #22314f, #3b2a63); color: #fff; border-radius: 14px; padding: 18px 22px 16px; }
+  .portada .banda .curso { font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+  .portada h1 { font-size: 31pt; margin: 6px 0 4px; }
+  .portada h1 em { font-style: italic; color: #ffd75e; }
+  .portada .sub { font-size: 12pt; opacity: .95; }
+  .portada .ilus { margin: 12px 0 6px; text-align: center; }
+  .indice { columns: 2; column-gap: 18px; font-size: 10pt; margin: 0; padding: 0; list-style: none; }
+  .indice li { display: flex; gap: 6px; break-inside: avoid; border-bottom: 1px dotted #b8bdc8; padding: 2.5px 0; }
+  .indice li span:last-child { margin-left: auto; font-weight: 700; }
+  .usar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
+  .usar div { border: 1.4px solid #3d4452; border-radius: 9px; padding: 7px 8px; font-size: 9.2pt; background: #f6f7fa; }
+  .usar b { display: block; font-size: 10.5pt; margin-bottom: 2px; }
+  .leyenda { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: 9pt; }
+  .leyenda span { border: 2px solid; border-radius: 7px; padding: 2px 8px; }
+
+  /* Línea del tiempo */
+  .linea-tiempo { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin: 10px 0 6px; position: relative; }
+  .lt { border: 2.2px solid var(--c); background: var(--f); padding: 9px 10px; text-align: center; }
+  .lt:first-child { border-radius: 12px 0 0 12px; }
+  .lt:last-child { border-radius: 0 12px 12px 0; }
+  .lt .ico { font-size: 26pt; line-height: 1; }
+  .lt .nom { font-size: 13pt; font-weight: 800; color: var(--c); margin: 3px 0; }
+  .lt .aux { font-family: Consolas, monospace; font-size: 11pt; font-weight: 700; background: #fff; border-radius: 6px; padding: 1px 6px; border: 1px solid var(--c); display: inline-block; margin: 3px 0; }
+
+  /* Ejercicios */
+  .ej ol { padding-left: 22px; }
+  .ej li { margin: 3px 0 5px; }
+  .raya { display: inline-block; min-width: 70px; border-bottom: 1.2px solid #555; height: 1em; vertical-align: -2px; }
+  .raya.larga { min-width: 230px; }
+  .renglon { border-bottom: 1.1px solid #8a909c; height: 27px; margin: 2px 0 0 0; }
+  .check li { list-style: none; margin-left: -18px; }
+  .check li::before { content: "☐ "; font-size: 12pt; }
+  .historia { font-size: 10.4pt; }
+  .historia p { margin: 3px 0; }
+  .links li { margin: 3px 0; }
+  .links a { color: #1c5bb8; word-break: break-all; }
+  a { color: inherit; }
+  .bloque { break-inside: avoid; }
+  .ej h3 { font-size: 11.5pt; }
+  .raya.media { min-width: 120px; }
+  .dos-col { columns: 2; column-gap: 24px; }
+  .dos-col li, .cinco-col li { break-inside: avoid; }
+  .cinco-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 10px; padding-left: 22px; }
+  .cinco-col .raya { min-width: 95px; }
+  .ej ol { font-size: 10.6pt; }
+  .ej li { line-height: 2.55; margin: 0; }
+  .ej h3 { margin-top: 13px; }
+  .tabla-ej { width: 70%; margin-left: auto; margin-right: auto; }
+  .tabla-ej td { height: 30px; vertical-align: middle; font-size: 10.6pt; }
+  .sopa { width: auto; margin: 10px auto; border: 2.5px solid var(--pas); }
+  .sopa td { width: 34px; height: 34px; text-align: center; vertical-align: middle; font: 700 15pt Consolas, "Courier New", monospace; padding: 0; background: #fff !important; }
+  .sopa.mini { margin: 0; border-width: 1.5px; }
+  .sopa.mini td { width: 15px; height: 15px; font-size: 7.5pt; }
+  .sopa.mini td.s { background: #fbd7b4 !important; color: #000; font-weight: 900; text-decoration: underline; }
+  .sopa-lista { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 12px; padding-left: 22px; line-height: 2; }
+  .sopa-lista .raya { min-width: 70px; }
+  .resp { columns: 2; column-gap: 16px; font-size: 9pt; }
+  .resp .grupo { break-inside: avoid; border: 1.5px solid var(--c); border-radius: 8px; padding: 5px 8px 4px; margin: 0 0 8px; background: var(--f); }
+  .resp .tit { font-weight: 800; color: var(--c); }
+  .resp ol { margin: 2px 0; padding-left: 26px; }
+  .resp li { margin: 0; line-height: 1.35; }
+
+  /* Versión compacta (14 páginas): recuadros «🤖 Practica con IA» y ajustes para copiar en la libreta */
+  .ia { border: 2px dotted #3d4452; border-radius: 9px; padding: 6px 10px; margin: 7px 0; background: #f2f3f7; break-inside: avoid; }
+  .ia > .tit { font-weight: 800; margin-bottom: 2px; }
+  .ia .prompt { display: block; font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #fff; border: 1px solid #9aa1ad; border-radius: 6px; padding: 3px 7px; margin: 3px 0; }
+  .ia p { margin: 2px 0; }
+  .regla { border-left: 5px solid var(--c, #3d4452); background: var(--f, #f5f6f8); padding: 4px 9px; margin: 6px 0; break-inside: avoid; border-radius: 0 6px 6px 0; }
+  .regla b.r { color: var(--c, #3d4452); }
+  .irr { font-size: 9.4pt; }
+  .irr td { padding: 2px 6px; }
+  .copiar td { padding: 3px 6px; }
+  .ej li { line-height: 2.4; }
+  .ej h3 { margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA (pág. 1) ============================ -->
+<section class="pagina portada">
+  <div class="banda">
+    <div class="curso">Inglés A1–A2 · Guía de estudio</div>
+    <h1>Los 3 tiempos en inglés + el verbo <em>to be</em></h1>
+    <div class="sub">Presente simple · Pasado simple · Futuro con <b>will</b> — tablas cortas para tu libreta, práctica con IA, 44 ejercicios y respuestas.</div>
+  </div>
+
+  <div class="ilus">
+    <svg width="560" height="160" viewBox="0 0 640 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Línea del tiempo: ayer, hoy y mañana">
+      <defs>
+        <marker id="pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c5bb8"/></marker>
+        <marker id="pp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b85400"/></marker>
+      </defs>
+      <rect x="250" y="8" width="140" height="104" rx="10" fill="#fff" stroke="#3d4452" stroke-width="2.5"/>
+      <rect x="250" y="8" width="22" height="104" rx="8" fill="#6a3fa0"/>
+      <g stroke="#9aa1ad" stroke-width="1.4"><line x1="282" y1="34" x2="378" y2="34"/><line x1="282" y1="50" x2="378" y2="50"/><line x1="282" y1="66" x2="378" y2="66"/><line x1="282" y1="82" x2="378" y2="82"/><line x1="282" y1="98" x2="360" y2="98"/></g>
+      <text x="330" y="30" font-family="Segoe UI, Arial" font-size="15" font-weight="800" fill="#6a3fa0" text-anchor="middle">to be</text>
+      <text x="330" y="62" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#17804a" text-anchor="middle">I am · I cook</text>
+      <text x="330" y="78" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#b85400" text-anchor="middle">I was · I cooked</text>
+      <text x="330" y="94" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#1c5bb8" text-anchor="middle">I will be · I will cook</text>
+      <line x1="40" y1="148" x2="240" y2="148" stroke="#b85400" stroke-width="5" stroke-dasharray="12 7" marker-start="url(#pp)" transform="rotate(180 140 148)"/>
+      <line x1="400" y1="148" x2="600" y2="148" stroke="#1c5bb8" stroke-width="5" marker-end="url(#pf)"/>
+      <line x1="40" y1="148" x2="600" y2="148" stroke="#c9ced8" stroke-width="1"/>
+      <circle cx="320" cy="148" r="17" fill="#17804a"/>
+      <text x="320" y="153" font-family="Segoe UI, Arial" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">HOY</text>
+      <text x="60" y="176" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#b85400">◄ AYER · yesterday</text>
+      <text x="320" y="180" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#17804a" text-anchor="middle">every day</text>
+      <text x="580" y="176" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#1c5bb8" text-anchor="end">tomorrow · MAÑANA ►</text>
+    </svg>
+  </div>
+
+  <h3 style="margin-top:2px">📌 Cómo usar esta guía</h3>
+  <div class="usar">
+    <div><b>1 · Lee</b>Una sección al día. Lee los ejemplos en voz alta: primero el inglés y luego el español.</div>
+    <div><b>2 · Copia</b>Pásala a tu libreta en el orden de la pág. 13. Las tablas son cortas para que las copies completas.</div>
+    <div><b>3 · Practica</b>Resuelve los 44 ejercicios (págs. 10 a 12) sin ver las respuestas. Repasa con IA lo que más fallas.</div>
+    <div><b>4 · Revisa</b>Califícate con las respuestas de la pág. 14 y corrige con otro color lo que fallaste.</div>
+  </div>
+  <div class="leyenda">
+    <b style="align-self:center">Colores:</b>
+    <span style="border-color:var(--be);color:var(--be)">◆ to be</span>
+    <span style="border-color:var(--pres);color:var(--pres)">● Presente</span>
+    <span style="border-color:var(--pas);color:var(--pas);border-style:dashed">◄ Pasado</span>
+    <span style="border-color:var(--fut);color:var(--fut);border-style:double;border-width:4px">► Futuro</span>
+    <span style="border-color:#3d4452;color:#3d4452;border-style:dotted">🤖 Practica con IA</span>
+  </div>
+
+  <h3>📑 Contenido</h3>
+  <ol class="indice">
+    <li><span>1.</span><span>Las 3 llaves, los días y el orden</span><span>2</span></li>
+    <li><span>2.</span><span>El verbo <i>to be</i>: am, is, are</span><span>3</span></li>
+    <li><span>3.</span><span><i>To be</i> en 3 tiempos, posesivos, <i>this / that</i></span><span>4</span></li>
+    <li><span>4.</span><span>Presente simple y la -s</span><span>5</span></li>
+    <li><span>5.</span><span>Pasado simple: regulares e irregulares</span><span>6</span></li>
+    <li><span>6.</span><span>Futuro: <i>will</i> y <i>going to</i></span><span>7</span></li>
+    <li><span>7.</span><span>Gran cuadro, mini historia y preguntas</span><span>8</span></li>
+    <li><span>8.</span><span>Cómo estudiar con IA sin hacer trampa</span><span>9</span></li>
+    <li><span>9.</span><span>Práctica: 44 ejercicios</span><span>10</span></li>
+    <li><span>10.</span><span>Para tu libreta + autoevaluación</span><span>13</span></li>
+    <li><span>11.</span><span>Respuestas</span><span>14</span></li>
+  </ol>
+  <h3>🏁 Al terminar esta guía podrás…</h3>
+  <div class="tres">
+    <div class="caja c-be"><div class="tit">◆ Presentarte</div><p class="chico" style="margin:0"><b>I'm Ana. I'm 30. I'm from Puebla. I'm a nurse.</b></p></div>
+    <div class="caja c-pas b-pas"><div class="tit">◄ Contar lo que hiciste</div><p class="chico" style="margin:0"><b>Yesterday I made hot cakes. They were delicious!</b></p></div>
+    <div class="caja c-fut b-fut"><div class="tit">► Decir tus planes</div><p class="chico" style="margin:0"><b>Tomorrow I will cook tacos for my family.</b></p></div>
+  </div>
+</section>
+
+<!-- ============================ 1. LÍNEA DEL TIEMPO (pág. 2) ============================ -->
+<section class="pagina c-gris">
+  <h2 class="seccion"><span class="num">1</span> <span class="emo">⏳</span> Las 3 llaves y los días <small>past ← present → future</small></h2>
+  <p>Para hablar de <b>ayer</b>, <b>hoy</b> y <b>mañana</b> usas el mismo verbo; solo cambia la «llave» (el auxiliar).</p>
+
+  <div class="linea-tiempo">
+    <div class="lt c-pas b-pas"><div class="ico emo">⏪</div><div class="nom">◄ PASADO</div><div>Ya pasó y terminó</div><div class="aux">did / didn't</div><div class="chico">yesterday · last week · two days ago</div></div>
+    <div class="lt c-pres b-pres"><div class="ico emo">🔁</div><div class="nom">● PRESENTE</div><div>Hábitos y rutinas</div><div class="aux">do / does</div><div class="chico">every day · usually · always</div></div>
+    <div class="lt c-fut b-fut"><div class="ico emo">🚀</div><div class="nom">FUTURO ►</div><div>Decisiones y planes</div><div class="aux">will / won't</div><div class="chico">tomorrow · next week · soon</div></div>
+  </div>
+
+  <table class="c-gris">
+    <thead><tr><th style="width:15%"></th><th>◄ Pasado</th><th>● Presente</th><th>Futuro ►</th></tr></thead>
+    <tbody>
+      <tr><td class="k">+</td><td>I <span class="v-pas">cooked</span>.</td><td>I <span class="v-pres">cook</span>. / She <span class="v-pres">cooks</span>.</td><td>I <span class="v-fut">will cook</span>.</td></tr>
+      <tr><td class="k">−</td><td>I <span class="v-pas">didn't cook</span>.</td><td>I <span class="v-pres">don't cook</span>. / She <span class="v-pres">doesn't cook</span>.</td><td>I <span class="v-fut">won't cook</span>.</td></tr>
+      <tr><td class="k">?</td><td><span class="v-pas">Did</span> you cook?</td><td><span class="v-pres">Do</span> you cook? / <span class="v-pres">Does</span> she cook?</td><td><span class="v-fut">Will</span> you cook?</td></tr>
+    </tbody>
+  </table>
+
+  <div class="regla"><b class="r">🔑 Regla de oro:</b> después de <b>do, does, did, will</b> y <b>won't</b>, el verbo va en <b>forma base</b> (sin -s, sin -ed, sin «to»). <span class="bien">She doesn't cook.</span> · <span class="bien">Did you go?</span> · <span class="mal">I will to eat ❌</span></div>
+  <div class="regla c-be"><b class="r">◆ To be es especial:</b> no usa do, does ni did. <span class="v-pas">was / were</span> ← <span class="v-pres">am / is / are</span> → <span class="v-fut">will be</span>. <span class="bien">Are you tired?</span> <span class="mal">Do you are tired? ❌</span></div>
+
+  <div class="dos">
+    <div>
+      <h3>🗓️ Palabras que te dicen el tiempo</h3>
+      <table class="c-gris">
+        <thead><tr><th>◄ Pasado</th><th>● Presente</th><th>Futuro ►</th></tr></thead>
+        <tbody>
+          <tr><td>yesterday</td><td>every day</td><td>tomorrow</td></tr>
+          <tr><td>last night</td><td>always / usually</td><td>tonight</td></tr>
+          <tr><td>last week</td><td>sometimes</td><td>next week</td></tr>
+          <tr><td>two days ago</td><td>on Sundays</td><td>in two days</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>📅 Los días de la semana</h3>
+      <table class="c-gris">
+        <thead><tr><th>Inglés</th><th>Español</th></tr></thead>
+        <tbody>
+          <tr><td><b>Monday</b> · <b>Tuesday</b></td><td class="es">lunes · martes</td></tr>
+          <tr><td><b>Wednesday</b> · <b>Thursday</b></td><td class="es">miércoles · jueves</td></tr>
+          <tr><td><b>Friday</b> · <b>Saturday</b></td><td class="es">viernes · sábado</td></tr>
+          <tr><td><b>Sunday</b></td><td class="es">domingo</td></tr>
+        </tbody>
+      </table>
+      <p class="chico" style="margin:2px 0">Siempre con <b>mayúscula</b> y con <b>on</b>: <i>on Monday</i>, <i>on Sundays</i> (cada domingo).</p>
+    </div>
+  </div>
+
+  <div class="regla"><b class="r">🧱 Orden de la oración:</b> <span class="formula">sujeto + verbo + complemento</span> (+ cuándo). <b>She cooks rice every day.</b> · <b>We went to the market on Sunday.</b> El sujeto nunca falta: <span class="bien">It is cold.</span> <span class="mal">Is cold ❌</span></div>
+
+  <div class="ia">
+    <div class="tit">🤖 Practica con IA · días, palabras de tiempo y orden</div>
+    <span class="prompt">Quiz me on the days of the week in English. 10 questions, one at a time, like "What day is after Monday?". Correct me in Spanish.</span>
+    <span class="prompt">Give me 10 sentences in the wrong order, one at a time. I will put them in order: subject + verb + complement. Correct me in Spanish.</span>
+    <p class="chico">✅ <b>Verifica:</b> compara letra por letra con la tabla de los días (ojo: <b>Tuesday</b> martes, <b>Thursday</b> jueves, <b>Wednesday</b>).</p>
+  </div>
+</section>
+
+<!-- ============================ 2. TO BE (pág. 3) ============================ -->
+<section class="pagina c-be">
+  <h2 class="seccion"><span class="num">2</span> <span class="emo">🙋</span> <span>El verbo <i>to be</i>: am, is, are</span> <small>ser / estar</small></h2>
+  <p><b>To be</b> = <b>ser</b> o <b>estar</b>. En presente tiene 3 formas: <b>am</b>, <b>is</b>, <b>are</b>.</p>
+
+  <table>
+    <thead><tr><th>Pronombre</th><th>Afirmativo</th><th>Contracción</th><th>Negativo</th><th>Pregunta</th></tr></thead>
+    <tbody>
+      <tr><td class="k">I <span class="es">yo</span></td><td>I <b>am</b></td><td>I'm</td><td>I'm not</td><td><b>Am</b> I…?</td></tr>
+      <tr><td class="k">you <span class="es">tú, usted, ustedes</span></td><td>you <b>are</b></td><td>you're</td><td>you aren't</td><td><b>Are</b> you…?</td></tr>
+      <tr><td class="k">he <span class="es">él</span></td><td>he <b>is</b></td><td>he's</td><td>he isn't</td><td><b>Is</b> he…?</td></tr>
+      <tr><td class="k">she <span class="es">ella</span></td><td>she <b>is</b></td><td>she's</td><td>she isn't</td><td><b>Is</b> she…?</td></tr>
+      <tr><td class="k">it <span class="es">cosa, animal</span></td><td>it <b>is</b></td><td>it's</td><td>it isn't</td><td><b>Is</b> it…?</td></tr>
+      <tr><td class="k">we <span class="es">nosotros(as)</span></td><td>we <b>are</b></td><td>we're</td><td>we aren't</td><td><b>Are</b> we…?</td></tr>
+      <tr><td class="k">they <span class="es">ellos(as)</span></td><td>they <b>are</b></td><td>they're</td><td>they aren't</td><td><b>Are</b> they…?</td></tr>
+    </tbody>
+  </table>
+  <div class="regla"><b class="r">✏️ Para recordar:</b> <b>I → am</b> · <b>he, she, it → is</b> · <b>you, we, they → are</b>. Un nombre también cuenta: <i>Ana</i> = she → <b>Ana is</b>; <i>Ana and Luis</i> = they → <b>Ana and Luis are</b>.</div>
+
+  <div class="dos">
+    <div class="regla"><b class="r">🚫 Negativo:</b> <span class="formula">sujeto + am / is / are + not</span><br>
+      <b>I'm not tired.</b> <span class="es">No estoy cansado(a).</span><br>
+      <b>We aren't at home.</b> <span class="es">No estamos en casa.</span></div>
+    <div class="regla"><b class="r">❓ Pregunta:</b> <span class="formula">Am / Is / Are + sujeto…?</span><br>
+      <b>Is she Mexican?</b> <span class="es">¿Es mexicana?</span><br>
+      <b>Where are you from?</b> <span class="es">¿De dónde eres?</span></div>
+  </div>
+
+  <h3>💬 Respuestas cortas</h3>
+  <table>
+    <thead><tr><th>Pregunta</th><th>Sí ✅</th><th>No ❌</th></tr></thead>
+    <tbody>
+      <tr><td>Are you a student?</td><td>Yes, I <b>am</b>.</td><td>No, I'm <b>not</b>.</td></tr>
+      <tr><td>Is she at work?</td><td>Yes, she <b>is</b>.</td><td>No, she <b>isn't</b>.</td></tr>
+      <tr><td>Are they hungry?</td><td>Yes, they <b>are</b>.</td><td>No, they <b>aren't</b>.</td></tr>
+    </tbody>
+  </table>
+  <p class="chico">⚠️ Con <b>Yes</b> no se contrae: <span class="bien">Yes, I am.</span> <span class="mal">Yes, I'm. ❌</span></p>
+
+  <h3>❌ Errores comunes</h3>
+  <table class="errores">
+    <thead><tr><th>❌ Así no</th><th>✅ Así sí</th><th>¿Por qué?</th></tr></thead>
+    <tbody>
+      <tr><td>I am agree.</td><td>I agree.</td><td><i>Agree</i> ya es verbo.</td></tr>
+      <tr><td>I have 25 years.</td><td>I am 25.</td><td>La edad va con <i>to be</i>.</td></tr>
+      <tr><td>She is nurse.</td><td>She is a nurse.</td><td>Un trabajo lleva <i>a / an</i>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ia">
+    <div class="tit">🤖 Practica con IA · to be y pronombres</div>
+    <span class="prompt">Quiz me on am, is and are with 10 questions, one at a time. Correct me and explain in Spanish.</span>
+    <span class="prompt">Quiz me on personal pronouns. Give me a noun like "the books" or "Ana and I" and I will say the pronoun. One at a time.</span>
+    <p class="chico">✅ <b>Verifica:</b> pregunta = <b>Are you…? / Is he…?</b> · negativo = <b>isn't</b> · cosas o personas en plural = <b>they</b>; «yo y alguien» = <b>we</b>.</p>
+  </div>
+</section>
+
+<!-- ============================ 3. TO BE EN 3 TIEMPOS, POSESIVOS Y THIS / THAT (pág. 4) ============================ -->
+<section class="pagina c-be">
+  <h2 class="seccion"><span class="num">3</span> <span class="emo">🧩</span> <span><i>To be</i> en 3 tiempos, posesivos y <i>this / that</i></span></h2>
+
+  <table class="t-centro">
+    <thead><tr><th></th><th>◄ Ayer</th><th>● Hoy</th><th>Mañana ►</th></tr></thead>
+    <tbody>
+      <tr><td class="k">I · he / she / it</td><td>was</td><td>am · is</td><td>will be</td></tr>
+      <tr><td class="k">you / we / they</td><td>were</td><td>are</td><td>will be</td></tr>
+      <tr><td class="k">Negativo</td><td>wasn't / weren't</td><td>'m not / isn't / aren't</td><td>won't be</td></tr>
+      <tr><td class="k">Hay</td><td>there was / were</td><td>there is / are</td><td>there will be</td></tr>
+    </tbody>
+  </table>
+  <p class="chico" style="margin:2px 0"><b>I was at home yesterday.</b> · <b>There are two parks.</b> · <b>Is there a store?</b> · <b>Tomorrow I will be at the park.</b></p>
+
+  <h3>👪 Adjetivos posesivos: de quién es</h3>
+  <table class="t-centro">
+    <tbody>
+      <tr><td class="k">Pronombre</td><td>I</td><td>you</td><td>he</td><td>she</td><td>it</td><td>we</td><td>they</td></tr>
+      <tr><td class="k">Posesivo</td><td><b>my</b></td><td><b>your</b></td><td><b>his</b></td><td><b>her</b></td><td><b>its</b></td><td><b>our</b></td><td><b>their</b></td></tr>
+      <tr><td class="k">Español</td><td class="es">mi</td><td class="es">tu, su</td><td class="es">su (de él)</td><td class="es">su (de ella)</td><td class="es">su (de eso)</td><td class="es">nuestro</td><td class="es">su (de ellos)</td></tr>
+    </tbody>
+  </table>
+  <div class="regla"><b class="r">🔑 Mira al dueño:</b> si es de un hombre, <b>his</b>; si es de una mujer, <b>her</b>; de varios, <b>their</b>. <b>Luis and his car.</b> · <b>Ana and her car.</b> <span class="mal">Ana and his car ❌</span></div>
+
+  <div class="dos">
+    <div>
+      <h3>👉 This, that, these, those</h3>
+      <table class="t-centro">
+        <thead><tr><th></th><th>Uno</th><th>Varios</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Cerca</td><td><b>this</b> <span class="es">este</span></td><td><b>these</b> <span class="es">estos</span></td></tr>
+          <tr><td class="k">Lejos</td><td><b>that</b> <span class="es">ese</span></td><td><b>those</b> <span class="es">esos</span></td></tr>
+        </tbody>
+      </table>
+      <p class="chico" style="margin:2px 0"><b>This apple is red.</b> · <b>These apples are red.</b> · <b>Those are my kids.</b></p>
+    </div>
+    <div>
+      <h3>🎨 El adjetivo va antes</h3>
+      <div class="regla" style="margin-top:3px"><span class="formula">a / my / this + adjetivo + cosa</span><br>
+        <b>a red car</b> <span class="mal">a car red ❌</span><br>
+        <b>two big houses</b> <span class="mal">two bigs houses ❌</span><br>
+        <span class="chico">El adjetivo nunca lleva -s.</span></div>
+    </div>
+  </div>
+
+  <div class="ia">
+    <div class="tit">🤖 Practica con IA · posesivos, this / that y adjetivos (tus temas más bajos)</div>
+    <span class="prompt">Quiz me on my, your, his, her, our and their. Give me a sentence with a blank, one at a time. Explain my mistakes in Spanish.</span>
+    <span class="prompt">Give me 10 sentences with a blank for this, that, these or those. Wait for my answers, then correct them.</span>
+    <span class="prompt">Correct my sentences and explain in Spanish: Ana and his car. I have a car red. These apple is big.</span>
+    <p class="chico">✅ <b>Verifica:</b> el posesivo va con el dueño; <b>this / that</b> con uno, <b>these / those</b> con varios; adjetivo antes y sin -s.</p>
+  </div>
+</section>
+
+<!-- ============================ 4. PRESENTE SIMPLE (pág. 5) ============================ -->
+<section class="pagina c-pres">
+  <h2 class="seccion"><span class="num">4</span> <span class="emo">🔁</span> Presente simple y la -s <small>● hábitos y rutinas</small></h2>
+  <p>Para lo que haces <b>siempre o seguido</b>. <b>I cook every day.</b> <span class="es">Cocino todos los días.</span></p>
+
+  <table class="b-pres">
+    <thead><tr><th style="width:14%"></th><th>I / you / we / they</th><th>he / she / it</th></tr></thead>
+    <tbody>
+      <tr><td class="k">+</td><td>I <b>cook</b>.</td><td>She <b>cooks</b>.</td></tr>
+      <tr><td class="k">−</td><td>I <b>don't</b> cook.</td><td>She <b>doesn't</b> cook.</td></tr>
+      <tr><td class="k">?</td><td><b>Do</b> you cook?</td><td><b>Does</b> she cook?</td></tr>
+      <tr><td class="k">R</td><td>Yes, I do. / No, I don't.</td><td>Yes, she does. / No, she doesn't.</td></tr>
+    </tbody>
+  </table>
+  <div class="regla"><b class="r">🔑 La -s sale una sola vez:</b> en el afirmativo con <b>he, she, it</b>. Si ya está <b>does</b> o <b>doesn't</b>, el verbo va sin -s. <span class="bien">Does she cook?</span> <span class="mal">Does she cooks? ❌</span></div>
+
+  <h3>✍️ Cómo se escribe la -s</h3>
+  <table class="b-pres">
+    <thead><tr><th style="width:30%">Si el verbo termina en…</th><th style="width:18%">Agrega</th><th>Ejemplos</th></tr></thead>
+    <tbody>
+      <tr><td>casi todos</td><td><b>-s</b></td><td>cook → cooks · play → plays</td></tr>
+      <tr><td>-s, -sh, -ch, -x, -o</td><td><b>-es</b></td><td>watch → watches · go → goes</td></tr>
+      <tr><td>consonante + y</td><td>y → <b>-ies</b></td><td>study → studies</td></tr>
+      <tr><td>irregular</td><td>—</td><td><b>have → has</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="dos">
+    <div class="regla"><b class="r">🗓️ Frecuencia:</b> <b>always</b> › <b>usually</b> › <b>sometimes</b> › <b>never</b>. Va <b>antes</b> del verbo y <b>después</b> de <i>to be</i>.<br><b>I usually cook.</b> · <b>She is always happy.</b></div>
+    <div class="regla"><b class="r">👀 ¿Quién es he / she / it?</b> Una persona o cosa: <b>Luis works.</b> · <b>My mom works.</b><br>Varias = they, sin -s: <b>My kids eat at 7.</b></div>
+  </div>
+
+  <h3>❌ Errores comunes</h3>
+  <table class="errores">
+    <thead><tr><th>❌ Así no</th><th>✅ Así sí</th><th>¿Por qué?</th></tr></thead>
+    <tbody>
+      <tr><td>She cook every day.</td><td>She cooks every day.</td><td>he, she, it → verbo + s.</td></tr>
+      <tr><td>She don't like onion.</td><td>She doesn't like onion.</td><td>he, she, it → doesn't.</td></tr>
+      <tr><td>Are you speak English?</td><td>Do you speak English?</td><td>Con otro verbo la pregunta va con <i>do</i>.</td></tr>
+      <tr><td>He watchs TV.</td><td>He watches TV.</td><td>-ch → -es.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ia">
+    <div class="tit">🤖 Practica con IA · presente simple y he / she / it (tu tema a reforzar)</div>
+    <span class="prompt">Quiz me on do / does / don't / doesn't with 10 questions, one at a time. I am a beginner. Correct me and explain in Spanish.</span>
+    <span class="prompt">Give me 10 verbs. I will write them with "she". Check my spelling: -s, -es or -ies. Explain my mistakes in Spanish.</span>
+    <span class="prompt">Correct my sentences and explain in Spanish: Are you speak English? He don't play. My mom watch TV.</span>
+    <p class="chico">✅ <b>Verifica:</b> con he / she / it va <b>does / doesn't</b> y el verbo sin -s; con I / you / we / they, <b>sin -s</b>.</p>
+  </div>
+</section>
+
+<!-- ============================ 5. PASADO (pág. 6) ============================ -->
+<section class="pagina c-pas">
+  <h2 class="seccion"><span class="num">5</span> <span class="emo">⏪</span> Pasado simple: regulares e irregulares <small>◄ ya pasó y terminó</small></h2>
+  <p>El verbo en pasado es <b>igual para todas las personas</b>. <b>Yesterday I cooked pasta.</b> <span class="es">Ayer cociné pasta.</span></p>
+
+  <table class="b-pas">
+    <thead><tr><th style="width:14%"></th><th>Ejemplo</th><th>Fórmula</th></tr></thead>
+    <tbody>
+      <tr><td class="k">+</td><td>She <b>cooked</b>. · She <b>went</b>.</td><td>verbo-ed o irregular</td></tr>
+      <tr><td class="k">−</td><td>She <b>didn't cook</b>. · She <b>didn't go</b>.</td><td>didn't + verbo base</td></tr>
+      <tr><td class="k">?</td><td><b>Did</b> you <b>cook</b>? — Yes, I did.</td><td>Did + sujeto + verbo base?</td></tr>
+    </tbody>
+  </table>
+
+  <div class="dos">
+    <div>
+      <h3>✍️ Regulares: -ed</h3>
+      <table class="b-pas">
+        <thead><tr><th>Termina en…</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>casi todos: <b>-ed</b></td><td>cook → cooked</td></tr>
+          <tr><td>-e: solo <b>-d</b></td><td>bake → baked</td></tr>
+          <tr><td>cons. + y: <b>-ied</b></td><td>study → studied</td></tr>
+          <tr><td>sílaba corta: dobla</td><td>stop → stopped</td></tr>
+        </tbody>
+      </table>
+      <p class="chico" style="margin:2px 0">🔊 La -ed suena <b>/t/</b> (cooked «kukt»), <b>/d/</b> (played) o <b>/ɪd/</b> solo tras t o d (added, wanted).</p>
+    </div>
+    <div>
+      <h3>❌ Errores comunes</h3>
+      <table class="errores">
+        <thead><tr><th>❌ Así no</th><th>✅ Así sí</th></tr></thead>
+        <tbody>
+          <tr><td>Did you cooked?</td><td>Did you cook?</td></tr>
+          <tr><td>She didn't went.</td><td>She didn't go.</td></tr>
+          <tr><td>I studyed.</td><td>I studied.</td></tr>
+          <tr><td>Yesterday I cook.</td><td>Yesterday I cooked.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>⭐ 24 verbos irregulares (cópialos y repasa 6 al día)</h3>
+  <div class="dos irr">
+    <table class="b-pas">
+      <thead><tr><th>Base</th><th>Pasado</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td>be</td><td class="v-pas">was / were</td><td class="es">ser / estar</td></tr>
+        <tr><td>have</td><td class="v-pas">had</td><td class="es">tener</td></tr>
+        <tr><td>do</td><td class="v-pas">did</td><td class="es">hacer</td></tr>
+        <tr><td>go</td><td class="v-pas">went</td><td class="es">ir</td></tr>
+        <tr><td>make</td><td class="v-pas">made</td><td class="es">hacer, preparar</td></tr>
+        <tr><td>eat</td><td class="v-pas">ate</td><td class="es">comer</td></tr>
+        <tr><td>see</td><td class="v-pas">saw</td><td class="es">ver</td></tr>
+        <tr><td>come</td><td class="v-pas">came</td><td class="es">venir</td></tr>
+        <tr><td>get</td><td class="v-pas">got</td><td class="es">conseguir</td></tr>
+        <tr><td>take</td><td class="v-pas">took</td><td class="es">tomar, llevar</td></tr>
+        <tr><td>give</td><td class="v-pas">gave</td><td class="es">dar</td></tr>
+        <tr><td>say</td><td class="v-pas">said</td><td class="es">decir</td></tr>
+      </tbody>
+    </table>
+    <table class="b-pas">
+      <thead><tr><th>Base</th><th>Pasado</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td>know</td><td class="v-pas">knew</td><td class="es">saber, conocer</td></tr>
+        <tr><td>think</td><td class="v-pas">thought</td><td class="es">pensar</td></tr>
+        <tr><td>buy</td><td class="v-pas">bought</td><td class="es">comprar</td></tr>
+        <tr><td>drink</td><td class="v-pas">drank</td><td class="es">beber, tomar</td></tr>
+        <tr><td>write</td><td class="v-pas">wrote</td><td class="es">escribir</td></tr>
+        <tr><td>read</td><td class="v-pas">read <span class="chico">(«red»)</span></td><td class="es">leer</td></tr>
+        <tr><td>run</td><td class="v-pas">ran</td><td class="es">correr</td></tr>
+        <tr><td>sleep</td><td class="v-pas">slept</td><td class="es">dormir</td></tr>
+        <tr><td>find</td><td class="v-pas">found</td><td class="es">encontrar</td></tr>
+        <tr><td>tell</td><td class="v-pas">told</td><td class="es">decir, contar</td></tr>
+        <tr><td>speak</td><td class="v-pas">spoke</td><td class="es">hablar</td></tr>
+        <tr><td>sit</td><td class="v-pas">sat</td><td class="es">sentarse</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ia">
+    <div class="tit">🤖 Practica con IA · verbos irregulares</div>
+    <span class="prompt">Quiz me on irregular verbs: say the base form, I write the past. One at a time, 10 verbs.</span>
+    <span class="prompt">Quiz me on the past simple with did and didn't. 10 questions, one at a time. Correct me and explain in Spanish.</span>
+    <p class="chico">✅ <b>Verifica:</b> <b>did / didn't + verbo base</b> y compara con la tabla de irregulares.</p>
+  </div>
+</section>
+
+<!-- ============================ 6. FUTURO (pág. 7) ============================ -->
+<section class="pagina c-fut">
+  <h2 class="seccion"><span class="num">6</span> <span class="emo">🚀</span> <span>Futuro: <i>will</i> y <i>going to</i></span> <small>► decisiones, promesas y planes</small></h2>
+  <p><b>will + verbo base</b>, igual para todas las personas. <b>Tomorrow I will cook tacos.</b> <span class="es">Mañana cocinaré tacos.</span></p>
+
+  <table class="b-fut">
+    <thead><tr><th style="width:14%"></th><th>will</th><th>going to</th></tr></thead>
+    <tbody>
+      <tr><td class="k">+</td><td>She <b>will cook</b>. (she'll)</td><td>She <b>is going to cook</b>.</td></tr>
+      <tr><td class="k">−</td><td>She <b>won't cook</b>.</td><td>She <b>isn't going to cook</b>.</td></tr>
+      <tr><td class="k">?</td><td><b>Will</b> you cook? — Yes, I will.</td><td><b>Are</b> you <b>going to</b> cook? — Yes, I am.</td></tr>
+      <tr><td class="k">Úsalo para</td><td>decidir en el momento, prometer, predecir</td><td>planes que <b>ya</b> decidiste</td></tr>
+    </tbody>
+  </table>
+
+  <div class="dos">
+    <div class="regla"><b class="r">💡 will = decides ahora</b><br>
+      <b>I'm hungry. I'll make a sandwich.</b><br>
+      <b>I will call you tonight.</b> <span class="es">(promesa)</span><br>
+      <b>It will rain tomorrow.</b> <span class="es">(predicción)</span></div>
+    <div class="regla"><b class="r">📅 going to = ya lo planeaste</b><br>
+      <span class="formula">am / is / are + going to + verbo</span><br>
+      <b>I'm going to visit my mom on Sunday.</b><br>
+      <b>We are going to cook tacos.</b></div>
+  </div>
+
+  <div class="dos">
+    <div>
+      <h3>🗓️ Palabras del futuro</h3>
+      <p class="chico" style="margin:2px 0"><b>tomorrow</b> <span class="es">mañana</span> · <b>tonight</b> <span class="es">hoy en la noche</span> · <b>next week / Sunday</b> <span class="es">la próxima semana / el próximo domingo</span> · <b>in two days</b> <span class="es">en dos días</span> · <b>soon</b> <span class="es">pronto</span></p>
+    </div>
+    <div>
+      <h3>❌ Errores comunes</h3>
+      <table class="errores">
+        <thead><tr><th>❌ Así no</th><th>✅ Así sí</th></tr></thead>
+        <tbody>
+          <tr><td>I will to cook.</td><td>I will cook.</td></tr>
+          <tr><td>She will cooks.</td><td>She will cook.</td></tr>
+          <tr><td>I don't will go.</td><td>I won't go.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ia">
+    <div class="tit">🤖 Practica con IA · will y going to</div>
+    <span class="prompt">Ask me 5 questions about my plans for next weekend. I will answer with "going to". Correct my answers.</span>
+    <span class="prompt">Quiz me on will and won't with 10 questions, one at a time. Correct me and explain in Spanish.</span>
+    <p class="chico">✅ <b>Verifica:</b> <b>will + verbo base</b>, igual para todas las personas.</p>
+  </div>
+</section>
+
+<!-- ============================ 7. GRAN CUADRO + HISTORIA (pág. 8) ============================ -->
+<section class="pagina c-gris">
+  <h2 class="seccion"><span class="num">7</span> <span class="emo">📊</span> El gran cuadro de los 3 tiempos <small>ayer → hoy → mañana</small></h2>
+  <table>
+    <thead><tr><th style="width:12%">Verbo</th><th style="width:6%"></th><th>◄ Pasado</th><th>● Presente</th><th>Futuro ►</th></tr></thead>
+    <tbody>
+      <tr><td class="k" rowspan="3">cook<br><span class="es">cocinar</span><br><span class="chico">regular</span></td><td class="k">+</td><td class="v-pas">I cooked.</td><td class="v-pres">I cook. / She cooks.</td><td class="v-fut">I will cook.</td></tr>
+      <tr><td class="k">−</td><td>I didn't cook.</td><td>I don't cook. / She doesn't cook.</td><td>I won't cook.</td></tr>
+      <tr><td class="k">?</td><td>Did you cook?</td><td>Do you cook? / Does she cook?</td><td>Will you cook?</td></tr>
+      <tr><td class="k" rowspan="3">go<br><span class="es">ir</span><br><span class="chico">irregular</span></td><td class="k">+</td><td class="v-pas">We went.</td><td class="v-pres">We go. / She goes.</td><td class="v-fut">We will go.</td></tr>
+      <tr><td class="k">−</td><td>We didn't go.</td><td>We don't go. / She doesn't go.</td><td>We won't go.</td></tr>
+      <tr><td class="k">?</td><td>Did they go?</td><td>Do they go? / Does she go?</td><td>Will they go?</td></tr>
+      <tr><td class="k" rowspan="3">be<br><span class="es">ser / estar</span><br><span class="chico">sin do / did</span></td><td class="k">+</td><td class="v-pas">I was. / We were.</td><td class="v-pres">I am. / She is. / We are.</td><td class="v-fut">I will be.</td></tr>
+      <tr><td class="k">−</td><td>I wasn't. / We weren't.</td><td>I'm not. / She isn't. / We aren't.</td><td>I won't be.</td></tr>
+      <tr><td class="k">?</td><td>Was she…? / Were you…?</td><td>Is she…? / Are you…?</td><td>Will you be…?</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="seccion c-gris" style="margin-top:12px"><span class="num">7</span> <span class="emo">🥞</span> Mini historia en 3 tiempos <small>Mrs. García's hot cakes</small></h2>
+  <div class="dos historia">
+    <div>
+      <p><b class="sello c-pres">● HOY</b> Mrs. García <span class="v-be">is</span> a teacher. She <span class="v-pres">cooks</span> every Sunday. She usually <span class="v-pres">makes</span> hot cakes.</p>
+      <p><b class="sello c-pas">◄ AYER</b> Last Sunday she <span class="v-pas">made</span> hot cakes. She <span class="v-pas">mixed</span> the flour and the milk. She <span class="v-pas">didn't have</span> butter, so she <span class="v-pas">used</span> oil. They <span class="v-pas">were</span> delicious!</p>
+      <p><b class="sello c-fut">MAÑANA ►</b> Next Sunday she <span class="v-fut">will make</span> them again. Her son <span class="v-fut">will help</span> her.</p>
+    </div>
+    <div class="es">
+      <p><b>Hoy.</b> La señora García es maestra. Cocina todos los domingos. Normalmente hace hot cakes.</p>
+      <p><b>Ayer.</b> El domingo pasado hizo hot cakes. Mezcló la harina y la leche. No tenía mantequilla, así que usó aceite. ¡Estaban deliciosos!</p>
+      <p><b>Mañana.</b> El próximo domingo los va a hacer otra vez. Su hijo la va a ayudar.</p>
+    </div>
+  </div>
+  <h3>❓ Preguntas en los 3 tiempos</h3>
+  <div class="regla"><span class="formula">(What / Where / When / Who) + llave + sujeto + verbo base?</span><br>
+    <b>Where do you live?</b> · <b>What does she eat?</b> · <b>What did you eat?</b> · <b>When will you go?</b> · con <i>to be</i>: <b>Where are you?</b><br>
+    Negativo y pregunta con <b>will</b>: <b>I won't go.</b> · <b>Will you go?</b> — Yes, I will. / No, I won't.</div>
+  <div class="ia">
+    <div class="tit">🤖 Practica con IA · preguntas (do, does, did, will)</div>
+    <span class="prompt">Ask me 10 easy questions with where, what, when and who, one at a time. Then give me 5 answers and I will write the questions. Correct me in Spanish.</span>
+    <p class="chico">✅ <b>Verifica:</b> la llave (do, does, did, will, am, is, are) va <b>antes</b> del sujeto.</p>
+  </div>
+  <p class="nota chico">✏️ <b>Reto:</b> copia la historia, subraya los verbos con 3 colores y escribe la de <b>tu</b> receta en los 3 tiempos (3 oraciones por tiempo).</p>
+</section>
+
+<!-- ============================ 8. IA SIN TRAMPA (pág. 9) ============================ -->
+<section class="pagina c-gris">
+  <h2 class="seccion"><span class="num">8</span> <span class="emo">🤖</span> Estudiar con IA sin hacer trampa <small>tu entrenador, no tu tarea</small></h2>
+  <p><b>La IA es tu tutora, no la que hace tu tarea.</b> Te puede preguntar, revisar y explicar cuantas veces quieras. Úsala para <b>practicar lo que más fallas</b>: quien aprende eres tú.</p>
+
+  <table>
+    <thead><tr><th style="width:24%">Regla</th><th>Cómo</th></tr></thead>
+    <tbody>
+      <tr><td class="k">✅ 1. Que te pregunte, no que te resuelva</td><td>Usa «one question at a time». <b>Tú contestas primero</b> y luego pide que te corrija. No le pidas las respuestas de esta guía ni de los exámenes.</td></tr>
+      <tr><td class="k">🙋 2. Di tu nivel</td><td>Empieza con «I am a beginner» o «Use easy English» y pide «explain in Spanish».</td></tr>
+      <tr><td class="k">🔎 3. Verifica siempre</td><td>La IA se equivoca (<i>AI can make mistakes</i>). Compara con esta guía o con el diccionario, o pregúntale al profe.</td></tr>
+      <tr><td class="k">🔒 4. Cuida tus datos</td><td>Nunca escribas contraseñas, tu CURP, dirección, teléfono, fotos ni datos de otras personas. Usa nombres inventados.</td></tr>
+      <tr><td class="k">🎙️ 5. Dictado para pronunciar</td><td>Pon el <b>dictado por voz</b> en inglés y lee tu frase. Si sale igual, te entendió; si no, repítela más despacio.</td></tr>
+      <tr><td class="k">⏱️ 6. 10 minutos al día</td><td>Un tema, un prompt y anota en tu libreta 3 errores que te corrigió. Mejor poquito diario.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="dos">
+    <div class="regla c-pres"><b class="r">✅ Así sí</b><br><i>Quiz me on am / is / are, one question at a time.</i><br><i>Correct my sentences: She don't like… / I am agree…</i></div>
+    <div class="regla" style="--c:var(--mal)"><b class="r">❌ Así no</b><br><i>Do exercises 1–44 for me.</i><br><i>My name is (nombre completo) and I live in (dirección)…</i></div>
+  </div>
+
+  <h3>🧰 Tu fórmula para cualquier tema</h3>
+  <p><span class="prompt" style="display:inline-block;font-family:Consolas,monospace;font-weight:700;border:1px dashed #3d4452;border-radius:6px;padding:3px 8px;background:#fff">I am a beginner (A1). Quiz me on [tema], one question at a time. Wait for my answer. Explain my mistakes in Spanish.</span></p>
+  <p class="chico">Cambia <b>[tema]</b> por: <i>am / is / are</i> · <i>do and does</i> · <i>present simple with he, she, it</i> · <i>days of the week</i> · <i>personal pronouns</i> · <i>irregular verbs</i> · <i>will and going to</i>. Los recuadros 🤖 de cada sección traen más ideas.</p>
+  <div class="ia">
+    <div class="tit">🤖 Dos temas más para reforzar: el alfabeto y los verbos comunes</div>
+    <span class="prompt">Spell 10 easy English words letter by letter, one at a time. I will guess the word. Tell me if I am right.</span>
+    <span class="prompt">Give me 10 common verbs (go, want, study, eat…). Ask me the meaning in Spanish, one at a time. Correct me.</span>
+  </div>
+
+  <h3>🌐 Recursos oficiales (Cambridge, con ejemplos)</h3>
+  <ul class="links chico">
+    <li><b>Be:</b> <a href="https://dictionary.cambridge.org/es/gramatica/gramatica-britanica/be">dictionary.cambridge.org/es/gramatica/gramatica-britanica/be</a></li>
+    <li><b>Present simple:</b> <a href="https://dictionary.cambridge.org/es/gramatica/gramatica-britanica/present-simple-i-work">dictionary.cambridge.org/es/gramatica/gramatica-britanica/present-simple-i-work</a></li>
+    <li><b>Past simple:</b> <a href="https://dictionary.cambridge.org/es/gramatica/gramatica-britanica/past-simple-i-worked">dictionary.cambridge.org/es/gramatica/gramatica-britanica/past-simple-i-worked</a></li>
+    <li><b>Irregular verbs:</b> <a href="https://dictionary.cambridge.org/es/gramatica/gramatica-britanica/irregular-verbs">dictionary.cambridge.org/es/gramatica/gramatica-britanica/irregular-verbs</a></li>
+    <li><b>Will:</b> <a href="https://dictionary.cambridge.org/es/gramatica/gramatica-britanica/will">dictionary.cambridge.org/es/gramatica/gramatica-britanica/will</a> · <b>Going to:</b> <a href="https://dictionary.cambridge.org/es/gramatica/gramatica-britanica/going-to">…/going-to</a></li>
+    <li><b>Diccionario con pronunciación:</b> <a href="https://dictionary.cambridge.org/es/diccionario/ingles-espanol/">dictionary.cambridge.org/es/diccionario/ingles-espanol</a></li>
+  </ul>
+</section>
+
+<!-- ============================ 9. PRÁCTICA (págs. 10–12) ============================ -->
+<!-- 44 ejercicios numerados de corrido (1–44): A to be 9, B presente 10, C pasado 10, D futuro 6, E mezcla 9. Respuestas en la pág. 14. -->
+<section class="pagina ej c-be">
+  <h2 class="seccion"><span class="num">9</span> <span class="emo">✏️</span> <span>Práctica A · <i>to be</i> y posesivos</span> <small>ejercicios 1–11</small></h2>
+  <p class="chico">Contesta aquí o en tu libreta, sin ver las respuestas (pág. 14).</p>
+  <div class="bloque">
+    <h3>A1. Completa con am, is o are</h3>
+    <ol start="1" class="dos-col">
+      <li>I <span class="raya"></span> a student.</li>
+      <li>My mom <span class="raya"></span> a nurse.</li>
+      <li>Ana and Luis <span class="raya"></span> from Oaxaca.</li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>A2. Escribe en negativo</h3>
+    <ol start="4" class="dos-col">
+      <li>She is tired. → <span class="raya larga" style="min-width:190px"></span></li>
+      <li>We are at home. → <span class="raya larga" style="min-width:170px"></span></li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>A3. Haz la pregunta y contesta corto</h3>
+    <ol start="6">
+      <li>you / a teacher? (Sí) → <span class="raya larga"></span> <span class="raya media"></span></li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>A4. Completa: there is / there are · was / were</h3>
+    <ol start="7">
+      <li><span class="raya media"></span> two parks in my neighborhood.</li>
+      <li>Yesterday I <span class="raya"></span> at home, and my kids <span class="raya"></span> at school.</li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>A5. Corrige el error</h3>
+    <ol start="9">
+      <li><i>I have 30 years.</i> → <span class="raya larga"></span></li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>A6. Posesivos y this / these</h3>
+    <ol start="10" class="dos-col">
+      <li>Ana is my sister. <span class="raya"></span> car is red. <span class="chico es">(his / her)</span></li>
+      <li>Encierra: <b>(This / These)</b> apples are delicious.</li>
+    </ol>
+  </div>
+
+  <h2 class="seccion c-pres" style="margin-top:12px"><span class="num">9</span> <span class="emo">🔁</span> <span>Práctica B · Presente simple</span> <small>ejercicios 12–21</small></h2>
+  <div class="bloque">
+    <h3>B1. Escribe la forma con he / she / it</h3>
+    <ol start="12" class="dos-col">
+      <li>watch → <span class="raya"></span></li>
+      <li>study → <span class="raya"></span></li>
+      <li>go → <span class="raya"></span></li>
+      <li>have → <span class="raya"></span></li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>B2. Completa con el verbo en presente</h3>
+    <ol start="16" class="dos-col">
+      <li>Luis <span class="raya"></span> (work) in a store.</li>
+      <li>My kids <span class="raya"></span> (eat) at 7.</li>
+      <li>She <span class="raya media"></span> (not like) onion.</li>
+      <li><span class="raya"></span> your sister live in Puebla?</li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>B3. Ordena la oración (sujeto + verbo + complemento)</h3>
+    <ol start="20">
+      <li>every day / cooks / she / rice → <span class="raya larga"></span></li>
+      <li>coffee / always / I / drink / in the morning → <span class="raya larga"></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pagina ej c-pas">
+  <h2 class="seccion"><span class="num">9</span> <span class="emo">⏪</span> <span>Práctica C · Pasado simple</span> <small>ejercicios 22–29</small></h2>
+  <div class="bloque">
+    <h3>C1. Escribe el pasado</h3>
+    <ol start="22" class="dos-col">
+      <li>cook → <span class="raya"></span></li>
+      <li>study → <span class="raya"></span></li>
+      <li>go → <span class="raya"></span></li>
+      <li>eat → <span class="raya"></span></li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>C2. Completa en pasado</h3>
+    <ol start="26">
+      <li>I <span class="raya"></span> (have) eggs for breakfast yesterday.</li>
+      <li>She <span class="raya media"></span> (not cook) last night.</li>
+      <li>Haz la pregunta: you / buy / milk / yesterday → <span class="raya larga"></span></li>
+      <li>Completa con <i>last</i> o <i>ago</i>: I visited my mom two days <span class="raya"></span>.</li>
+    </ol>
+  </div>
+
+  <h2 class="seccion c-fut" style="margin-top:12px"><span class="num">9</span> <span class="emo">🚀</span> <span>Práctica D · Futuro</span> <small>ejercicios 30–35</small></h2>
+  <div class="bloque">
+    <h3>D1. Completa con will, won't o going to</h3>
+    <ol start="30">
+      <li>I <span class="raya media"></span> (call) you tonight. <span class="chico es">(promesa)</span></li>
+      <li>She <span class="raya media"></span> (not work) tomorrow. <span class="chico es">(will)</span></li>
+      <li><span class="raya"></span> you help me, please?</li>
+      <li>I <span class="raya media"></span> (visit) my mom on Sunday. <span class="chico es">(ya lo planeé: going to)</span></li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>D2. Ordena y corrige</h3>
+    <ol start="34">
+      <li>Ordena: will / next / visit / we / Puebla / year → <span class="raya larga"></span></li>
+      <li>Corrige: <i>I will to cook tomorrow.</i> → <span class="raya larga"></span></li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3 style="color:var(--pas)">✍️ Escribe sobre ti (sin calificación): 3 oraciones de ayer y 3 de tus planes</h3>
+    <p class="chico es" style="margin:0"><i>Yesterday I went to work… · Next Sunday I'm going to visit my mom…</i></p>
+    <div class="renglon"></div><div class="renglon"></div><div class="renglon"></div><div class="renglon"></div><div class="renglon"></div><div class="renglon"></div>
+  </div>
+</section>
+
+<section class="pagina ej c-gris">
+  <h2 class="seccion"><span class="num">9</span> <span class="emo">🔀</span> <span>Práctica E · Mezcla de tiempos</span> <small>ejercicios 36–44</small></h2>
+  <div class="bloque">
+    <h3>E1. Pasa la oración a pasado y a futuro</h3>
+    <ol start="36">
+      <li>I eat tacos.<br><i>Yesterday</i> <span class="raya larga"></span> &nbsp; <i>Tomorrow</i> <span class="raya larga"></span></li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>E2. Mira la palabra de tiempo y encierra la opción correcta</h3>
+    <ol start="37" class="dos-col">
+      <li><b>Yesterday</b> I ___ pasta.<br>a) cook &nbsp; b) cooked &nbsp; c) will cook</li>
+      <li><b>Every Sunday</b> we ___ to the market.<br>a) go &nbsp; b) went &nbsp; c) will go</li>
+      <li><b>Next week</b> Luis ___ 30.<br>a) is &nbsp; b) was &nbsp; c) will be</li>
+      <li><b>On Mondays</b> she ___ English.<br>a) study &nbsp; b) studies &nbsp; c) studied</li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>E3. Corrige el error</h3>
+    <ol start="41">
+      <li>Did she went to work? → <span class="raya larga"></span></li>
+      <li>He don't like milk. → <span class="raya larga"></span></li>
+      <li>I am agree with you. → <span class="raya larga"></span></li>
+    </ol>
+  </div>
+  <div class="bloque">
+    <h3>E4. Completa la receta en pasado</h3>
+    <ol start="44">
+      <li>Last Sunday I <span class="raya"></span> (make) hot cakes and they <span class="raya"></span> (be) delicious!</li>
+    </ol>
+  </div>
+  <div class="caja c-gris" style="margin-top:12px">
+    <div class="tit">📏 Califícate (44 ejercicios)</div>
+    <p class="chico">Cada ejercicio vale 1 punto (en el 6, 8, 36 y 44 tiene que estar todo bien). <b>40–44</b> ¡Excelente! · <b>31–39</b> Muy bien, repasa lo que fallaste · <b>menos de 31</b> vuelve a la sección que más fallaste y practícala con su recuadro 🤖.</p>
+    <table class="t-centro" style="margin:6px 0 0">
+      <thead><tr><th>A · to be (11)</th><th>B · presente (10)</th><th>C · pasado (8)</th><th>D · futuro (6)</th><th>E · mezcla (9)</th><th>Total (44)</th></tr></thead>
+      <tbody><tr><td style="height:28px"></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+  </div>
+  <div class="ia">
+    <div class="tit">🤖 Después de calificarte</div>
+    <span class="prompt">I am a beginner (A1). I made mistakes with [tema]. Give me 5 new exercises like these, one at a time, and correct me.</span>
+  </div>
+</section>
+
+<!-- ============================ 10. LIBRETA (pág. 13) ============================ -->
+<section class="pagina c-gris">
+  <h2 class="seccion"><span class="num">10</span> <span class="emo">📓</span> Para tu libreta <small>qué copiar y en qué orden</small></h2>
+  <p>Título y fecha arriba. Usa 3 colores: <b class="v-pres">verde</b> presente, <b class="v-pas">naranja</b> pasado, <b class="v-fut">azul</b> futuro. Una tabla por recuadro; deja un renglón entre cada una.</p>
+  <table class="copiar">
+    <thead><tr><th style="width:5%">✔</th><th style="width:5%">#</th><th style="width:38%">Copia</th><th style="width:9%">Pág.</th><th>Cómo</th></tr></thead>
+    <tbody>
+      <tr><td>☐</td><td>1</td><td><b>Las 3 llaves</b> y la regla de oro</td><td>2</td><td>La tabla +, −, ? con <i>cook</i>.</td></tr>
+      <tr><td>☐</td><td>2</td><td><b>Días de la semana</b> y palabras de tiempo</td><td>2</td><td>Con mayúscula y con <i>on</i>.</td></tr>
+      <tr><td>☐</td><td>3</td><td><b>Tabla de to be</b> (am, is, are)</td><td>3</td><td>Pronombre, contracción, negativo y pregunta.</td></tr>
+      <tr><td>☐</td><td>4</td><td><b>To be en 3 tiempos, posesivos y this / that</b></td><td>4</td><td>Las 3 tablas; la de posesivos completa.</td></tr>
+      <tr><td>☐</td><td>5</td><td><b>Presente: tabla y regla de la -s</b></td><td>5</td><td>Con un ejemplo tuyo por regla.</td></tr>
+      <tr><td>☐</td><td>6</td><td><b>Pasado: -ed y los 24 irregulares</b></td><td>6</td><td>Base, pasado y significado.</td></tr>
+      <tr><td>☐</td><td>7</td><td><b>will y going to</b></td><td>7</td><td>La tabla y un ejemplo tuyo de cada uno.</td></tr>
+      <tr><td>☐</td><td>8</td><td><b>El gran cuadro</b></td><td>8</td><td>Solo el verbo <i>go</i> (o uno que elijas).</td></tr>
+      <tr><td>☐</td><td>9</td><td><b>Los errores comunes</b></td><td>3, 5–7</td><td>❌ tachado y ✅ al lado.</td></tr>
+      <tr><td>☐</td><td>10</td><td><b>5 reglas de la IA</b> y tu fórmula</td><td>9</td><td>Para tenerla a la mano.</td></tr>
+      <tr><td>☐</td><td>11</td><td><b>Escribe sobre ti</b> (5 + 5 + 5)</td><td>11</td><td>5 oraciones con <i>to be</i> (preséntate), 5 de ayer y 5 de tus planes.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>🗓️ Plan de 5 días</h3>
+  <table>
+    <thead><tr><th style="width:12%">Día</th><th style="width:44%">Lee y copia</th><th>Practica</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1</td><td>Págs. 2–4 (copia 1–4)</td><td>Práctica A (1–11) + 🤖 to be y posesivos</td></tr>
+      <tr><td class="k">2</td><td>Pág. 5 (copia 5)</td><td>Práctica B (12–21) + 🤖 he / she / it</td></tr>
+      <tr><td class="k">3</td><td>Pág. 6 (copia 6)</td><td>Práctica C (22–29) + 🤖 irregulares</td></tr>
+      <tr><td class="k">4</td><td>Págs. 7–9 (copia 7, 8 y 10)</td><td>Práctica D (30–35)</td></tr>
+      <tr><td class="k">5</td><td>Copia 9 y 11</td><td>Práctica E (36–44), califícate y autoevalúate</td></tr>
+    </tbody>
+  </table>
+
+  <h3>✅ Autoevaluación: ¿ya puedo…?</h3>
+  <div class="dos">
+    <ul class="check">
+      <li>Decir am, is o are con cada pronombre.</li>
+      <li>Hacer negativos y preguntas con to be (sin do).</li>
+      <li>Usar my, your, his, her y this / these.</li>
+      <li>Poner la -s con he, she, it (y doesn't / does).</li>
+      <li>Decir los días de la semana con <i>on</i>.</li>
+    </ul>
+    <ul class="check">
+      <li>Ordenar: sujeto + verbo + complemento.</li>
+      <li>Escribir el pasado con -ed y los irregulares.</li>
+      <li>Usar did / didn't con el verbo base.</li>
+      <li>Hablar de mis planes con will y going to.</li>
+      <li>Practicar con IA sin dar mis datos.</li>
+    </ul>
+  </div>
+  <p class="nota chico">🎯 Si marcaste menos de 8, repasa esa sección con su recuadro 🤖 antes del examen y lleva tus dudas al Meet del domingo.</p>
+  <p class="es chico" style="margin-top:4px">Los nombres de los ejemplos (Ana, Luis, Mrs. García) son inventados.</p>
+</section>
+
+<!-- ============================ 11. RESPUESTAS (pág. 14) ============================ -->
+<section class="pagina c-gris respuestas">
+  <h2 class="seccion"><span class="num">11</span> <span class="emo">🔑</span> <span>Respuestas de la práctica</span> <small>revisa después de contestar</small></h2>
+  <p class="chico">Si tu respuesta dice lo mismo con o sin contracción (<i>isn't / is not</i>), también cuenta.</p>
+  <div class="resp">
+    <div class="grupo c-be"><div class="tit">A · To be y posesivos (1–11)</div><ol start="1">
+      <li>am</li><li>is</li><li>are</li>
+      <li>She isn't tired. (She's not / She is not tired.)</li>
+      <li>We aren't at home. (We're not / We are not…)</li>
+      <li>Are you a teacher? Yes, I am.</li>
+      <li>There are</li>
+      <li>was / were</li>
+      <li>I am 30 (years old). (I'm 30.)</li>
+      <li>Her</li><li>These</li>
+    </ol></div>
+    <div class="grupo c-pres"><div class="tit">B · Presente simple (12–21)</div><ol start="12">
+      <li>watches</li><li>studies</li><li>goes</li><li>has</li>
+      <li>works</li><li>eat (my kids = they, sin -s)</li>
+      <li>doesn't like</li><li>Does</li>
+      <li>She cooks rice every day.</li>
+      <li>I always drink coffee in the morning.</li>
+    </ol></div>
+    <div class="grupo c-pas"><div class="tit">C · Pasado simple (22–29)</div><ol start="22">
+      <li>cooked</li><li>studied</li><li>went</li><li>ate</li>
+      <li>had</li><li>didn't cook</li>
+      <li>Did you buy milk yesterday?</li>
+      <li>ago</li>
+    </ol></div>
+    <div class="grupo c-fut"><div class="tit">D · Futuro (30–35)</div><ol start="30">
+      <li>will call ('ll call)</li><li>won't work</li><li>Will</li>
+      <li>am going to visit ('m going to visit)</li>
+      <li>We will visit Puebla next year. (Next year we will visit Puebla.)</li>
+      <li>I will cook tomorrow.</li>
+    </ol></div>
+    <div class="grupo c-gris"><div class="tit">E · Mezcla de tiempos (36–44)</div><ol start="36">
+      <li>Yesterday I ate tacos. · Tomorrow I will eat tacos.</li>
+      <li>b) cooked</li><li>a) go</li><li>c) will be</li><li>b) studies</li>
+      <li>Did she go to work?</li><li>He doesn't like milk.</li><li>I agree with you.</li>
+      <li>made / were</li>
+    </ol></div>
+  </div>
+  <div class="ia" style="margin-top:10px">
+    <div class="tit">🤖 ¿Fallaste alguna?</div>
+    <p class="chico">Busca su sección, vuelve a leer la regla y usa el recuadro 🤖 de esa página. Recuerda: tú contestas primero y verificas con la guía.</p>
+  </div>
+</section>
+
+</body>
+</html>

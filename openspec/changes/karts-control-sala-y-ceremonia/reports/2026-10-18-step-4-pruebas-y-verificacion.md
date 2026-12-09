@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/karts_ceremonia_test.ts` (primero en rojo: sin `juegos/karts-ceremonia.js` no compila; luego 7 PASS)
+- `npx -y deno test -A server/juegos/karts_ceremonia_test.ts` (primero en rojo: sin `juegos/karts-ceremonia.js` no compila; luego 7 PASS)
 - `npx -y deno test -A server/` y `npx -y deno lint server/`
 - `cd tests/calidad && npm run calidad`
 - `KARTS_SOLO=ceremonia bash tests/e2e/correr.sh … karts` (iteración)

@@ -4,10 +4,10 @@ Referencia: imagen del profe (arena octagonal, 4 robots, control con joystick + 
 
 - Canal en vivo `juegos/en-vivo.js` (sprint 27A): `EnVivo.conectar`, `transporteMarco`/`puente` para el iframe,
   `EnVivo.interpolador`, y los dobles `EnVivo.simulado` (E2E) y `EnVivo.redSimulada` (Deno).
-- Modelo de Fútbol Estelar en línea (sprint 27B, `juegos/futbol-red.js`, `server/futbol_linea.ts`): anfitrión
+- Modelo de Fútbol Estelar en línea (sprint 27B, `juegos/futbol-red.js`, `server/juegos/futbol_linea.ts`): anfitrión
   autoritativo, foto cuantizada, entrada con `seq`, predicción y reconciliación, IA al desconectarse, resultado que
   reportan todos y el servidor valida.
-- Mesas con bots (`server/salas.ts` y `juegos/mesas.js`, iguales por `server/mesas_test.ts`) y la sala de espera por
+- Mesas con bots (`server/juegos/salas.ts` y `juegos/mesas.js`, iguales por `server/juegos/mesas_test.ts`) y la sala de espera por
   equipos del Futbolito 2v2 (sprint 20a: `equiposFutbolito`, «Cambiar de equipo»).
 - Entrada táctil de Karts (`KartsEntrada`: *touch events* no pasivos por dedo, joystick flotante) y el mando común.
 
@@ -22,7 +22,7 @@ Referencia: imagen del profe (arena octagonal, 4 robots, control con joystick + 
 - Nombre «⚽ Futbolito Arena», id `futbolito-arena`, categoría `arcade`, `CATALOGO` con `max: 1000`.
 - `juegos/arena-motor.js` (`window.ArenaMotor`, sin DOM): arenas, física, reglas, IA, reparto de equipos, validación
   del resultado y puntos. Lo cargan el juego, la página de Juegos (reparto en la sala de espera) y el servidor
-  (`server/arena.ts` lo importa, como `server/carreras.ts` importa `juegos/arcade.js`): una sola fuente.
+  (`server/juegos/arena.ts` lo importa, como `server/juegos/carreras.ts` importa `juegos/arcade.js`): una sola fuente.
 - `juegos/arena-red.js` (`window.ArenaRed`, sin DOM): foto, entrada, anfitrión e invitado.
 - `juegos/futbolito-arena.html`: vista, controles, menús y modos. Sin avance guardado (`SIN_AVANCE`); las preferencias
   (control, dificultad, goles, robot) en `localStorage` con try/catch.
@@ -114,7 +114,7 @@ Referencia: imagen del profe (arena octagonal, 4 robots, control con joystick + 
 | Karts (medido en `juegos-en-vivo`) | 8 | 80 + latidos | ≈ 70 |
 
 El 3 vs 3 queda por debajo de los 8 karts que ya se midieron contra el Supabase real sin pérdida, y la foto de 6 robots
-cabe holgada en el sobre de 2048 B. Medido en `server/arena_red_test.ts` (red simulada de `EnVivo` con 80 ms): 72.3
+cabe holgada en el sobre de 2048 B. Medido en `server/juegos/arena_red_test.ts` (red simulada de `EnVivo` con 80 ms): 72.3
 envíos por sala/s en 3 vs 3 y foto < 560 B (244 B al final del partido); 2 vs 2: fotos 14.9/s y entradas 14.3/s. Costo de código: solo una formación más y un
 formato de mesa. **Decisión: sí hay 3 vs 3**, solo en la arena grande y con entrada a 12 Hz.
 

@@ -2,7 +2,7 @@
 
 Los juegos de Arcade (`juegos/plataformas.html`, `juegos/karts.html`) son páginas con canvas a paso fijo de 1/60 s
 embebidas en `juegos.html` por un iframe del mismo origen; hablan con la plataforma solo por `postMessage`
-(`listo` → `inicio`, `puntos` → `puntos-ok`, `meta` en sala). Las salas (`server/salas.ts`) guardan un archivo JSON
+(`listo` → `inicio`, `puntos` → `puntos-ok`, `meta` en sala). Las salas (`server/juegos/salas.ts`) guardan un archivo JSON
 por jugador en el repo privado (GitHub o Postgres según el entorno) y, si hay Supabase Realtime, publican el estado
 tras cada escritura; si no, la página consulta cada 2.5 s. Los juegos por turnos (¡Una!, póker, Brisca, Conquián,
 ajedrez) mandan `jugada { n, … }`; el servidor solo valida la forma y que nadie más tenga el paso `n`
@@ -144,7 +144,7 @@ ahora. Los toques directos (arrastrar, tocar, resortera) siguen aparte.
   jugadas del servidor: si cambió, el iframe se resincroniza.
 - [Futbolito por tiros se siente distinto al individual] → misma mesa, misma física y mismos jugadores; se explica
   en «Cómo se juega».
-- [Varios agentes tocan `juegos.html`, `server/salas.ts`, `server/juegos.ts`, `juegos/mesas.js`] → cambios chicos y
+- [Varios agentes tocan `juegos.html`, `server/juegos/salas.ts`, `server/juegos/juegos.ts`, `juegos/mesas.js`] → cambios chicos y
   localizados con el comentario `// futbolito-billar`; los juegos viven en archivos propios.
 
 ## Migration Plan

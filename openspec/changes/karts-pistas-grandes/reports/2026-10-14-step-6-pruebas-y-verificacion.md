@@ -21,7 +21,7 @@
 - E2E dirigidas: `juegos` 31/31, `categorias` 49/49, `partidas` 15/15, `karts` 223/223, `karts-vivo` 38/38.
 - Suite completa: ver «Suite completa» abajo.
 
-### Pistas (Deno, `server/karts_pistas_test.ts`)
+### Pistas (Deno, `server/juegos/karts_pistas_test.ts`)
 | Pista | Largo (veces) | Radio mín. (antes) | Caja | Vueltas | Referencia | Mínimo / límite de sala |
 |---|---|---|---|---|---|---|
 | Pradera | 11 968 (3.00×) | 125 (118) | 10.4 M px | 2 | 1:59.6 | 29.9 s / 300 s |

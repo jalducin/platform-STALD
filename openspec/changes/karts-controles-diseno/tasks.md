@@ -33,7 +33,7 @@
 
 ## 5. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 5.1 `tests/e2e/e2e-karts.js`: joystick con toques reales (CDP) que gira el carro; multitáctil joystick +
+- [x] 5.1 `tests/e2e/juegos/e2e-karts.js`: joystick con toques reales (CDP) que gira el carro; multitáctil joystick +
   DERRAPE → turbo morado; botones ◀ con toque real; sensor con eventos `deviceorientation`; permiso negado y sin
   lecturas → joystick; preferencia guardada tras recargar; minimapa con 8 corredores y con fantasmas en sala;
   minimapa sin cruzarse con los mandos y mandos dentro de la pantalla a 390×844 vertical/horizontal y a 360×640;

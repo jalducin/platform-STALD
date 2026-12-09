@@ -1,5 +1,5 @@
 // Netcode de «⚽ Fútbol Estelar 2010» en línea 1 vs 1 (openspec: futbol-en-linea, design.md §2–§5). Sin DOM: lo
-// usan juegos/futbol.html y las pruebas de Deno (server/futbol_red_test.ts).
+// usan juegos/futbol.html y las pruebas de Deno (server/juegos/futbol_red_test.ts).
 //   - El anfitrión simula con FutbolMotor a 60 Hz y manda una foto cuantizada (`fe:foto`) a 15 Hz.
 //   - El invitado manda su entrada (`fe:entrada`) a 30 Hz, interpola a los demás con 100 ms de retraso y predice
 //     solo a su jugador controlado (reconciliación con la foto).

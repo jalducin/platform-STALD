@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Mesas de las partidas con bots que ceden su lugar
-Cada juego de sala SHALL declarar su mesa en una sola tabla (`MESAS` en `server/salas.ts`, igual a
+Cada juego de sala SHALL declarar su mesa en una sola tabla (`MESAS` en `server/juegos/salas.ts`, igual a
 `juegos/mesas.js`) con estos campos:
 - `max`: cupo de personas. Al llenarse, el servidor SHALL responder `sala_llena`.
 - `asientos` (opcional): lugares de la mesa. Si la sala lleva bots, los lugares libres SHALL completarse con bots, y

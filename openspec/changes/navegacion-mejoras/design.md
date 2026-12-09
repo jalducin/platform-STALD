@@ -2,8 +2,8 @@
 
 Secundaria, Inglés y la ruta del profe viven en `ingles.html` (`?modo=secundaria`, `?modo=profe`). Las reglas puras de
 Secundaria están en `comun/secundaria-datos.js` (`SecundariaDatos`, probadas en Deno) y el dibujo en
-`ingles/secundaria-inicio.js` y `ingles/secundaria.js`. La barra inferior y «☰ Más» de Inglés salen del catálogo
-`SECCIONES` de `ingles/comun.js` y de `pintarNav()` en `ingles/app.js`.
+`clases/secundaria/secundaria-inicio.js` y `clases/secundaria/secundaria.js`. La barra inferior y «☰ Más» de Inglés salen del catálogo
+`SECCIONES` de `clases/ingles/comun.js` y de `pintarNav()` en `clases/ingles/app.js`.
 
 ## Decisiones
 

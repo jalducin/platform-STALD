@@ -60,9 +60,9 @@ El profe pidió llevar Inglés al mismo nivel de diseño. Este cambio es el Spri
 
 ## Impact
 
-- Archivos nuevos: `estilos/stald.css`, `ingles/ingles.css`, `ingles/*.js` y `server/resumen.ts`.
+- Archivos nuevos: `estilos/stald.css`, `clases/ingles/ingles.css`, `ingles/*.js` y `server/clases/resumen.ts`.
 - Archivos que cambian:
-  - `ingles.html` (queda como shell; el código pasa a `ingles/comun.js`, `alumno.js`, `admin.js`, `tablero.js`,
+  - `ingles.html` (queda como shell; el código pasa a `clases/ingles/comun.js`, `alumno.js`, `admin.js`, `tablero.js`,
     `reproductor.js`, `presentacion.js`, `profe.js` y `app.js`);
   - servidor:
     - `GET /ingles/resumen?grupo=` (solo admin): indicadores y mapa de calor, calculados sobre el almacén (con

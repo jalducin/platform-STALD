@@ -37,7 +37,7 @@ con casco) y no hay forma de elegir.
   tu carrera (eso ya era así), por lo que no hay nada que mandar en la sala; queda anotado en `design.md`.
 - **Accesibilidad y rendimiento:** respeta `prefers-reduced-motion` (sin partículas ni vaivén), 60 fps con CPU ×4
   (medido), legible desde 320 px en vertical y horizontal.
-- **Pruebas:** se amplían `tests/e2e/e2e-plataformas.js` y `tests/e2e/e2e-karts.js` (selector con los 4, elección
+- **Pruebas:** se amplían `tests/e2e/juegos/e2e-plataformas.js` y `tests/e2e/juegos/e2e-karts.js` (selector con los 4, elección
   recordada tras recargar, avance viejo con Xalli, cada personaje dibujado y un nivel y una carrera terminados con
   cada uno, con capturas de cerca).
 - **Documentación:** `docs/frontend-standards.md`.
@@ -62,7 +62,7 @@ progreso.
   Supabase, el repo de datos ni Notion.
 - **Datos personales:** ninguno. La preferencia `arcade_personaje` (id del personaje) vive solo en el navegador.
   Matriz de acceso: sin cambios (no hay datos nuevos en el servidor).
-- **Pruebas:** `tests/e2e/e2e-plataformas.js` y `tests/e2e/e2e-karts.js` (ampliadas); siguen corriendo `mando`,
+- **Pruebas:** `tests/e2e/juegos/e2e-plataformas.js` y `tests/e2e/juegos/e2e-karts.js` (ampliadas); siguen corriendo `mando`,
   `dragon-run` y `juegos`.
 - **Acciones externas:** ninguna. Pendiente para el usuario tras el merge: que el profe revise los personajes en un
   celular real.

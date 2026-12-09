@@ -29,14 +29,14 @@
   - También deja margen bajo el tope de 10 palabras por ronda que ya tiene el servidor.
   - Con 3 serían 10 casillas, justo en el tope, y la ronda se siente pesada.
 - **`opciones.extra` como texto `"a,b"`, no como arreglo.**
-  - `sala.opciones` es `Record<string, string>` en el servidor, y otros agentes trabajan en `server/salas.ts`, así
+  - `sala.opciones` es `Record<string, string>` en el servidor, y otros agentes trabajan en `server/juegos/salas.ts`, así
     que no se cambia el tipo.
   - El servidor acepta un arreglo o un texto y lo guarda normalizado.
   - Al copiar `opciones`, la revancha lo hereda sin código nuevo.
 - **La lista vive en tres lugares, con una prueba que exige que sean iguales.** Son `EXTRAS_BASTA` en
-  `server/salas.ts`, `Basta.CONOCIDAS` en `juegos/basta.js` y `extras[].id` en `basta.json`.
+  `server/juegos/salas.ts`, `Basta.CONOCIDAS` en `juegos/basta.js` y `extras[].id` en `basta.json`.
   - El servidor de producción no carga `juegos/`, el mismo caso que `mesas-con-bots`.
-  - `server/basta_una_test.ts` compara las tres.
+  - `server/juegos/basta_una_test.ts` compara las tres.
 - **Bots y validación: banco pequeño por categoría** (de 34 a 59 respuestas, que cubren casi todas las letras). No se
   dejan vacías.
   - El banco hace de diccionario: lo que está en el banco es «verificada» (100, o 50 si se repite). Lo demás que

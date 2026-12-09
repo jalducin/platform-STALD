@@ -8,7 +8,7 @@ carreras más largas, la diferencia normal entre el 1.º y el 2.º lugar crece y
 
 - **Plazo de 45 s** tras la primera llegada en las salas de Karts (copa en sala y carrera suelta en sala):
   `KartsCopa.PLAZO_MS` = 45 000 en `juegos/karts-copa.js`, el archivo que comparten el servidor
-  (`server/karts_copa.ts`, `server/carreras.ts`) y la página (`#plazo` «⏱️ N s para terminar» y la tabla con la cuenta).
+  (`server/juegos/karts_copa.ts`, `server/juegos/carreras.ts`) y la página (`#plazo` «⏱️ N s para terminar» y la tabla con la cuenta).
   El «no terminé» se sigue mandando 1.5 s antes del cierre.
 - **Coherencia con los límites de 3 vueltas**: el plazo siempre vence antes que el límite de la pista + la gracia
   (cierre de respaldo) y el servidor acepta a un 2.º lugar que llega 45 s después de quien ganó.
@@ -25,6 +25,6 @@ Orden de archivo: este cambio renombra y modifica el requisito que agrega `karts
 
 ## Impact
 
-- `juegos/karts-copa.js`, `juegos/app/arcade.js`, `juegos/karts.html`, `juegos.html`, `server/carreras.ts`,
-  `server/karts_copa.ts`, `server/salas.ts` (comentarios), pruebas `server/*karts*_test.ts`,
-  `tests/e2e/e2e-karts-vivo.js`, `docs/backend-standards.md`, `docs/frontend-standards.md`.
+- `juegos/karts-copa.js`, `juegos/app/arcade.js`, `juegos/karts.html`, `juegos.html`, `server/juegos/carreras.ts`,
+  `server/juegos/karts_copa.ts`, `server/juegos/salas.ts` (comentarios), pruebas `server/*karts*_test.ts`,
+  `tests/e2e/juegos/e2e-karts-vivo.js`, `docs/backend-standards.md`, `docs/frontend-standards.md`.

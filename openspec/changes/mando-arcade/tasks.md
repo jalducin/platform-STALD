@@ -4,7 +4,7 @@
 
 ## 1. Lógica pura del mando (TDD)
 
-- [x] 1.1 Pruebas que fallan en `server/mando_test.ts` (Deno, sin DOM), que carga `juegos/mando.js`:
+- [x] 1.1 Pruebas que fallan en `server/juegos/mando_test.ts` (Deno, sin DOM), que carga `juegos/mando.js`:
   - `normalizarAcciones` (botón suelto, lista, botón desconocido → error);
   - `teclaABoton` con el mapeo por omisión y con cambios por juego (`null` quita);
   - `cruceta` (4 direcciones, diagonales, zona muerta central);
@@ -34,9 +34,9 @@
 
 ## 4. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 4.1 `tests/e2e/e2e-plataformas.js`: los botones táctiles de la verificación a 390 px y en escritorio ahora son
+- [x] 4.1 `tests/e2e/juegos/e2e-plataformas.js`: los botones táctiles de la verificación a 390 px y en escritorio ahora son
   el mando (o `#mandos` con «Botones»).
-- [x] 4.2 E2E nueva `tests/e2e/e2e-mando.js`, registrada en la fase `base` de `tests/e2e/correr.sh`:
+- [x] 4.2 E2E nueva `tests/e2e/juegos/e2e-mando.js`, registrada en la fase `base` de `tests/e2e/correr.sh`:
   - toques reales (CDP, `hasTouch` + `isMobile`): cruceta + A a la vez en Axo (avanza y salta), deslizar A → B,
     A en Dragon Run (salta) y START (pausa);
   - teclado en escritorio (→ + J en Axo; Enter pausa);
@@ -48,7 +48,7 @@
 
 ## 5. Ejecutar pruebas y verificar estado (OBLIGATORIO)
 
-- [x] 5.1 `npx -y deno test -A server/mando_test.ts` y la suite `npx -y deno test -A server/`; `npx -y deno lint`
+- [x] 5.1 `npx -y deno test -A server/juegos/mando_test.ts` y la suite `npx -y deno test -A server/`; `npx -y deno lint`
   del archivo nuevo.
 - [x] 5.2 E2E `mando plataformas dragon-run juegos` con la copia de datos de prueba (la copia temporal se descarta
   al terminar: estado restaurado).

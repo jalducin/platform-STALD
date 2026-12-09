@@ -33,7 +33,7 @@
 
 ## 4. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 4.1 `tests/e2e/e2e-karts.js`: vista 3D (horizonte y sprites), botones ⬅ ➡ con toques reales que giran el carro y
+- [x] 4.1 `tests/e2e/juegos/e2e-karts.js`: vista 3D (horizonte y sprites), botones ⬅ ➡ con toques reales que giran el carro y
   la cámara, multitáctil ⬅ + DERRAPE → morado, ACELERAR (sin él no avanza; con él sí), joystick y preferencias tras
   recargar, teclado (→, A, ↓) con cámara, vuelta completa con el piloto de prueba, tutorial, 320×640, horizontal
   dentro de Juegos a casi toda la altura, sensor que regresa a Botones; se conservan copa, progreso y sala

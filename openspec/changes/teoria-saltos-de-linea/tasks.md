@@ -7,7 +7,7 @@
 - [x] 1.1 Fixture `tests/fixtures/datos/contenido/actividades/diagramas-e2e.json`: bloque de teoría «Código» con
   `texto` multilínea (sangría, línea en blanco, una línea larga y HTML) y `puntos` con `\n`, más un bloque «Una línea»;
   ninguno trae diagrama, así que el orden de los diagramas no cambia
-- [x] 1.2 `tests/e2e/e2e-teoria-diagramas.js`: comprobar a 360 y 1280 px, claro y oscuro, que el `texto` se pinta en
+- [x] 1.2 `tests/e2e/clases/e2e-teoria-diagramas.js`: comprobar a 360 y 1280 px, claro y oscuro, que el `texto` se pinta en
   varios renglones, que `print` queda a la derecha de `def` (sangría), que el HTML sale literal, que los `puntos` se
   parten en renglones, que un `texto` de una línea queda en un renglón y que no hay scroll horizontal. Corrida antes
   de implementar: falla (`white-space: normal`, scroll de 540 px a 360 px)
@@ -16,11 +16,11 @@
 
 ## 2. Implementación
 
-- [x] 2.1 `ingles/comun.js`: clase `teoria-texto` en el `texto` de `renderTeoria`
-- [x] 2.2 `ingles/ingles.css`: `.topic .teoria-texto` y `.teo-list li` con `white-space: pre-wrap` y
+- [x] 2.1 `clases/ingles/comun.js`: clase `teoria-texto` en el `texto` de `renderTeoria`
+- [x] 2.2 `clases/ingles/ingles.css`: `.topic .teoria-texto` y `.teo-list li` con `white-space: pre-wrap` y
   `overflow-wrap: anywhere`
-- [x] 2.3 `ingles/presentacion.js` / `ingles/presentacion.css`: `.s-lead.teoria-texto` y `.s-points li` igual
-- [x] 2.4 `ingles/ingles.css`: `.sec-enlaces .btn` con `white-space: normal; max-width: 100%` (título largo en renglones)
+- [x] 2.3 `clases/ingles/presentacion.js` / `clases/ingles/presentacion.css`: `.s-lead.teoria-texto` y `.s-points li` igual
+- [x] 2.4 `clases/ingles/ingles.css`: `.sec-enlaces .btn` con `white-space: normal; max-width: 100%` (título largo en renglones)
 - [x] 2.5 Subir `?v=` en `ingles.html`: `ingles.css` 15, `comun.js` 10, `presentacion.css` 3, `presentacion.js` 6
 
 ## 3. Pruebas y verificación de estado (OBLIGATORIO)

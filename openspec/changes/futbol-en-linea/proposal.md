@@ -9,7 +9,7 @@ broadcast de Supabase Realtime en el topic secreto de la sala).
 ## What Changes
 
 - **Sala «⚽ Fútbol Estelar 2010» 1 vs 1 sin bots** en «Crear partida»: mesa `futbol` de 2 personas, sin bots, en
-  `server/salas.ts` y `juegos/mesas.js` (iguales, lo comprueba `server/mesas_test.ts`).
+  `server/juegos/salas.ts` y `juegos/mesas.js` (iguales, lo comprueba `server/juegos/mesas_test.ts`).
 - **Táctica en la sala de espera**: cada quien elige formación y deslizadores (línea, amplitud, mentalidad y presión);
   se guardan en su asiento con `POST /juegos/sala/<código>/unirse { tactica }` antes del partido.
 - **Netcode** (`juegos/futbol-red.js`, sin DOM y probado en Deno):
@@ -41,9 +41,9 @@ _Ninguna._
 ## Impact
 
 - Superficies: `juegos.html` (Partidas), `juegos/futbol.html`, `juegos/futbol-red.js` (nuevo), `juegos/mesas.js`,
-  `juegos/app/salas.js`, `juegos/app/arcade.js`, `juegos/app/arranque.js`; servidor Deno (`server/salas.ts`,
-  `server/futbol_linea.ts` nuevo). Supabase Realtime solo a través de `juegos/en-vivo.js` (sprint 27A).
-- Archivos compartidos con 27A (`server/salas.ts`, `juegos/mesas.js`, `juegos/app/salas.js`, `juegos/app/arcade.js`):
+  `juegos/app/salas.js`, `juegos/app/arcade.js`, `juegos/app/arranque.js`; servidor Deno (`server/juegos/salas.ts`,
+  `server/juegos/futbol_linea.ts` nuevo). Supabase Realtime solo a través de `juegos/en-vivo.js` (sprint 27A).
+- Archivos compartidos con 27A (`server/juegos/salas.ts`, `juegos/mesas.js`, `juegos/app/salas.js`, `juegos/app/arcade.js`):
   cambios pequeños marcados `// futbol-en-linea`.
 - Sin datos personales en el canal (solo ids de asiento y números del partido); no se escribe en tablas `stald_`.
 - Acciones externas: ninguna. Este cambio **no** toca la configuración de Supabase; depende de que `juegos/en-vivo.js`

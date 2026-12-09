@@ -27,10 +27,10 @@ Las llaves se leyeron con `supabase projects api-keys` solo hacia variables del 
 
 ## Resultados de pruebas
 
-- Unitarias (Deno): 581 pasaron, 0 fallaron, 6 omitidas (las de siempre). Nuevas: `server/en_vivo_test.ts` (20:
+- Unitarias (Deno): 581 pasaron, 0 fallaron, 6 omitidas (las de siempre). Nuevas: `server/juegos/en_vivo_test.ts` (20:
   orden, repetidos, ritmo sin deriva, latencia con pérdida, presencia, adiós, reconexión 1-2-4-8 s, respaldo a 5 s,
   datos inválidos, 8 personas a 10 Hz, interpolación/extrapolación/ángulos y el contrato `conectar`/`simulado`),
-  `server/karts_vivo_test.ts` (8 entran, la 9.ª `sala_llena`, tiempo validado con el reloj) y `server/mesas_test.ts`.
+  `server/juegos/karts_vivo_test.ts` (8 entran, la 9.ª `sala_llena`, tiempo validado con el reloj) y `server/juegos/mesas_test.ts`.
   Antes de implementar fallaban (módulo inexistente; mesa sin `karts`).
 - Tipos y lint de `server/`: sin problemas.
 - E2E dirigidas: `juegos` 31, `categorias` 49, `partidas` 15, `karts` 158, `futbol` 52, `mando` 64, `emocion` 45 y
@@ -101,7 +101,7 @@ estáticos locales, sala de Karts «Lago Helado» con Marisol y Angel:
 ## Pistas nuevas en salas
 
 Por pedido del coordinador, las 4 pistas mesoamericanas también se ofrecen en sala (`sala: true` en
-`juegos/karts-pistas.js` y `MAPAS_SALA` en `server/carreras.ts`); `server/karts_pistas_test.ts` comprueba que la
+`juegos/karts-pistas.js` y `MAPAS_SALA` en `server/juegos/carreras.ts`); `server/juegos/karts_pistas_test.ts` comprueba que la
 página y el servidor coinciden y que el azar también las elige; el spec de `karts-pistas-mesoamericanas` se ajustó.
 
 ## Resultado

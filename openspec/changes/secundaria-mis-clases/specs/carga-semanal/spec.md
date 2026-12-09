@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Validar una semana de Secundaria
-El validador SHALL aceptar la bandera `--secundaria` (`server/validar_semana.ts <dir-datos> <lunes> --secundaria`)
+El validador SHALL aceptar la bandera `--secundaria` (`server/clases/validar_semana.ts <dir-datos> <lunes> --secundaria`)
 para revisar `contenido/secundaria/semanas/<lunes>.json` y sus elementos en `contenido/secundaria/`. En ese modo SHALL
 no exigir un patrón de tipos por día, SHALL exigir `disponibleDesde` dentro de `<lunes>…fechaLimite` y SHALL permitir
 que un examen abra antes de su día. En todos los ámbitos, `materia` SHALL ser opcional; si viene y no es un texto de 1

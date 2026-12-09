@@ -12,37 +12,37 @@
   try { var t = localStorage.getItem('stald_tema'); if (t === 'oscuro') document.documentElement.dataset.theme = 'dark'; else if (t === 'claro') document.documentElement.dataset.theme = 'light'; } catch (e) { /* sin almacenamiento */ }
 </script>
 <link rel="stylesheet" href="estilos/stald.css?v=2">
-<link rel="stylesheet" href="ingles/ingles.css?v=15">
+<link rel="stylesheet" href="clases/ingles/ingles.css?v=15">
 <link rel="stylesheet" href="estilos/materias.css?v=1"> <!-- colores por materia (openspec: secundaria-dashboard) -->
 <link rel="stylesheet" href="estilos/ui.css?v=1"> <!-- tokens y componentes RPG compartidos (openspec: juegos-diseno-rpg) -->
-<link rel="stylesheet" href="ingles/secundaria.css?v=16"> <!-- tablero de Secundaria (openspec: secundaria-dashboard, rpg-fase2-misiones) -->
-<link rel="stylesheet" href="ingles/rpg-ingles.css?v=2"> <!-- tablero RPG, ranking y diseño RPG de la vista de alumnos y alumnas (openspec: rpg-fase2-ingles, ingles-alumno-diseno-rpg) -->
-<link rel="stylesheet" href="ingles/panel-profe.css?v=3"> <!-- panel del profe con diseño RPG (openspec: ingles-diseno-profe) -->
-<link rel="stylesheet" href="ingles/profe-horario.css?v=2"> <!-- horario y materias de la ruta del profe (openspec: profe-horario-materias) -->
-<link rel="stylesheet" href="ingles/presentacion.css?v=3"> <!-- modo presentación del Meet con diseño RPG y sin cortes (openspec: presentacion-cabe) -->
+<link rel="stylesheet" href="clases/secundaria/secundaria.css?v=16"> <!-- tablero de Secundaria (openspec: secundaria-dashboard, rpg-fase2-misiones) -->
+<link rel="stylesheet" href="clases/ingles/rpg-ingles.css?v=2"> <!-- tablero RPG, ranking y diseño RPG de la vista de alumnos y alumnas (openspec: rpg-fase2-ingles, ingles-alumno-diseno-rpg) -->
+<link rel="stylesheet" href="clases/ingles/panel-profe.css?v=3"> <!-- panel del profe con diseño RPG (openspec: ingles-diseno-profe) -->
+<link rel="stylesheet" href="clases/ingles/profe-horario.css?v=2"> <!-- horario y materias de la ruta del profe (openspec: profe-horario-materias) -->
+<link rel="stylesheet" href="clases/ingles/presentacion.css?v=3"> <!-- modo presentación del Meet con diseño RPG y sin cortes (openspec: presentacion-cabe) -->
 <!-- Scripts clásicos en orden (comparten el ámbito global); defer: corren cuando el DOM ya existe. -->
 <script defer src="comun/auth.js?v=9"></script> <!-- sesión (openspec: plataforma-login) -->
-<script defer src="ingles/comun.js?v=10"></script>
-<script defer src="ingles/material.js?v=2"></script> <!-- material de estudio (openspec: ingles-material-estudio) -->
-<script defer src="ingles/reproductor.js?v=8"></script>
-<script defer src="ingles/presentacion.js?v=6"></script>
-<script defer src="ingles/admin.js?v=5"></script>
-<script defer src="ingles/tablero.js?v=9"></script>
-<script defer src="ingles/alumno.js?v=5"></script>
+<script defer src="clases/ingles/comun.js?v=10"></script>
+<script defer src="clases/ingles/material.js?v=2"></script> <!-- material de estudio (openspec: ingles-material-estudio) -->
+<script defer src="clases/ingles/reproductor.js?v=8"></script>
+<script defer src="clases/ingles/presentacion.js?v=6"></script>
+<script defer src="clases/ingles/admin.js?v=5"></script>
+<script defer src="clases/ingles/tablero.js?v=9"></script>
+<script defer src="clases/ingles/alumno.js?v=5"></script>
 <script defer src="comun/profe-horario-datos.js?v=3"></script> <!-- materia, estado, semana y progreso de la ruta del profe (openspec: profe-horario-materias) -->
-<script defer src="ingles/profe.js?v=7"></script>
-<script defer src="ingles/profe-rpg.js?v=2"></script> <!-- ruta del profe con la experiencia RPG (openspec: ingles-diseno-profe) -->
-<script defer src="ingles/profe-horario.js?v=2"></script> <!-- «🗓️ Mi horario» y «🧭 Por materia» del profe (openspec: profe-horario-materias) -->
+<script defer src="clases/ingles/profe.js?v=7"></script>
+<script defer src="clases/ingles/profe-rpg.js?v=2"></script> <!-- ruta del profe con la experiencia RPG (openspec: ingles-diseno-profe) -->
+<script defer src="clases/ingles/profe-horario.js?v=2"></script> <!-- «🗓️ Mi horario» y «🧭 Por materia» del profe (openspec: profe-horario-materias) -->
 <script defer src="comun/gamificacion.js?v=11"></script> <!-- XP, nivel, insignias y mundos (openspec: gamificacion-nucleo) -->
 <script defer src="comun/secundaria-datos.js?v=3"></script> <!-- reglas del tablero de Secundaria (openspec: secundaria-dashboard) -->
-<script defer src="ingles/secundaria.js?v=15"></script>
-<script defer src="ingles/secundaria-clase.js?v=14"></script> <!-- clase por pasos de Secundaria y de Inglés (openspec: secundaria-sin-notion, ingles-alumno-diseno-rpg) -->
-<script defer src="ingles/secundaria-inicio.js?v=15"></script> <!-- tablero de Secundaria (openspec: secundaria-dashboard) -->
-<script defer src="ingles/secundaria-misiones.js?v=4"></script> <!-- misiones, mapa, árbol y bandeja (openspec: rpg-fase2-misiones) -->
+<script defer src="clases/secundaria/secundaria.js?v=15"></script>
+<script defer src="clases/secundaria/secundaria-clase.js?v=14"></script> <!-- clase por pasos de Secundaria y de Inglés (openspec: secundaria-sin-notion, ingles-alumno-diseno-rpg) -->
+<script defer src="clases/secundaria/secundaria-inicio.js?v=15"></script> <!-- tablero de Secundaria (openspec: secundaria-dashboard) -->
+<script defer src="clases/secundaria/secundaria-misiones.js?v=4"></script> <!-- misiones, mapa, árbol y bandeja (openspec: rpg-fase2-misiones) -->
 <script defer src="comun/revision-datos.js?v=1"></script> <!-- calificación final y resumen de la revisión del profe (openspec: revision-profe) -->
-<script defer src="ingles/secundaria-revision.js?v=3"></script> <!-- pestaña «📋 Revisión» del profe (openspec: revision-profe) -->
-<script defer src="ingles/rpg-ingles.js?v=5"></script> <!-- tablero RPG, ranking de mi grupo, moderación de nicks y misiones de Inglés (openspec: rpg-fase2-ingles, rpg-ingles-hero-card) -->
-<script defer src="ingles/app.js?v=12"></script>
+<script defer src="clases/secundaria/secundaria-revision.js?v=3"></script> <!-- pestaña «📋 Revisión» del profe (openspec: revision-profe) -->
+<script defer src="clases/ingles/rpg-ingles.js?v=5"></script> <!-- tablero RPG, ranking de mi grupo, moderación de nicks y misiones de Inglés (openspec: rpg-fase2-ingles, rpg-ingles-hero-card) -->
+<script defer src="clases/ingles/app.js?v=12"></script>
 <script defer src="comun/interruptores.js?v=2"></script> <!-- enlace al aviso de privacidad (openspec: rpg-privacidad) -->
 </head>
 <body>

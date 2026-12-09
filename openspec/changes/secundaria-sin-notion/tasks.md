@@ -5,14 +5,14 @@
 
 ## 1. PR 1 (hotfix) — Identidad sin Notion (servidor)
 
-- [x] 1.1 Pruebas que fallan (`server/secundaria_sin_notion_test.ts`): registro con `secundaria: true` (también de baja
+- [x] 1.1 Pruebas que fallan (`server/clases/secundaria_sin_notion_test.ts`): registro con `secundaria: true` (también de baja
   de Inglés), `slugSecundaria`, clases exclusivas dan acceso, con registro no se consulta Notion, caída a Notion con
   aviso, Notion falla o sin token → `[]` sin lanzar, contenido ilegible → sigue con la marca
-- [x] 1.2 `server/secundaria_registro.ts`: `filasDeRegistro`, `slugsExclusivos`, `filasSecundaria` (caída temporal),
+- [x] 1.2 `server/clases/secundaria_registro.ts`: `filasDeRegistro`, `slugsExclusivos`, `filasSecundaria` (caída temporal),
   `identidadSecundaria`, `alumnasSecundaria`, `slugSecundariaDe`
 - [x] 1.3 `server/main.ts`: `filasSecundaria()` (registro + exclusivos visibles + caída con aviso ≤ 1 cada 10 min) en
   `/perfil`, `/secundaria/actividades`, `/juegos/…`, `/juegos/registro` y `esDeClase`; `/data` queda como historial
-- [x] 1.4 Pruebas de `main` sin Notion (`server/secundaria_sin_notion_main_test.ts`): `/perfil` 200 con
+- [x] 1.4 Pruebas de `main` sin Notion (`server/clases/secundaria_sin_notion_main_test.ts`): `/perfil` 200 con
   `accesos.secundaria`, `/secundaria/actividades` 200 para Sofy (de baja de Inglés) y 403 para otra persona, admin con
   `alumnas` y `?alumna=`, Juegos `a-sofy`
 
@@ -22,16 +22,16 @@
   (404 por id); correo sin Secundaria 403; admin con `alumnas` sin correos; `?alumna=` con su vista; slug desconocido
   404; POST con `?alumna` no escribe a su nombre; `armarPerfil` con filas del registro; marca solo admin, reversible,
   guarda `slugSecundaria` de Notion si difiere; `GET /ingles/alumnos` con `secundaria`
-- [x] 2.2 `Identidad.slug?` y `handleActividades` con `quien.slug ?? slugAlumno(alumno)` (`server/actividades.ts`)
+- [x] 2.2 `Identidad.slug?` y `handleActividades` con `quien.slug ?? slugAlumno(alumno)` (`server/clases/actividades.ts`)
 - [x] 2.3 `handleSecundaria`: identidad, `alumnas` y `?alumna=<slug>` de solo lectura
-- [x] 2.4 `handleSecundariaAlumno` (`server/alumnos.ts`) en `POST /ingles/grupos/secundaria`
+- [x] 2.4 `handleSecundariaAlumno` (`server/clases/alumnos.ts`) en `POST /ingles/grupos/secundaria`
 
 ## 2b. Hotfix 2 — Slug canónico desde el contenido
 
 - [x] 2b.1 Pruebas que fallan: `slugsExclusivos` da `alias → primero del arreglo`; Sofy (slug `sofy`) entra como
   `sofia`, también con la marca; `slugSecundaria` manda; sin alias, el de su nombre; en `main` ve su resultado
   anterior guardado bajo `sofia` y el admin la lista como `sofia`
-- [x] 2b.2 `filasDeRegistro` y `slugsExclusivos` (`server/secundaria_registro.ts`) con el slug canónico y la
+- [x] 2b.2 `filasDeRegistro` y `slugsExclusivos` (`server/clases/secundaria_registro.ts`) con el slug canónico y la
   salvaguarda (mismas 3 letras, no el slug propio de otra entrada); prueba `["sofia","ana"]` y prueba de que el intento
   nuevo queda junto al anterior; skill `clases-secundaria`: el canónico va primero (espejos sincronizados)
 - [x] 2b.3 Suite completa, revisor rápido, PR, merge y verificación en producción (solo lectura)
@@ -45,7 +45,7 @@
 
 - [x] 4.1 `e2e-portal`: Secundaria abre «📚 Mis clases» (no el tablero de Notion)
 - [x] 4.2 `e2e-login`: Secundaria manda el token a `/secundaria/actividades` y no pide `/data`
-- [x] 4.3 `server/secundaria_test.ts`, perfil, Juegos, registro y baja siguen pasando con la firma nueva
+- [x] 4.3 `server/clases/secundaria_test.ts`, perfil, Juegos, registro y baja siguen pasando con la firma nueva
 - [ ] 4.4 PR 2: E2E nueva `e2e-secundaria-sin-notion` (perfil con horario, botones, vista del profe con la marca
   «🏫 Secundaria», 360 px claro/oscuro) registrada en `tests/e2e/correr.sh`
 
@@ -77,8 +77,8 @@
 
 ## 8. PR 2 — Experiencia (después del hotfix)
 
-- [ ] 8.1 Registro del admin (`ingles/admin.js`): «🏫 Secundaria: sí/no» por persona (también en «De baja de Inglés»)
-- [ ] 8.2 Vista del profe (`ingles/secundaria.js`): «👀 Como la ve…», «🗓️ Su horario», «📊 Resultados» y selector
+- [ ] 8.1 Registro del admin (`clases/ingles/admin.js`): «🏫 Secundaria: sí/no» por persona (también en «De baja de Inglés»)
+- [ ] 8.2 Vista del profe (`clases/secundaria/secundaria.js`): «👀 Como la ve…», «🗓️ Su horario», «📊 Resultados» y selector
 - [ ] 8.3 Secundaria: encabezado «Hola, …» con fecha y lo de hoy, tarjetas con estado (pendiente / hecha con
   calificación / vence mañana), acción principal grande, progreso de la semana, vacío amable
 - [ ] 8.4 Portal (`index.html`): «🗓️ Mi horario» en el perfil de quien tiene Secundaria con «Hoy te toca: …» y botón
@@ -89,12 +89,12 @@
 Rama `feature/secundaria-clase-interactiva`. El dashboard, «Mis materias» y el horario en el perfil van en el PR del
 otro agente.
 
-- [x] 8b.1 `ingles/secundaria-clase.js` (archivo nuevo, para no chocar con el PR del dashboard): vista de la clase en modo Secundaria con indicador de pasos (Teoría, Video,
+- [x] 8b.1 `clases/secundaria/secundaria-clase.js` (archivo nuevo, para no chocar con el PR del dashboard): vista de la clase en modo Secundaria con indicador de pasos (Teoría, Video,
   Ejercicios, Libreta; `aria-current="step"` con IntersectionObserver), videos de YouTube incrustados
   (`youtube-nocookie`, `loading="lazy"`, enlace de respaldo), libreta con «✅ Ya la hice» (localStorage con try/catch)
-- [x] 8b.2 `ingles/reproductor.js`: en modo Secundaria, `openItem` usa la vista por pasos y `showResult` agrega la
+- [x] 8b.2 `clases/ingles/reproductor.js`: en modo Secundaria, `openItem` usa la vista por pasos y `showResult` agrega la
   libreta y «Siguiente clase»; Inglés igual
-- [x] 8b.3 `ingles/ingles.css` (`?v=` nuevo): pasos, video 16:9, libreta y acciones ≥ 44 px, foco visible, claro/oscuro,
+- [x] 8b.3 `clases/ingles/ingles.css` (`?v=` nuevo): pasos, video 16:9, libreta y acciones ≥ 44 px, foco visible, claro/oscuro,
   360 px
 - [x] 8b.4 E2E `e2e-secundaria-clase` (registrada en `tests/e2e/correr.sh`, `--hoy 2026-10-27`): pasos y
   `aria-current`, iframes `youtube-nocookie` lazy, casilla que persiste al recargar, resultado con temas y «Siguiente

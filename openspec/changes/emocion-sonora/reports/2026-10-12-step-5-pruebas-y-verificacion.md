@@ -14,7 +14,7 @@
 
 ## Resultados de pruebas
 - Unitarias (Deno): 521 pasaron, 0 fallaron, 6 omitidas (las de `DATA_DIR`). Nuevas: 11 en
-  `server/emocion_test.ts` (recetas, gol, cuenta regresiva, racha, silencio, sin gesto, sin AudioContext, espera
+  `server/juegos/emocion_test.ts` (recetas, gol, cuenta regresiva, racha, silencio, sin gesto, sin AudioContext, espera
   mínima, ducking, tensión y registro). Lint y check sin errores.
 - E2E nueva `emocion`: 45/45 PASS (muestras WAV, Futbolito, silencio, efectos apagados, sin AudioContext, autoplay
   bloqueado, Golf, Karts, interruptor del hub, quiz, podio con suspenso y revancha).

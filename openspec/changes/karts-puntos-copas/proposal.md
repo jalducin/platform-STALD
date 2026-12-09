@@ -24,7 +24,7 @@ Diagnóstico (sprint 41):
 - **Reglas compartidas** en `juegos/karts-pistas.js` (las usa el juego y el servidor): `PUNTOS_CARRERA`,
   `PUNTOS_COPA_MAX`, `RECORD_MIN_MS`/`RECORD_MAX_MS`, `copaNueva`, `anotarRecord` (solo anota récords que el servidor
   acepta) y `sumarCarreraCopa` (suma de la carrera y cierre de la copa, puros).
-- **Servidor** (`server/progreso.ts`): las copas válidas, el tope de puntos, los corredores de la copa, la última
+- **Servidor** (`server/juegos/progreso.ts`): las copas válidas, el tope de puntos, los corredores de la copa, la última
   carrera, el rango de los récords y la versión salen de `KartsPistas` (sin listas fijas).
 - **Errores visibles**: si el servidor no guarda el avance, el juego lo avisa 4.5 s con el motivo y lo deja escrito en
   los resultados; en la copa en sala, un tiempo rechazado se avisa con su motivo.
@@ -32,5 +32,5 @@ Diagnóstico (sprint 41):
 
 Fuera de alcance: el botón de reversa (otro cambio, `feature/karts-reversa`).
 
-Superficies: `juegos.html` (juegos/app/arcade.js), `juegos/karts.html`, servidor Deno (`server/progreso.ts`). Sin
+Superficies: `juegos.html` (juegos/app/arcade.js), `juegos/karts.html`, servidor Deno (`server/juegos/progreso.ts`). Sin
 cambios en Postgres, Realtime, Auth, repo de datos ni Notion. Sin acciones externas.

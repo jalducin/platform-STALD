@@ -5,13 +5,13 @@
 
 ## 1. Datos y reglas (TDD)
 
-- [x] 1.1 Prueba que falla: `server/karts_curvas_test.ts` (complejidad por pista, cerrado sin encimarse, radio, minimapa,
+- [x] 1.1 Prueba que falla: `server/juegos/karts_curvas_test.ts` (complejidad por pista, cerrado sin encimarse, radio, minimapa,
   largo ±15 %, mecánicas sobre el camino, límites de sala, récords versionados y forma del progreso)
 - [x] 1.2 `juegos/karts-pistas.js`: trazados nuevos de las 4 pistas del Espacio con sus mecánicas reubicadas;
   `trazado: 3`, `VERSION_PISTAS = 3`, `complejidad(M)`
 - [x] 1.3 `juegos/karts-pistas.js`: trazados nuevos de las 4 pistas de Reinos Antiguos (interiores, columnas, adornos y
   mecánicas recalculados)
-- [x] 1.4 `server/progreso.ts`: forma `pistasV: 3` + `recordsV1` + `recordsV2`
+- [x] 1.4 `server/juegos/progreso.ts`: forma `pistasV: 3` + `recordsV1` + `recordsV2`
 
 ## 2. Juego (karts.html)
 
@@ -22,9 +22,9 @@
 
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 3.1 `server/karts_pistas_test.ts`, `server/karts_espacio_test.ts`, `server/karts_reinos_test.ts`,
-  `server/progreso_test.ts` con la versión 3 (sin fijar listas)
-- [x] 3.2 `tests/e2e/e2e-karts.js`: vuelta completa con el piloto de prueba en cada pista rediseñada, bots que
+- [x] 3.1 `server/juegos/karts_pistas_test.ts`, `server/juegos/karts_espacio_test.ts`, `server/juegos/karts_reinos_test.ts`,
+  `server/juegos/progreso_test.ts` con la versión 3 (sin fijar listas)
+- [x] 3.2 `tests/e2e/juegos/e2e-karts.js`: vuelta completa con el piloto de prueba en cada pista rediseñada, bots que
   terminan, fps con CPU ×4 y 8 karts, capturas del minimapa y de la carrera a 390×844; récords del trazado anterior
 
 ## 4. Pruebas y verificación de estado (OBLIGATORIO)

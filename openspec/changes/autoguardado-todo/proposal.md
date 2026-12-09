@@ -41,8 +41,8 @@ auditoría (lectura del código de cada flujo; el «después» se comprueba con 
 
 ## Impact
 
-- Superficies: `ingles.html` (y `secundaria.html`, que la usa), servidor Deno (`server/misiones.ts`,
-  `server/actividades.ts`, `server/retencion_entregas.ts`, `server/main.ts`), Postgres (`stald_docs`, ruta nueva
+- Superficies: `ingles.html` (y `secundaria.html`, que la usa), servidor Deno (`server/clases/misiones.ts`,
+  `server/clases/actividades.ts`, `server/clases/retencion_entregas.ts`, `server/main.ts`), Postgres (`stald_docs`, ruta nueva
   `borradores-misiones/`, sin migración).
 - Contrato HTTP: ruta nueva `PUT /misiones/<id>/borrador`; campo nuevo `borrador` en `GET /misiones`; campo opcional
   `paso` en `PUT …/borrador` y en el `borrador` del GET del intento. Documentado en `docs/backend-standards.md` y

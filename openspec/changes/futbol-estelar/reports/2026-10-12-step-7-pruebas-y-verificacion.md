@@ -5,10 +5,10 @@
 - Agente: Claude (sprint 26)
 
 ## Comandos ejecutados
-- TDD: `npx -y deno test -A server/futbol_motor_test.ts` antes de escribir el motor (falla: el módulo no existía) y
-  después en verde; `server/futbol_liga_test.ts` y `server/futbol_test.ts` escritas antes de `futbol-liga.js` y de la
+- TDD: `npx -y deno test -A server/juegos/futbol_motor_test.ts` antes de escribir el motor (falla: el módulo no existía) y
+  después en verde; `server/juegos/futbol_liga_test.ts` y `server/juegos/futbol_test.ts` escritas antes de `futbol-liga.js` y de la
   validación del avance.
-- `npx -y deno run -A herramientas/generar-futbol.ts` (universo → `juegos/datos/futbol.json`, 71 KB).
+- `npx -y deno run -A herramientas/juegos/generar-futbol.ts` (universo → `juegos/datos/futbol.json`, 71 KB).
 - `npx -y deno test -A server/` · `npx -y deno check server/main.ts` · `npx -y deno lint server/` (lo que corre CI).
 - `cd tests/calidad && npm run calidad` en la rama y en una copia limpia de `origin/main`.
 - `CHROME=… bash tests/e2e/correr.sh --datos <scratchpad/data> --puerto-api 9471 --puerto-web 9481 futbol juegos categorias mando karts billar golf futbolito emocion portal revancha`

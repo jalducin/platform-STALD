@@ -13,7 +13,7 @@
   [KARTS_VIVO_SIN_ITEMS=1] …` (solo los fps de 8 en vivo)
 
 ## Resultados de pruebas
-- Unitarias `server/karts_objetos_test.ts`: 8 pasaron (tablas por modo y lugar, codificar/decodificar, simulación
+- Unitarias `server/juegos/karts_objetos_test.ts`: 8 pasaron (tablas por modo y lugar, codificar/decodificar, simulación
   determinista con el evento recibido 250 ms tarde, cohete, choque del lado de la víctima, rayo por historial,
   repetidos/viejos/1 por segundo, gracia y peor caso 1.76× < límite de cada pista aun manejando 30 % más lento).
 - Suite Deno completa (tras mezclar `origin/main` con la Copa Reinos Antiguos): 715 pasaron, 0 fallaron, 6 omitidas;

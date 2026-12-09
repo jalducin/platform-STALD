@@ -4,16 +4,16 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/futbol_motor_test.ts`: física del balón, posesión y primer toque, pases, determinismo, partidos que
+- [x] 1.1 `server/juegos/futbol_motor_test.ts`: física del balón, posesión y primer toque, pases, determinismo, partidos que
   terminan, reloj y medio tiempo, fuera de lugar, faltas y penal, tanda de penales, cartas, Difícil vence a Fácil
-- [x] 1.2 `server/futbol_liga_test.ts`: universo regenerado igual al JSON e invariantes, calendario de 14 jornadas,
+- [x] 1.2 `server/juegos/futbol_liga_test.ts`: universo regenerado igual al JSON e invariantes, calendario de 14 jornadas,
   tabla, ascensos y descensos, mercado y ojeador deterministas, puntos por partido, semana ISO y rival semanal
-- [x] 1.3 `server/futbol_test.ts`: `CATALOGO.futbol`, `JUEGOS_PROGRESO`, forma exacta del avance (válidos e
+- [x] 1.3 `server/juegos/futbol_test.ts`: `CATALOGO.futbol`, `JUEGOS_PROGRESO`, forma exacta del avance (válidos e
   inválidos) y carrera llena dentro de 4096 B; correrlas y registrar que fallan
 
 ## 2. Universo y reglas sin DOM
 
-- [x] 2.1 `herramientas/generar-futbol.ts` (determinista) y `juegos/datos/futbol.json`
+- [x] 2.1 `herramientas/juegos/generar-futbol.ts` (determinista) y `juegos/datos/futbol.json`
 - [x] 2.2 `juegos/futbol-motor.js`: física, posesión, patadas con potencia, defensa, portero, reanudaciones, faltas,
   fuera de lugar, reloj, penales, cartas e IA por niveles
 - [x] 2.3 `juegos/futbol-liga.js`: calendario, tabla, temporada, ascensos, carrera (mercado, ojeador, cartas,
@@ -21,7 +21,7 @@
 
 ## 3. Servidor
 
-- [x] 3.1 `server/juegos.ts`: `CATALOGO.futbol`; `server/progreso.ts`: `futbol` en `JUEGOS_PROGRESO` y `validarFutbol`
+- [x] 3.1 `server/juegos/juegos.ts`: `CATALOGO.futbol`; `server/juegos/progreso.ts`: `futbol` en `JUEGOS_PROGRESO` y `validarFutbol`
 
 ## 4. Página del juego
 
@@ -39,7 +39,7 @@
 
 ## 6. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
-- [x] 6.1 `tests/e2e/e2e-futbol.js` (nuevo; en `correr.sh`): menú y modos, toques reales (mover + pase + tiro,
+- [x] 6.1 `tests/e2e/juegos/e2e-futbol.js` (nuevo; en `correr.sh`): menú y modos, toques reales (mover + pase + tiro,
   multitáctil), mando clásico y control físico simulado, teclado, dos controles locales simulados, partido rápido que
   termina, gol, carrera guardada y recuperada, torneo de 4, ranking, capturas y fps
 - [x] 6.2 `e2e-juegos.js` (Arcade sin Futbolito y con Fútbol Estelar) y `e2e-futbolito.js` (Futbolito fuera del menú;

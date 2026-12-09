@@ -4,11 +4,11 @@
 
 ## 1. Pruebas primero (TDD)
 
-- [x] 1.1 `server/basta_una_test.ts`:
+- [x] 1.1 `server/juegos/basta_una_test.ts`:
   - validación de `opciones.extra` (arreglo o texto, desconocida, repetida, más de 2) y herencia en la revancha;
   - puntos de la columna extra (única, repetida, no verificada, vacía);
   - las tres listas de categorías iguales.
-- [x] 1.2 `server/basta_una_test.ts`, ¡Una!:
+- [x] 1.2 `server/juegos/basta_una_test.ts`, ¡Una!:
   - robar hasta poder;
   - mazo vacío sin rebarajar;
   - determinismo;
@@ -20,7 +20,7 @@
 - [x] 2.1 `juegos/datos/basta.json`: `extras[]` con las 10 categorías y su banco de respuestas
 - [x] 2.2 `juegos/basta.js`: `norm`, `dic` y `puntuar` (mudados de `juegos.html`), `conExtras`, `extrasDe` y
   `MAX_EXTRAS` = 2
-- [x] 2.3 `server/salas.ts`: `EXTRAS_BASTA`, `MAX_EXTRAS_BASTA` y la validación de `opciones.extra` (400
+- [x] 2.3 `server/juegos/salas.ts`: `EXTRAS_BASTA`, `MAX_EXTRAS_BASTA` y la validación de `opciones.extra` (400
   `extras_invalidas`)
 - [x] 2.4 `juegos.html`:
   - selector al crear la partida (máximo 2, con aviso);
@@ -35,7 +35,7 @@
   `.una-btn.nueva`
 - [x] 3.3 `juegos.html` en sala: `estadoUna` (robo determinista con `ultima.robadas`), aviso y animación una vez por
   paso
-- [x] 3.4 `server/salas.ts`: `robar`/`pasar` sin carta ni color
+- [x] 3.4 `server/juegos/salas.ts`: `robar`/`pasar` sin carta ni color
 
 ## 4. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 

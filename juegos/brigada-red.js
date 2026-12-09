@@ -1,5 +1,5 @@
 // Netcode de «🦎 Brigada Xalli» en vivo, hasta 8 personas (openspec: brigada-xalli, design.md §11). Sin DOM: lo usan
-// juegos/brigada.html y las pruebas de Deno (server/brigada_red_test.ts). Depende de juegos/brigada-motor.js.
+// juegos/brigada.html y las pruebas de Deno (server/juegos/brigada_red_test.ts). Depende de juegos/brigada-motor.js.
 //   - El anfitrión (quien creó la sala) simula a 60 Hz enemigos, proyectiles, jefe y a todos los personajes (su
 //     entrada, la de cada invitado y la IA de los compañeros y de quien se desconecta), y manda una foto (`bx:foto`) a
 //     12 Hz: posiciones en px enteros, a lo más 24 enemigos y 16 proyectiles (los más cercanos a la ventana) y lo lento

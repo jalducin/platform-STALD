@@ -9,20 +9,20 @@
 
 ## 2. Servidor (TDD)
 
-- [x] 2.1 Pruebas que fallan: `server/borrador_misiones_test.ts` y el paso en `server/borrador_test.ts`
+- [x] 2.1 Pruebas que fallan: `server/clases/borrador_misiones_test.ts` y el paso en `server/clases/borrador_test.ts`
 - [x] 2.2 `PUT /misiones/<id>/borrador`, `borrador` en `GET /misiones`, quitar el borrador al entregar y en «Borrar todas
-  sus entregas» (`server/misiones.ts`)
-- [x] 2.3 Retención: `aplicarRetencionBorradores` en `server/retencion_entregas.ts` y en el cron de `server/main.ts`
-- [x] 2.4 `paso` opcional en `PUT …/borrador` y en el `borrador` del GET del intento (`server/actividades.ts`)
+  sus entregas» (`server/clases/misiones.ts`)
+- [x] 2.3 Retención: `aplicarRetencionBorradores` en `server/clases/retencion_entregas.ts` y en el cron de `server/main.ts`
+- [x] 2.4 `paso` opcional en `PUT …/borrador` y en el `borrador` del GET del intento (`server/clases/actividades.ts`)
 
 ## 3. Páginas
 
-- [x] 3.1 Misiones (`ingles/secundaria-misiones.js`): copia local + cuenta con espera de 2.5 s, al salir del cuadro, al
+- [x] 3.1 Misiones (`clases/secundaria/secundaria-misiones.js`): copia local + cuenta con espera de 2.5 s, al salir del cuadro, al
   ocultar la pestaña y al volver la red; gana la cuenta salvo texto local sin subir (que se sube solo); subidas en orden; la entrega espera al borrador en camino; indicador y «Reintentar»
-- [x] 3.2 Reproductor (`ingles/reproductor.js`): paso en el borrador, guardar al cambiar de paso, restaurar el paso,
+- [x] 3.2 Reproductor (`clases/ingles/reproductor.js`): paso en el borrador, guardar al cambiar de paso, restaurar el paso,
   indicador «Guardando… / 💾 Guardado hace N s / Reintentar», aviso 409 de otro navegador, cerrar sesión borra
   también los borradores de misiones
-- [x] 3.3 `ingles/app.js`: reabrir `#ver/<id>` al recargar; `openItem` ignora respuestas tardías; `?v=` en `ingles.html`
+- [x] 3.3 `clases/ingles/app.js`: reabrir `#ver/<id>` al recargar; `openItem` ignora respuestas tardías; `?v=` en `ingles.html`
 
 ## 4. Verificación (OBLIGATORIO)
 

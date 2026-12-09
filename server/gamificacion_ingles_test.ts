@@ -4,10 +4,10 @@
 // deno-lint-ignore-file no-explicit-any
 import { assert, assertEquals } from "jsr:@std/assert@1";
 import "../comun/constancia.js";
-import { CONFIG_POR_DEFECTO, estadoNick, handleGamificacion, handleProfeGamificacion, nickRepetido, rankingVisible, revisarNick, RUTA_CONFIG, rutaPerfil } from "./gamificacion.ts";
+import { CONFIG_POR_DEFECTO, estadoNick, handleGamificacion, handleProfeGamificacion, nickRepetido, rankingVisible, revisarNick, RUTA_CONFIG, rutaPerfil } from "./clases/gamificacion.ts";
 import { invalidarRanking } from "./cache_ranking.ts";
 import { INTERRUPTORES_POR_OMISION, normalizarInterruptores, RUTA_INTERRUPTORES } from "./interruptores.ts";
-import { clearCacheJuegos, handleJuegos } from "./juegos.ts";
+import { clearCacheJuegos, handleJuegos } from "./juegos/juegos.ts";
 import type { Item } from "./motor.ts";
 import { MemoryStore, type Store } from "./store.ts";
 import { storeCon } from "./test_datos.ts";
@@ -169,7 +169,7 @@ Deno.test("perfil: cambiar el nick en Juegos lo regresa a pendiente y deja de ap
   await aparecer(s, "marisol@example.com");
   await aprobar(s, "marisol-perez", "Estrella Azul");
   assertEquals((await llamar(s, "angel@example.com", "GET", "/gamificacion/ranking")).body.lista.length, 1);
-  // Juegos guarda el nick nuevo e invalida la caché (server/juegos.ts → invalidarRanking)
+  // Juegos guarda el nick nuevo e invalida la caché (server/juegos/juegos.ts → invalidarRanking)
   const doc = await s.get<any>("juegos/nicks.json");
   await s.put("juegos/nicks.json", { ...doc!.data, "a-marisol-perez": "Luna Roja" }, doc!.sha);
   invalidarRanking();

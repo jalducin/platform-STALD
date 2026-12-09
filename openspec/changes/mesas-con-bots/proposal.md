@@ -21,6 +21,6 @@ juega 1 bot, y si entra la cuarta, el bot se quita. Hoy eso está escrito a mano
 
 ## Impact
 
-- `server/salas.ts` (`MESAS`, `enMesa`, cupo y mínimo).
+- `server/juegos/salas.ts` (`MESAS`, `enMesa`, cupo y mínimo).
 - `juegos/mesas.js` (nuevo) y `juegos.html` (`participantes`, sala de espera).
-- `server/mesas_test.ts`.
+- `server/juegos/mesas_test.ts`.

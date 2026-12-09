@@ -5,14 +5,14 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/karts_ceremonia_test.ts`: orden de la escena (3.º → 2.º → 1.º), datos tomados del podio sin
+- [x] 1.1 `server/juegos/karts_ceremonia_test.ts`: orden de la escena (3.º → 2.º → 1.º), datos tomados del podio sin
   reordenar, empates (misma medalla), menos de 3 lugares, momentos (`secuencia`, `estadoEn`) e inicio en sala.
-- [x] 1.2 `tests/e2e/e2e-karts-vivo.js` (`KARTS_VIVO_SOLO=ceremonia`): sala de 2 + espectador (con movimiento
+- [x] 1.2 `tests/e2e/juegos/e2e-karts-vivo.js` (`KARTS_VIVO_SOLO=ceremonia`): sala de 2 + espectador (con movimiento
   reducido): «🎮 Tu control» preseleccionado, elegir Joystick aplica en la carrera y se recuerda, permiso del sensor
   en el toque (simulado), ⚙️ a media carrera sin pausa, ceremonia al final en los 3 aparatos a la misma hora con 3
   personajes, «Saltar», versión fija con movimiento reducido, capturas a 390×844 y 844×390.
 - [x] 1.3 `copaEnSala`: ceremonia al final de la copa en sala.
-- [x] 1.4 `tests/e2e/e2e-karts.js` (`KARTS_SOLO=ceremonia`): ceremonia al terminar la copa individual.
+- [x] 1.4 `tests/e2e/juegos/e2e-karts.js` (`KARTS_SOLO=ceremonia`): ceremonia al terminar la copa individual.
 - [x] 1.5 Correr y confirmar que fallan antes de implementar (la unitaria falló sin el módulo; las E2E se
   escribieron junto con la implementación y se iteraron con `KARTS_SOLO=ceremonia` y `KARTS_VIVO_SOLO=ceremonia`).
 

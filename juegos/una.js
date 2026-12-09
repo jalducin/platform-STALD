@@ -1,5 +1,5 @@
 // ¡Una!: robo hasta poder tirar (openspec: basta-divertida-una-robo). Sin DOM; lo cargan juegos.html (modo
-// individual y en sala) y server/basta_una_test.ts.
+// individual y en sala) y server/juegos/basta_una_test.ts.
 (function (g) {
   // Roba del final del mazo (pop) hasta sacar una carta que `valida` acepte, o hasta que el mazo se acabe.
   // No rebaraja el descarte: si el mazo se acaba sin una jugable, `jugable` es null y el turno pasa.

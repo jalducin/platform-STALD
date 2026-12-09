@@ -8,7 +8,7 @@ servidor ya incluye `materia` y `nivel` de cada elemento.
 
 - **Sin cambios de servidor.** Toda la lógica es de presentación y vive en un módulo puro y testeable,
   `comun/profe-horario-datos.js` (patrón de `comun/gamificacion.js` y `comun/secundaria-datos.js`: script clásico que
-  expone `globalThis.ProfeHorario`, importado por `server/profe_horario_test.ts`).
+  expone `globalThis.ProfeHorario`, importado por `server/clases/profe_horario_test.ts`).
 - **Materia:** `item.materia` → `elemento.materia` (plan) → respaldo por prefijo/nivel/título. Lo del grupo:
   `item.materia` → `plan.materiaDelGrupo` → respaldo. Una materia desconocida se muestra con su nombre y color neutro.
 - **Fecha de cada tarea:** la del plan (`elemento.fecha`, ritmo sugerido); lo del grupo, su `fechaLimite` de profe.

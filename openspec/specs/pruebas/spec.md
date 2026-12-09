@@ -67,7 +67,7 @@ usar por omisión el día con el que se escribieron las E2E. En producción `HOY
 - **THEN** los resultados son los mismos, porque el servidor de pruebas usa el día fijo
 
 ### Requirement: Pruebas de integración con contenido real
-`correr.sh` SHALL correr `server/actividades_test.ts` con la copia de datos, para que esas pruebas no queden
+`correr.sh` SHALL correr `server/clases/actividades_test.ts` con la copia de datos, para que esas pruebas no queden
 desactualizadas sin que nadie lo note.
 
 #### Scenario: Contenido cambiado

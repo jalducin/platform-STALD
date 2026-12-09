@@ -35,8 +35,8 @@ su día y vence al siguiente, así que las clases del lunes salían el martes.
 - **Botones reales:** en Secundaria, «← Inicio», «🎮 Juegos», «Cerrar sesión», las pestañas, los accesos y los botones
   de clase tienen fondo, borde, padding, hover, foco visible, estado deshabilitado y área táctil de 44 px o más. En el
   portal, los botones del bloque.
-- **Estilos:** `ingles/secundaria.css` (nuevo) y `estilos/materias.css` (colores por materia, movidos desde
-  `ingles/ingles.css` para compartirlos con el portal). Las fuentes Inter y Orbitron de Google Fonts se cargan solo en
+- **Estilos:** `clases/secundaria/secundaria.css` (nuevo) y `estilos/materias.css` (colores por materia, movidos desde
+  `clases/ingles/ingles.css` para compartirlos con el portal). Las fuentes Inter y Orbitron de Google Fonts se cargan solo en
   modo Secundaria.
 - **Lógica pura** en `comun/secundaria-datos.js`: día de la clase, estado, progreso, promedios, horario y materias.
   Reusa `comun/gamificacion.js`.
@@ -56,8 +56,8 @@ su día y vence al siguiente, así que las clases del lunes salían el martes.
 ## Impact
 
 - Superficies:
-  - `ingles.html` (modo Secundaria), `ingles/secundaria.js`, `ingles/secundaria-inicio.js` (nuevo),
-    `ingles/secundaria.css` (nuevo) e `ingles/ingles.css` (sin los colores de materia);
+  - `ingles.html` (modo Secundaria), `clases/secundaria/secundaria.js`, `clases/secundaria/secundaria-inicio.js` (nuevo),
+    `clases/secundaria/secundaria.css` (nuevo) e `clases/ingles/ingles.css` (sin los colores de materia);
   - `estilos/materias.css` (nuevo), `comun/secundaria-datos.js` (nuevo), `index.html`;
   - E2E.
 - Sin cambios en el servidor, Postgres, Notion ni en el repo de datos.
@@ -72,7 +72,7 @@ su día y vence al siguiente, así que las clases del lunes salían el martes.
 
   La página no decide permisos: muestra lo que devuelve el servidor.
 - Acciones externas: publicación en Pages al fusionar (agente); verificación en producción solo lectura (agente).
-- Coordinación: el PR #225 (clase interactiva) toca `ingles.html`, `ingles/ingles.css` y `ingles/reproductor.js`. Antes
+- Coordinación: el PR #225 (clase interactiva) toca `ingles.html`, `clases/ingles/ingles.css` y `clases/ingles/reproductor.js`. Antes
   de fusionar se hace merge de `main` y se sube el `?v=` por encima del que haya.
 
 ## Cómo revertir

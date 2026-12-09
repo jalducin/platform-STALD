@@ -6,7 +6,7 @@
 
 ## Comandos ejecutados
 
-- `npx -y deno test -A server/personajes_test.ts` (antes de implementar: 3 de 4 fallaban; después: 4 pasan)
+- `npx -y deno test -A server/juegos/personajes_test.ts` (antes de implementar: 3 de 4 fallaban; después: 4 pasan)
 - `npx -y deno test -A server/` y `npx -y deno lint server/`
 - `CHROME=…/chromium-1228/chrome-win64/chrome.exe bash tests/e2e/correr.sh --datos <copia temporal de datos> --puerto-api 9319 --puerto-web 9329 karts plataformas mando emocion juegos categorias`
 - Repetición aislada: `… correr.sh … plataformas karts`
@@ -17,7 +17,7 @@
 
 ## Resultados de pruebas
 
-- Unitarias nuevas (`server/personajes_test.ts`): 4 pasaron, 0 fallaron.
+- Unitarias nuevas (`server/juegos/personajes_test.ts`): 4 pasaron, 0 fallaron.
 - Suite Deno completa: 562 pasaron, 0 fallaron, 6 omitidas; lint: 102 archivos sin errores.
 - E2E (primera corrida): juegos 31/31, categorias 49/49, mando 64/64, emocion 45/45; plataformas 111/112 y karts 186/187.
   - karts: «tras recargar sigue elegida Xochiquetzal» era un supuesto viejo de la prueba (el recorrido ahora termina en

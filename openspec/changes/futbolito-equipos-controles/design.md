@@ -87,12 +87,12 @@ R / F fuerza, Espacio patea.
 
 ### §4 Futbolito por equipos en sala
 - **Formato** (`opciones.formato`): `1v1` (por omisión) o `2v2`; se elige al crear la sala. Mesa por formato en la
-  tabla compartida (`MESAS` en `server/salas.ts` y `juegos/mesas.js`, iguales por `server/mesas_test.ts`):
+  tabla compartida (`MESAS` en `server/juegos/salas.ts` y `juegos/mesas.js`, iguales por `server/juegos/mesas_test.ts`):
   `futbolito: { max: 2, asientos: 2, min: 2, formatos: { "2v2": { max: 4, asientos: 4, min: 2 } } }`.
   `Mesas.de(juego, opciones)` y `enMesa(juego, humanos, conBots, opciones)` aplican el formato; sin `opciones`, la
   regla de siempre. Con bots, los bots completan los 4 asientos y cada persona que entra quita uno; sin bots se juega
   con las personas que haya (2 → 1 vs 1, 3 → 2 vs 1, 4 → 2 vs 2).
-- **Reparto** (función pura, idéntica en `Futbolito.repartir` y `server/futbolito.ts`, comparadas en Deno):
+- **Reparto** (función pura, idéntica en `Futbolito.repartir` y `server/juegos/futbolito.ts`, comparadas en Deno):
   asientos = personas por orden de entrada (`unido`) y luego bots; cupo por equipo = ⌈asientos / 2⌉.
   1. Las personas con preferencia (`equipo` 0 | 1) entran a su equipo si cabe, en orden;
   2. las demás personas se alternan por orden de entrada (la k-ésima al equipo k % 2; si está lleno, al otro), así
@@ -114,7 +114,7 @@ R / F fuerza, Espacio patea.
   - la cooperación sale sola: la pelota que se frena en tus medios es tuya, la que llega a la defensa es de tu pareja;
   - alternativas descartadas: turnos fijos alternados entre compañeros (ignora dónde está la pelota y deja tiros sin
     sentido), y «el anfitrión simula y los demás mandan su barra» (latencia de 1–3 s para ver tu propio movimiento).
-- **Validación en el servidor** (`server/futbolito.ts`, llamada desde `salas.ts`): el servidor no simula, pero sí
+- **Validación en el servidor** (`server/juegos/futbolito.ts`, llamada desde `salas.ts`): el servidor no simula, pero sí
   conoce el reparto (mismos datos: jugadores por `unido`, `equipo`, bots y formato). La jugada de tiro lleva
   `barra` (0…7): obligatoria en `2v2` (sin ella, 400 `jugada_invalida`), opcional en `1v1` (compatibilidad); si viene,
   debe ser de una barra del asiento de quien tira (409 `no_es_tu_barra`). Quien no tiene asiento (más personas que el
@@ -145,7 +145,7 @@ R / F fuerza, Espacio patea.
 ### §6 Archivos y coordinación
 Todo lo de controles vive en `juegos/futbolito.html`, `juegos/billar.html`, `juegos/mesa-ui.js` (botón sostenido con
 repetición `MesaUI.sostener`) y los motores. Los cambios compartidos son chicos y marcados `// futbolito-equipos`:
-`server/salas.ts` (formato, `equipo` en unirse, `barra` en la jugada, llamada a `server/futbolito.ts`, mesa por
+`server/juegos/salas.ts` (formato, `equipo` en unirse, `barra` en la jugada, llamada a `server/juegos/futbolito.ts`, mesa por
 formato), `juegos/mesas.js` (formatos), `juegos.html` (selector de formato, equipos en la espera, mesa de hasta 4 en
 `pintarFisicaSala`, `participantes()` con `opciones`).
 

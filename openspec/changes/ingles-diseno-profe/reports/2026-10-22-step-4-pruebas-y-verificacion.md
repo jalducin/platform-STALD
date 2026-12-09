@@ -7,7 +7,7 @@
 ## Comandos ejecutados
 
 - `npx -y deno test -A server/` · `npx -y deno check server/main.ts` · `npx -y deno lint server/`
-- `npx -y deno test -A server/gamificacion_profe_test.ts` (primero en rojo: 0/5; luego en verde)
+- `npx -y deno test -A server/clases/gamificacion_profe_test.ts` (primero en rojo: 0/5; luego en verde)
 - `bash tests/e2e/correr.sh --datos <copia temporal> --puerto-api 8951 --puerto-web 8952` (suite completa, hoy por
   omisión 2026-10-04; subagente `verificador-pruebas`)
 - La misma, con `--hoy 2026-10-22` (Inglés de admin, profe y alumnos) y con `--hoy 2026-10-27` (Secundaria)

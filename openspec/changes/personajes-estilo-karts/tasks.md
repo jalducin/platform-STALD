@@ -4,14 +4,14 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 `server/personajes_test.ts` (nuevo, Deno, carga `juegos/personajes.js`): los 8 con datos completos (id,
+- [x] 1.1 `server/juegos/personajes_test.ts` (nuevo, Deno, carga `juegos/personajes.js`): los 8 con datos completos (id,
   nombre, título, personalidad, peso, partícula única, firma, colores de kart, paletas `base`/`fuego`, estela y
   encuadre); cada pose y poder se dibuja sin errores y con detalle (contexto de canvas falso); `piloto(id)` de los 4
   nuevos en 4 vistas; `pintarParticula` de las 4 partículas nuevas; masa y `repartoChoque`.
-- [x] 1.2 `tests/e2e/lib/personajes.js` con los 8 y `tests/e2e/e2e-plataformas.js`: selector con 8 y línea de detalle;
+- [x] 1.2 `tests/e2e/lib/personajes.js` con los 8 y `tests/e2e/juegos/e2e-plataformas.js`: selector con 8 y línea de detalle;
   caben a 320×640, 390×844 y 844×390; elegir a Tona y recargar; cada personaje nuevo dibujado (color de firma) y
   terminando el 1-1; hoja de perfiles con los 8; capturas de cerca.
-- [x] 1.3 `tests/e2e/e2e-karts.js`: «🏁 Piloto» con 8, detalle con peso; recordado tras recargar; rivales = los 7
+- [x] 1.3 `tests/e2e/juegos/e2e-karts.js`: «🏁 Piloto» con 8, detalle con peso; recordado tras recargar; rivales = los 7
   otros; cada personaje nuevo en su kart (color de firma) con carrera terminada; estela; capturas de cerca y hoja de
   vistas; selector a 320×640 y 844×390.
 - [x] 1.4 Correr las pruebas y confirmar que lo nuevo falla antes de implementar.

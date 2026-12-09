@@ -20,7 +20,7 @@ Cada pista se define igual que las demás (`puntos` Catmull-Rom, `mitad`, `vuelt
 
 `KartsPistas.tramosInteriores(pista, M)` devuelve los tramos en muestras y `KartsPistas.muroEn(pista, M)` un arreglo
 por muestra con el medio ancho del muro (0 = afuera); los usan la página, las pruebas y el minimapa. Restricciones
-(probadas en `server/karts_pistas_test.ts`): cerrada, sin encimarse (≥ 2·mitad + 30 px entre tramos lejanos), radio
+(probadas en `server/juegos/karts_pistas_test.ts`): cerrada, sin encimarse (≥ 2·mitad + 30 px entre tramos lejanos), radio
 mínimo ≥ 100 px, meta en recta y AFUERA, referencia de 115 a 140 s, textura ≤ 12.6 M px, minimapa legible y cada tramo
 interior de al menos 600 px.
 
@@ -118,7 +118,7 @@ Lo resolvió igual el sprint 35 (karts-copa-espacio) y se conservó su versión 
 
 - `KartsCopa.COPAS_SALA` = ids de `KP.copasOrdenadas()` (por `nivel`) + `mixta`; `NOMBRE` y `EMOJI` se derivan.
 - Copa mixta: sigue tomando 2 y 2 de Fiesta y Mesoamericana (Reinos Antiguos y Espacio no entran).
-- `server/carreras.ts`: `MAPAS_SALA.karts` = `Arcade.PISTAS` (pistas con `sala: true`).
+- `server/juegos/carreras.ts`: `MAPAS_SALA.karts` = `Arcade.PISTAS` (pistas con `sala: true`).
 - `juegos/app/salas.js`: las opciones de «Copa completa» salen de `KartsCopa.COPAS_SALA`.
 
 ## 7. Rendimiento

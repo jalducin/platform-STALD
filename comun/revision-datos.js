@@ -1,6 +1,6 @@
 // Revisión de la semana por el profe (openspec: revision-profe): reglas puras, sin DOM ni peticiones. Las usan la
-// pestaña «📋 Revisión» (ingles/secundaria-revision.js), el servidor (server/revision.ts valida con estas mismas
-// reglas) y server/revision_test.ts. Script clásico: expone `globalThis.RevisionDatos`. El resumen por materia usa
+// pestaña «📋 Revisión» (clases/secundaria/secundaria-revision.js), el servidor (server/clases/revision.ts valida con estas mismas
+// reglas) y server/clases/revision_test.ts. Script clásico: expone `globalThis.RevisionDatos`. El resumen por materia usa
 // comun/gamificacion.js si está cargado (en la página siempre lo está).
 (function (g) {
   'use strict';

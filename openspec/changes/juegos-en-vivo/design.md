@@ -1,7 +1,7 @@
 ## Context
 
-Las salas (`server/salas.ts`) guardan cada jugada en el repo de datos (0.3–1.5 s) y el servidor publica el estado en
-Supabase Realtime (`server/realtime.ts`, evento `estado`, topic secreto `sala-<24 hex>`, canal público). La página de
+Las salas (`server/juegos/salas.ts`) guardan cada jugada en el repo de datos (0.3–1.5 s) y el servidor publica el estado en
+Supabase Realtime (`server/juegos/realtime.ts`, evento `estado`, topic secreto `sala-<24 hex>`, canal público). La página de
 Juegos escucha con la llave publicable (`juegos/app/salas.js`, `conectarRealtime`). Karts y Fútbol corren en un iframe
 del mismo origen y hablan con la página por `postMessage` (`juegos/app/arcade.js`).
 
@@ -97,7 +97,7 @@ determinista de las pruebas de Deno.
 
 ### 3. Mesa de Karts (8 personas)
 
-`karts: { max: 8, asientos: 3, min: 1 }` en `server/salas.ts` y `juegos/mesas.js` (`server/mesas_test.ts` las
+`karts: { max: 8, asientos: 3, min: 1 }` en `server/juegos/salas.ts` y `juegos/mesas.js` (`server/juegos/mesas_test.ts` las
 compara). Con bots: 1 persona + 2 bots (como hoy), 2 + 1, 3 o más sin bots; sin bots, solo personas. La 9.ª persona
 recibe `sala_llena`. `asientos: 3` conserva la carrera de una persona igual que antes (BOT-VACHIRA y BOT-ISAGII) y no
 necesita un bot con tiempo nuevo.
@@ -123,7 +123,7 @@ contrato `EnVivo.conectar` / `EnVivo.simulado` de §1 (sin cambios en Supabase, 
 
 ### 6. Pruebas
 
-- **Unitarias (Deno):** `server/en_vivo_test.ts` con `EnVivo.redSimulada` y reloj inyectado: latencia, pérdida, fuera
+- **Unitarias (Deno):** `server/juegos/en_vivo_test.ts` con `EnVivo.redSimulada` y reloj inyectado: latencia, pérdida, fuera
   de orden, repetidos, ritmo, presencia y desconexión, reconexión, respaldo a 5 s, miembros, interpolación y
   extrapolación con ángulos.
 - **E2E con canal simulado:** `tests/e2e/lib/vivo-relevo.js` levanta un relevo local (HTTP + SSE) y un `addInitScript`

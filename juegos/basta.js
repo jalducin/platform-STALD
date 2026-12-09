@@ -1,9 +1,9 @@
 // Motor de Basta sin DOM: normalizar, diccionario, puntos en sala y categorías divertidas
-// (openspec: basta-divertida-una-robo). Lo cargan juegos.html y server/basta_una_test.ts.
+// (openspec: basta-divertida-una-robo). Lo cargan juegos.html y server/juegos/basta_una_test.ts.
 (function (g) {
   // Máximo de categorías divertidas por partida: 7 de siempre + 2 = 9 casillas, que caben en el celular sin
   // hacer eterna la ronda (y quedan bajo el tope de 10 palabras por ronda del servidor). Igual que
-  // MAX_EXTRAS_BASTA en server/salas.ts.
+  // MAX_EXTRAS_BASTA en server/juegos/salas.ts.
   const MAX_EXTRAS = 2;
 
   // Compara sin mayúsculas ni acentos, pero conserva la ñ como letra propia (\u0001 la aparta mientras se quitan acentos).

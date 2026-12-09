@@ -4,18 +4,18 @@
 
 ## 1. Servidor con TDD
 
-- [x] 1.1 Pruebas que fallan en `server/golf_test.ts`: crear sala de `golf` (sin bots aunque se pidan; con 1
+- [x] 1.1 Pruebas que fallan en `server/juegos/golf_test.ts`: crear sala de `golf` (sin bots aunque se pidan; con 1
   persona 409 `faltan_jugadores`; 2, 3 y 4 personas empiezan; la quinta, `sala_llena`); jugadas válidas (tiro y
   rendirse) guardadas solo con sus campos; inválidas → 400 `jugada_invalida`; `turno_tomado`; tras `final`, 409
   `partida_terminada`; catálogo («Golf», Arcade, tope 1000); progreso `golf` (forma válida guardada y leída; hoyo
-  10, 4 estrellas, 0 golpes, llave de más → 400 `progreso_invalido`; cada quien el suyo); `server/mesas_test.ts` sigue
+  10, 4 estrellas, 0 golpes, llave de más → 400 `progreso_invalido`; cada quien el suyo); `server/juegos/mesas_test.ts` sigue
   verde con la tabla nueva
-- [x] 1.2 `server/salas.ts` (`JUEGOS_PARTIDA`, `MESAS`, `FISICA`, `validarJugada`), `server/juegos.ts` (`CATALOGO`),
-  `server/progreso.ts` (`JUEGOS_PROGRESO`, `validarGolf`) y `juegos/mesas.js`, con el comentario `// golf`
+- [x] 1.2 `server/juegos/salas.ts` (`JUEGOS_PARTIDA`, `MESAS`, `FISICA`, `validarJugada`), `server/juegos/juegos.ts` (`CATALOGO`),
+  `server/juegos/progreso.ts` (`JUEGOS_PROGRESO`, `validarGolf`) y `juegos/mesas.js`, con el comentario `// golf`
 
 ## 2. Motor determinista (sin DOM) con pruebas Deno
 
-- [x] 2.1 Pruebas que fallan en `server/golf_motor_test.ts`: solo `+ − * /` y `Math.sqrt`; 9 hoyos con par 2–5 y
+- [x] 2.1 Pruebas que fallan en `server/juegos/golf_motor_test.ts`: solo `+ − * /` y `Math.sqrt`; 9 hoyos con par 2–5 y
   dificultad creciente; rebote en pared; arena frena; agua regresa con castigo; pendiente empuja; portal; molino abre
   y cierra; compuerta se mueve y empuja; hoyo con velocidad baja sí y alta no; límite par + 4 (recogida); turnos por
   menos golpes; cambio de hoyo y fin; rendirse; puntos, estrellas y nombres de resultado; animación por subpasos =
@@ -38,7 +38,7 @@
 
 - [x] 4.1 Revisar los conteos del menú contra `JUEGOS.length` (`e2e-juegos`, `e2e-fusion`, `e2e-clasicos`,
   `e2e-karts`, `e2e-futbolito`, `e2e-juegos-tablero`, `e2e-clasicos-rapidos`): siguen válidos con un juego más
-- [x] 4.2 E2E nueva `tests/e2e/e2e-golf.js` en la fase `base` de `correr.sh`: individual con toques reales (CDP),
+- [x] 4.2 E2E nueva `tests/e2e/juegos/e2e-golf.js` en la fase `base` de `correr.sh`: individual con toques reales (CDP),
   mando clásico y su preferencia, teclado, terminar un hoyo, tarjeta, avance guardado (servidor y menú de práctica),
   sala de 2 personas hasta el podio con tarjeta, capturas a 320, 390 y 844×390
 

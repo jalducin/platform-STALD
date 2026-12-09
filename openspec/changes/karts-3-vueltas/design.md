@@ -3,7 +3,7 @@
 Las vueltas viven por pista en `juegos/karts-pistas.js` (`vueltas`) y todo lo demás se deriva en `juegos/arcade.js`:
 `refKarts = largo × vueltas / (VEL_KART × 0.8)`, `limitesKarts = { minMs: 25 % ref, limiteMs: ⌈2.5 × ref⌉ (10 s) }`,
 `LIMITE_SALA.karts`/`MIN_SALA.karts` = el mayor/menor de las pistas, `tiempoBot = ref × factor / ritmoBots`. El
-servidor (`server/carreras.ts`) importa ambos archivos; `server/progreso.ts` toma `RECORD_*` y `VERSION_PISTAS` de
+servidor (`server/juegos/carreras.ts`) importa ambos archivos; `server/juegos/progreso.ts` toma `RECORD_*` y `VERSION_PISTAS` de
 `KartsPistas`. El HUD (`#h-vuelta`), el aviso «¡Última vuelta!» y la campana de Emoción usan `vueltasPista()`.
 
 ## Decisions

@@ -28,7 +28,7 @@ se **deriva** comparando con el nick actual de `juegos/nicks.json` (`a-<slug>`):
 | igual a `nickRechazado` | `rechazado` (con `motivo`) |
 | otro | `pendiente` |
 
-Así, cambiar el nick en Juegos lo regresa a «pendiente» solo; `server/juegos.ts` únicamente invalida la caché del
+Así, cambiar el nick en Juegos lo regresa a «pendiente» solo; `server/juegos/juegos.ts` únicamente invalida la caché del
 ranking (`server/cache_ranking.ts`, módulo aparte para no crear un ciclo de imports).
 
 ## 3. Revisión automática del nick
@@ -66,7 +66,7 @@ el ranking (defensa en profundidad). El profe ve en la cola el motivo de la revi
 
 ## 5. Página
 
-- `ingles/rpg-ingles.js`: `renderRpgIngles(act)` dentro de «🏠 Inicio» (después del saludo) y la tarjeta «🏆 Ranking de
+- `clases/ingles/rpg-ingles.js`: `renderRpgIngles(act)` dentro de «🏠 Inicio» (después del saludo) y la tarjeta «🏆 Ranking de
   mi grupo» solo si `GET /gamificacion/perfil` respondió `ranking: true`. La última respuesta del ranking se guarda en
   `state.rk` para que volver a dibujar la página no la pierda.
 - Insignias de la barra: las 4 de Inglés que ya muestra la página (una sola colección para la persona);

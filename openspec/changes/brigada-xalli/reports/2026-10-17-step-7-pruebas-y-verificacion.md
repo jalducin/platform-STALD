@@ -7,8 +7,8 @@
 ## Comandos ejecutados
 
 - TDD:
-  - `npx -y deno test -A server/brigada_motor_test.ts` antes del motor (falla porque el módulo no existe);
-  - `server/brigada_test.ts` antes del servidor (3 de 4 fallan).
+  - `npx -y deno test -A server/juegos/brigada_motor_test.ts` antes del motor (falla porque el módulo no existe);
+  - `server/juegos/brigada_test.ts` antes del servidor (3 de 4 fallan).
 - `npx -y deno test -A server/` · `npx -y deno lint server/` · `npx -y deno check server/main.ts`
 - `cd tests/calidad && npm run calidad` (y `node calidad.mjs --archivo …` sobre los archivos nuevos y compartidos)
 - `CHROME=… bash tests/e2e/correr.sh --datos <scratchpad>/data --puerto-api 9995 --puerto-web 10005 brigada juegos categorias partidas emocion mando`
@@ -19,13 +19,13 @@
 ## Resultados de pruebas
 
 - Dirigidas:
-  - `server/brigada_motor_test.ts`: 17/17.
-  - `server/brigada_misiones_test.ts`: 7/7 (rama de contenido).
-  - `server/brigada_test.ts`: 4/4.
+  - `server/juegos/brigada_motor_test.ts`: 17/17.
+  - `server/juegos/brigada_misiones_test.ts`: 7/7 (rama de contenido).
+  - `server/juegos/brigada_test.ts`: 4/4.
 - Piloto automático: termina las 4 misiones con 1 (dos semillas), 4 y 8 personajes, con ≤ 3 reintentos y puntos plausibles.
 - Suite del servidor: 717 pasaron, 0 fallaron, 6 omitidas. `deno lint` y `deno check` sin problemas.
 - Calidad:
-  - archivos nuevos (`juegos/brigada*.js`, `juegos/brigada.html`, `server/brigada*.ts`, `tests/e2e/e2e-brigada.js`): 0 avisos;
+  - archivos nuevos (`juegos/brigada*.js`, `juegos/brigada.html`, `server/brigada*.ts`, `tests/e2e/juegos/e2e-brigada.js`): 0 avisos;
   - total del repo: 317, el mismo que dejó el sprint anterior.
 - E2E `brigada`: 32/32. Cubre:
   - catálogo y portada;

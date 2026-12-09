@@ -3,7 +3,7 @@
 - Fecha: 2026-10-22
 - Cambio: navegacion-dispositivos
 - Agente: Claude Code (Opus)
-- Cómo: E2E `tests/e2e/e2e-navegacion-dispositivos.js` con `MEDIR=1` contra el código de `main` (9c66706, con el portal
+- Cómo: E2E `tests/e2e/plataforma/e2e-navegacion-dispositivos.js` con `MEDIR=1` contra el código de `main` (9c66706, con el portal
   nuevo) y, después, sin `MEDIR` contra esta rama. Servidor local con copia temporal del repo de datos, `HOY_FIJO`
   2026-10-27, PostgREST falso (`stald_test_*`, nunca `stald_*`), puertos 9001/9002/9003.
 - Tamaños: celular 360×740 (toque), tablet 768×1024 y 1024×768 (toque), PC 1280×800 y 1920×1080.

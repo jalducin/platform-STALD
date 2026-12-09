@@ -1,5 +1,5 @@
 // Motores de los juegos de tablero (openspec: juegos-tablero): Damas, Dominó, Parchís y Batalla naval.
-// Sin DOM: lo usan juegos.html (con juegos/tablero-ui.js) y las pruebas de Deno (server/tablero_test.ts).
+// Sin DOM: lo usan juegos.html (con juegos/tablero-ui.js) y las pruebas de Deno (server/juegos/tablero_test.ts).
 // Los estados son JSON puro; el azar entra por parámetro (rnd) o sale de la semilla (dado del parchís).
 (function (g) {
   'use strict';
@@ -372,7 +372,7 @@
       return azar(resto);
     }
     // Estado de una sala a partir de las jugadas (con su resultado `r`, que pone el servidor): igual que estadoNaval de
-    // server/naval.ts. Empieza el jugador 0; tras «agua» cambia el turno; gana quien junta 17 aciertos.
+    // server/juegos/naval.ts. Empieza el jugador 0; tras «agua» cambia el turno; gana quien junta 17 aciertos.
     function estado(jugadores) {
       const orden = jugadores.slice(0, 2).map(j => j.id);
       const todas = jugadores.slice(0, 2).flatMap(j => (j.jugadas || []).map(x => ({ id: j.id, ...x }))).sort((a, b) => a.n - b.n);

@@ -4,10 +4,10 @@
 
 ## 1. Página
 
-- [x] 1.1 `ingles/secundaria-revision.js`: cabecera de la tarjeta como botón `rev-plegar` (`aria-expanded`), cuerpo
+- [x] 1.1 `clases/secundaria/secundaria-revision.js`: cabecera de la tarjeta como botón `rev-plegar` (`aria-expanded`), cuerpo
   `data-rev-cuerpo` con `hidden`, `data-plegada` en `rev-tarjeta`, plegado por omisión (sin abrir y revisadas), línea
   con estado corto y «Final N», botón general `rev-plegar-todo` con `localStorage` en `try/catch`
-- [x] 1.2 `ingles/secundaria.css`: estilos de `.rev-plegar` (≥ 44 px), `.rev-cuerpo[hidden]`, `.rev-modo`; `?v=` en
+- [x] 1.2 `clases/secundaria/secundaria.css`: estilos de `.rev-plegar` (≥ 44 px), `.rev-cuerpo[hidden]`, `.rev-modo`; `?v=` en
   `ingles.html` (`secundaria-revision.js` 3, `secundaria.css` 16)
 
 ## 2. Verificación (OBLIGATORIO)

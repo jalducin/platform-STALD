@@ -39,7 +39,7 @@ _Ninguna._
 ## Impact
 
 - Superficies: `juegos/karts-pistas.js`, `juegos/arcade.js`, `juegos/karts.html`, `juegos/app/arcade.js`
-  (`?v=` de los scripts en `juegos.html` y `karts.html`); servidor Deno (`server/carreras.ts`, `server/progreso.ts`).
+  (`?v=` de los scripts en `juegos.html` y `karts.html`); servidor Deno (`server/juegos/carreras.ts`, `server/juegos/progreso.ts`).
 - Matriz de acceso: sin cambios. El progreso de Karts sigue siendo de su dueño (solo él lo lee y escribe); los
   récords archivados son números por pista, sin datos personales.
 - No se escribe en tablas `stald_`. Sin acciones externas.

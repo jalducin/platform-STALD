@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/profe_test.ts` (antes de implementar: 3 fallaron, como se esperaba; después: 12/12)
+- `npx -y deno test -A server/clases/profe_test.ts` (antes de implementar: 3 fallaron, como se esperaba; después: 12/12)
 - `npx -y deno test -A server/`
 - `npx -y deno check server/main.ts`
 - `npx -y deno lint server/`
@@ -18,7 +18,7 @@
     `--hoy 2026-10-18` (domingo, antes de que empiece la ruta): `profe-grupo ruta-profe profe-diseno`.
 
 ## Resultados de pruebas
-- Dirigidas (`server/profe_test.ts`): 12 pasaron, 0 fallaron.
+- Dirigidas (`server/clases/profe_test.ts`): 12 pasaron, 0 fallaron.
 - Suite completa `deno test -A server/`: 861 pasaron, 0 fallaron, 6 omitidas (1m48s).
 - `deno check` y `deno lint server/`: sin problemas. OpenSpec: 55/55 válidos.
 - E2E sin ruta propia (hoy 2026-10-04): 13 PASS, 0 FAIL, 1 OMIT (`pronunciacion`, sin datos de pronunciación).

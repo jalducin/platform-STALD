@@ -5,31 +5,31 @@
 // Sesión: SUPABASE_URL + SUPABASE_PUBLISHABLE_KEY (validar tokens), SUPABASE_SERVICE_KEY (enlace de acceso del admin),
 // opcionales LOGIN_TRANSICION_HASTA (AAAA-MM-DD) y SITIO_URL (a dónde llevan los enlaces).
 import { attachUsers, extractSecundariaRow, filterForEmail, type InglesRow, normalizeEmail, type SecundariaRow, type UserInfo } from "./rows.ts";
-import { AMBITO_SECUNDARIA, handleActividades, handleProfe, handleSecundaria, visibleItems } from "./actividades.ts";
+import { AMBITO_SECUNDARIA, handleActividades, handleProfe, handleSecundaria, visibleItems } from "./clases/actividades.ts";
 import { armarPerfil } from "./perfil.ts";
-import { handleJuegos, type Invitados, resolverJugador } from "./juegos.ts";
+import { handleJuegos, type Invitados, resolverJugador } from "./juegos/juegos.ts";
 import { handleCambio, handleOlvide, handlePreparar, handleRestablecer } from "./contrasena.ts";
-import { aplicarAlumnos, enBajaIngles, handleAlumnos, handleBajaIngles, handleSecundariaAlumno, inicioDe, leerRegistro, sinBajas } from "./alumnos.ts";
-import { type FilaSecundaria, filasSecundaria as armarFilasSecundaria, identidadSecundaria, slugsExclusivos } from "./secundaria_registro.ts";
+import { aplicarAlumnos, enBajaIngles, handleAlumnos, handleBajaIngles, handleSecundariaAlumno, inicioDe, leerRegistro, sinBajas } from "./clases/alumnos.ts";
+import { type FilaSecundaria, filasSecundaria as armarFilasSecundaria, identidadSecundaria, slugsExclusivos } from "./clases/secundaria_registro.ts";
 import { revisarSalud } from "./salud.ts";
-import { ContenidoStore, respaldoPg } from "./contenido.ts";
+import { ContenidoStore, respaldoPg } from "./clases/contenido.ts";
 import { GitHubStore, MemoryStore, type Store } from "./store.ts";
 import { createDb, PgStore, PREFIJO_JUEGOS, PREFIJOS_INGLES, v as pgv } from "./db.ts";
 import { crearLectorInterruptores, escribirInterruptor } from "./interruptores.ts";
 import { ahoraIso, mxToday, slugAlumno } from "./motor.ts";
-import { grupoDe, grupoInfo, grupoOcultoAdmin, handleGrupos } from "./grupos.ts";
+import { grupoDe, grupoInfo, grupoOcultoAdmin, handleGrupos } from "./clases/grupos.ts";
 import { configPublica, generarEnlace, handleEnlace, listarCuentas, LOGIN_TRANSICION_HASTA, type Quien, quienEs } from "./auth.ts";
-import { handleRegistroJuegos } from "./registro.ts";
-import type { Cuenta } from "./jugadores.ts";
-import { handleResumen } from "./resumen.ts";
+import { handleRegistroJuegos } from "./juegos/registro.ts";
+import type { Cuenta } from "./auth.ts";
+import { handleResumen } from "./clases/resumen.ts";
 import { crearMemo, unaALaVez } from "./cache.ts";
 import { aplicarCacheHttp, politicaCache } from "./http_cache.ts";
-import { type DepsGamificacion, handleGamificacion, handleProfeGamificacion, rankingVisible } from "./gamificacion.ts";
-import { type DepsMisiones, handleMisiones, hayMisionesVisibles, pasosEntregados, handlePractica, handleProfeEntregas, type PersonaMision } from "./misiones.ts";
-import { alumnasSecundaria } from "./secundaria_registro.ts";
-import { aplicarRetencion, aplicarRetencionBorradores, CRON_RETENCION } from "./retencion_entregas.ts";
-import { armarPanel, handlePanel, type PartesPanel } from "./panel.ts";
-import { type DepsRevision, handleRevision } from "./revision.ts";
+import { type DepsGamificacion, handleGamificacion, handleProfeGamificacion, rankingVisible } from "./clases/gamificacion.ts";
+import { type DepsMisiones, handleMisiones, hayMisionesVisibles, pasosEntregados, handlePractica, handleProfeEntregas, type PersonaMision } from "./clases/misiones.ts";
+import { alumnasSecundaria } from "./clases/secundaria_registro.ts";
+import { aplicarRetencion, aplicarRetencionBorradores, CRON_RETENCION } from "./clases/retencion_entregas.ts";
+import { armarPanel, handlePanel, type PartesPanel } from "./clases/panel.ts";
+import { type DepsRevision, handleRevision } from "./clases/revision.ts";
 
 const NOTION_VERSION = "2022-06-28";
 const SECUNDARIA_DB_ID = "3831c6b4f8b5817ba701ed689f825cf0"; // 📖 Clases
@@ -325,7 +325,7 @@ async function rutaSalud(): Promise<Response> {
   return json(salud, salud.ok ? 200 : 503);
 }
 
-// /ingles/alumnos[/quitar] → alta de alumnos y alumnas (solo admin, server/alumnos.ts)
+// /ingles/alumnos[/quitar] → alta de alumnos y alumnas (solo admin, server/clases/alumnos.ts)
 async function rutaAlumnos(req: Request, sub: string, email: string, admin: string): Promise<Response> {
   const conGrupos = await inglesEnPg();
   const inscribir = conGrupos ? async (nombre: string, grupo: string, desde: string) => {
@@ -335,8 +335,8 @@ async function rutaAlumnos(req: Request, sub: string, email: string, admin: stri
   return await handleAlumnos(req, sub, { email, admin, store: await getStore(), filas: () => Promise.resolve([]), inscribir, ahora: ahoraIso }, json);
 }
 
-// /ingles/grupos[/mover] → grupos de clase (solo admin, server/grupos.ts; requiere la base migrada).
-// /ingles/grupos/baja | /reactivar → baja de Inglés reversible (solo admin, server/alumnos.ts; también sin la base).
+// /ingles/grupos[/mover] → grupos de clase (solo admin, server/clases/grupos.ts; requiere la base migrada).
+// /ingles/grupos/baja | /reactivar → baja de Inglés reversible (solo admin, server/clases/alumnos.ts; también sin la base).
 // /ingles/grupos/secundaria → acceso a Secundaria sí/no (solo admin, openspec: secundaria-sin-notion).
 // /ingles/grupos/ocultar → grupo oculto del panel del admin sí/no (solo admin, openspec: ingles-ocultar-grupos).
 async function rutaGrupos(req: Request, sub: string, email: string, admin: string): Promise<Response> {
@@ -348,7 +348,7 @@ async function rutaGrupos(req: Request, sub: string, email: string, admin: strin
   return await handleGrupos(req, sub, { email, admin, db: db!, hoy: () => mxToday(), bajas }, json);
 }
 
-// GET /ingles/resumen?grupo=<id>[&ocultos=1] → tablero del profe: indicadores y mapa de calor (solo admin, server/resumen.ts,
+// GET /ingles/resumen?grupo=<id>[&ocultos=1] → tablero del profe: indicadores y mapa de calor (solo admin, server/clases/resumen.ts,
 // openspec: ingles-pro). La racha del alumno o alumna va dentro de /ingles/actividades (sin ruta aparte).
 async function rutaResumen(req: Request, email: string, admin: string): Promise<Response> {
   const store = await getStore();
@@ -512,7 +512,7 @@ async function rutear(req: Request, url: URL, quien: Quien, email: string, admin
   // GET /ingles/panel → panel del profe en una petición (solo admin; openspec: panel-profe-peticiones)
   if (url.pathname.endsWith("/ingles/panel")) return await handlePanel(req, { email, admin, partes: partesPanel(url, email, admin) }, json);
 
-  // /ingles/profe/actividades[/<id>] → ruta de estudio del profe (solo admin, server/actividades.ts)
+  // /ingles/profe/actividades[/<id>] → ruta de estudio del profe (solo admin, server/clases/actividades.ts)
   const iProfe = url.pathname.indexOf("/ingles/profe/actividades");
   if (iProfe !== -1) {
     return await handleProfe(req, url.pathname.slice(iProfe + "/ingles/profe/actividades".length), email, admin, await getStore(), json);
@@ -547,7 +547,7 @@ async function rutear(req: Request, url: URL, quien: Quien, email: string, admin
     if (url.pathname.endsWith("/practica/comprobar")) return await handlePractica(req, await depsMisiones(email, admin), json);
   }
 
-  // /juegos/… → partidas, ranking e invitados (server/juegos.ts)
+  // /juegos/… → partidas, ranking e invitados (server/juegos/juegos.ts)
   const iJuegos = url.pathname.indexOf("/juegos/");
   if (iJuegos !== -1) {
     return await handleJuegos(req, url.pathname.slice(iJuegos + "/juegos".length), email, {

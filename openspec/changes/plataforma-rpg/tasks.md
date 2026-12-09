@@ -37,7 +37,7 @@
 - [x] 3.2 Pruebas que fallan (Deno): validador `--misiones <ámbito>` (válida, rúbrica ≠ 100, fechas fuera del mundo,
   sin aviso de privacidad, paso con `tipoEntrega` `imagen` o `audio` = error) y `mundos.json` (encimados = error;
   nombres y fechas iguales a los de `comun/gamificacion.js`)
-- [x] 3.3 `server/motor.ts` y `server/validar_semana.ts`: forma nueva `--misiones <ámbito>` y validación de
+- [x] 3.3 `server/motor.ts` y `server/clases/validar_semana.ts`: forma nueva `--misiones <ámbito>` y validación de
   `mundos.json`
 - [x] 3.4 Pruebas que fallan: `POST /misiones/<id>/entrega` solo texto (200, 400 `entrega_invalida` vacía o > 4 000
   caracteres, 400 `tipo_no_permitido` con archivo, 409 ya evaluado, 404 ajena, 403 baja e invitado, 401, 503 al fallar

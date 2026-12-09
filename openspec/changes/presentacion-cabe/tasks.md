@@ -12,20 +12,20 @@
 
 ## 2. Prueba que falla primero (TDD)
 
-- [x] 2.1 `tests/e2e/e2e-presentacion-cabe.js` (nueva) y registro en `tests/e2e/correr.sh` (fase `ingles`). Contra
+- [x] 2.1 `tests/e2e/clases/e2e-presentacion-cabe.js` (nueva) y registro en `tests/e2e/correr.sh` (fase `ingles`). Contra
   `main` falla en todos los tamaños
 
 ## 3. Implementación (solo archivos de la presentación)
 
-- [x] 3.1 `ingles/presentacion.js`: `slideHtml` con diseño RPG (misión de la semana, ruta de la misión, teoría en
+- [x] 3.1 `clases/ingles/presentacion.js`: `slideHtml` con diseño RPG (misión de la semana, ruta de la misión, teoría en
   tarjetas con chips, reto, arena, tarea, misión cumplida); `ajustarDiapositiva` (escala por búsqueda binaria hasta
   70 % y 14 px; si no cabe, `.desborda` con «⬇️ Hay más · parte x/y»); → / ← y ↓ / ↑ recorren las partes antes de
   cambiar de diapositiva; `ResizeObserver` para pantalla completa y giro; tema ☀️/🌙 (tecla T, `localStorage`);
   barra con botones reales, `rpg-contador` y `rpg-xp-barra` con `role="progressbar"`
-- [x] 3.2 `ingles/presentacion.css` (nuevo): tema oscuro para proyector y tema claro, tonos por tipo, letra
+- [x] 3.2 `clases/ingles/presentacion.css` (nuevo): tema oscuro para proyector y tema claro, tonos por tipo, letra
   `clamp()` × `--escala` con medidas en `em`, tablas con scroll horizontal propio, diagramas con la paleta de la
   presentación y diapositiva a todo el alto en vertical
-- [x] 3.3 `ingles/ingles.css`: se quita el bloque viejo del modo presentación y `.slide .dg`; `ingles.html`: enlace a
+- [x] 3.3 `clases/ingles/ingles.css`: se quita el bloque viejo del modo presentación y `.slide .dg`; `ingles.html`: enlace a
   `presentacion.css?v=2`, `ingles.css?v=12` y `presentacion.js?v=5`
 - [x] 3.4 Ajustes de la revisión (`revisor-solo-lectura`):
   - `.desborda` con scroll en los dos ejes; el aviso de partes solo aparece si sobra alto;

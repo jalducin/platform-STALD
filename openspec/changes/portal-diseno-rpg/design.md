@@ -30,7 +30,7 @@ ya comparten `estilos/ui.css` (tokens `--rpg-*` y componentes `rpg-`). El portal
 5. **Selector de alumna (admin):** `<select id="sec-alumna-portal">` dentro de la tarjeta de Secundaria, con las
    `alumnas` de la respuesta del admin. Cambia el `href` del botón («secundaria.html?alumna=<slug>»), sin pedir nada.
    El horario de `#sec-portal` sigue siendo el de la primera (como antes).
-6. **Tema:** botón `#tema-btn` (44 px) que rota auto → oscuro → claro y guarda `stald_tema`, como `ingles/app.js`. Un
+6. **Tema:** botón `#tema-btn` (44 px) que rota auto → oscuro → claro y guarda `stald_tema`, como `clases/ingles/app.js`. Un
    script corto en `<head>` aplica `data-theme` antes de pintar.
 7. **Pie:** enlace de consentimiento con `data-interruptor="privacidad"` junto al del aviso; `comun/interruptores.js`
    ya los oculta o muestra sin petición extra.

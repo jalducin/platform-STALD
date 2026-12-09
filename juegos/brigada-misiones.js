@@ -1,5 +1,5 @@
 // Misiones de «🦎 Brigada Xalli» (openspec: brigada-xalli, design.md §5). Sin DOM: lo cargan juegos/brigada.html y
-// el servidor (server/brigada.ts) junto con juegos/brigada-motor.js. El dibujo de cada escenario vive en
+// el servidor (server/juegos/brigada.ts) junto con juegos/brigada-motor.js. El dibujo de cada escenario vive en
 // juegos/brigada-arte.js (por `clave`).
 // Unidades en píxeles nativos; la ventana de juego mide 480 × 270 y el suelo base está en y = 230 (y crece hacia abajo).
 //   suelo        [[x0, x1, y], …] continuo de 0 a `largo` (sin fosos: nadie muere por caer)

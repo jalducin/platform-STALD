@@ -49,7 +49,7 @@ documento como punto de partida (design, specs y tasks), y medir otra vez la lí
 
 ## Impact (previsto)
 
-- `juegos.html`, `juegos/app/*`, motores de `juegos/`; `server/` (ruta nueva), `ingles/tablero.js`, `ingles/app.js`;
+- `juegos.html`, `juegos/app/*`, motores de `juegos/`; `server/` (ruta nueva), `clases/ingles/tablero.js`, `clases/ingles/app.js`;
   E2E `peticiones`, `juegos*`, `navegacion-dispositivos`, `ingles-admin`; `docs/backend-standards.md`,
   `docs/frontend-standards.md`, `docs/pruebas.md`.
 - Riesgo: alto (muchos archivos y contrato HTTP nuevo). Conviene hacerlo en dos cambios separados.

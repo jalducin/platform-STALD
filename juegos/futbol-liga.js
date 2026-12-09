@@ -1,6 +1,6 @@
 /* Reglas de liga y universo de «⚽ Fútbol Estelar 2010» (openspec: futbol-estelar). Sin DOM; requiere
    juegos/futbol-motor.js (azar con semilla, cartas y formaciones). Lo cargan juegos/futbol.html, las pruebas de Deno
-   (server/futbol_liga_test.ts) y el script del universo (herramientas/generar-futbol.ts → juegos/datos/futbol.json).
+   (server/juegos/futbol_liga_test.ts) y el script del universo (herramientas/juegos/generar-futbol.ts → juegos/datos/futbol.json).
    Todo es ficticio: clubes, ciudades, estadios y jugadores y jugadoras con nombres inventados (sin licencias).
    Carrera (Liga Master simplificada): solo se guardan tus resultados y referencias; la tabla se reconstruye con la
    semilla (design.md §9). */
@@ -119,7 +119,7 @@
     return { ...U.clubes[c].jugadores[n] };
   }
 
-  // ================= Universo (lo escribe herramientas/generar-futbol.ts) =================
+  // ================= Universo (lo escribe herramientas/juegos/generar-futbol.ts) =================
   function generarClub(b, i) {
     const [nombre, corto, ciudad, estadio, c1, c2, patron, forma, simbolo] = b;
     const d = Math.floor(i / 8), r = rngDe('universo', corto);

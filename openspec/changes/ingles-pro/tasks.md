@@ -5,8 +5,8 @@
 ## 1. Servidor (TDD)
 
 - [x] 1.1 Escribir las pruebas en rojo de `/ingles/resumen` (indicadores y mapa de calor) y de la racha
-  (`server/resumen_test.ts`; también la prórroga desde el cajón)
-- [x] 1.2 Implementar los agregados: `server/resumen.ts` sobre el almacén, `PgStore.leerCarpeta` (una consulta por
+  (`server/clases/resumen_test.ts`; también la prórroga desde el cajón)
+- [x] 1.2 Implementar los agregados: `server/clases/resumen.ts` sobre el almacén, `PgStore.leerCarpeta` (una consulta por
   elemento), `calcularRacha` en `motor.ts` (la racha viaja en `/ingles/actividades`) y
   `POST /ingles/actividades/<id>/prorroga`
 

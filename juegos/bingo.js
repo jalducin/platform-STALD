@@ -1,5 +1,5 @@
 // 🎱 Bingo (openspec: juegos-salas-grandes): 75 números, cartón de 5×5 con casilla libre y figura a elegir.
-// - `globalThis.Bingo`: reglas puras (sin DOM), iguales a BINGO de server/salas_grandes.ts (las pruebas de Deno lo comparan).
+// - `globalThis.Bingo`: reglas puras (sin DOM), iguales a BINGO de server/juegos/salas_grandes.ts (las pruebas de Deno lo comparan).
 // - Pantallas: `elegirBingo` / `jugarBingo` (individual contra 2 bots) y SALAS_GRANDES.bingo (partida de hasta 30, el
 //   servidor canta por semilla cada 4.5 s y valida el «¡Bingo!»). Usan los helpers globales de juegos.html.
 (function (g) {

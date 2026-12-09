@@ -27,7 +27,7 @@
 ## 3. Revisar y actualizar pruebas existentes (OBLIGATORIO)
 
 - [x] 3.1 Revisar las pruebas de `/config`, caché HTTP y portal: la ruta nueva no cambia su contrato; E2E del portal
-  sin cambios (el enlace está oculto por omisión). E2E nueva `tests/e2e/e2e-privacidad.js` agregada a `correr.sh`
+  sin cambios (el enlace está oculto por omisión). E2E nueva `tests/e2e/plataforma/e2e-privacidad.js` agregada a `correr.sh`
   (fase base, después de `portal`)
 
 ## 4. Pruebas y verificación de estado (OBLIGATORIO)

@@ -1,5 +1,5 @@
 /* Reversa de Karts (openspec: karts-reversa). Script clásico sin DOM: lo cargan juegos/karts.html y las pruebas de Deno
-   (server/karts_reversa_test.ts). Aquí viven las partes puras:
+   (server/juegos/karts_reversa_test.ts). Aquí viven las partes puras:
    - pasoVel: velocidad del kart en reversa (frena primero; luego retrocede a ≈ 38 % de la punta con aceleración suave);
    - quiereReversa: el botón ⏪ o la tecla R, o «frenar estando parado» (↓/S del teclado o B del mando);
    - factorGiro: el giro se escala con la velocidad; con velocidad negativa queda invertido, como un carro real;

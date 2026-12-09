@@ -9,9 +9,9 @@ técnica que se reutiliza:
 - `juegos/mando.js` (mando común), `juegos/emocion.js` (ánimo sonoro: `nivelSuperado`, `record`, `victoria`,
   `derrota`, `intensidad`, `podio`).
 - Canal en vivo `juegos/en-vivo.js` (sobre de 2048 B por mensaje, `EnVivo.simulado`, `EnVivo.redSimulada`) y el modelo
-  de anfitrión autoritativo de Fútbol Estelar en línea y Futbolito Arena (`juegos/arena-red.js`, `server/arena.ts`).
-- Mesas (`server/salas.ts` y `juegos/mesas.js`, iguales por `server/mesas_test.ts`), personaje por asiento
-  (`personaje-en-salas`), avance individual (`server/progreso.ts`) y `CATALOGO` (`server/juegos.ts`).
+  de anfitrión autoritativo de Fútbol Estelar en línea y Futbolito Arena (`juegos/arena-red.js`, `server/juegos/arena.ts`).
+- Mesas (`server/juegos/salas.ts` y `juegos/mesas.js`, iguales por `server/juegos/mesas_test.ts`), personaje por asiento
+  (`personaje-en-salas`), avance individual (`server/juegos/progreso.ts`) y `CATALOGO` (`server/juegos/juegos.ts`).
 
 ## Goals / Non-Goals
 
@@ -29,7 +29,7 @@ técnica que se reutiliza:
 - `juegos/brigada-misiones.js` (`window.BrigadaMisiones`, sin DOM): datos de las 4 misiones.
 - `juegos/brigada-motor.js` (`window.BrigadaMotor`, sin DOM): física de paso fijo, armas, enemigos, jefes con patrones
   de semilla, rescates, vehículo, cámara compartida, IA (piloto automático), estrellas, puntos, plausibilidad y forma
-  del avance. Lo cargan el juego y el servidor (`server/brigada.ts` lo importa, como `server/arena.ts` importa
+  del avance. Lo cargan el juego y el servidor (`server/juegos/brigada.ts` lo importa, como `server/juegos/arena.ts` importa
   `juegos/arena-motor.js`): una sola fuente de las reglas.
 - `juegos/brigada-red.js` (`window.BrigadaRed`, PR 2): foto, entrada, anfitrión e invitado.
 - `juegos/brigada.html`: vista, controles, menús, audio y modos.
@@ -153,7 +153,7 @@ misiones por encima de `desbloqueada`, una misión con estrellas obliga a desblo
 - **Lo lento aparte**: puntos, munición, objetos y vehículos viajan en su propio mensaje `bx:lento` (al cambiar, a lo
   más cada 250 ms, o cada 1 s), no en la foto. Los eventos (explosiones, rescates, jefe…) van compactos
   `[n, tipo, i, x, y, aux]`, a lo más 12 por foto, repetidos en 3 fotos por si se pierde una.
-- **Presupuesto** (medido en `server/brigada_red_test.ts` con la red simulada de `EnVivo`):
+- **Presupuesto** (medido en `server/juegos/brigada_red_test.ts` con la red simulada de `EnVivo`):
 
   | Caso | Envíos por sala/s | Foto promedio | Foto máxima |
   |---|---|---|---|

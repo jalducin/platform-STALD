@@ -42,7 +42,7 @@ Fuera de este cambio: registro de consentimientos en `/profe/tutor` (Fase 3), pa
 ## Impact
 
 - Superficies: `index.html`, `ingles.html`, `juegos.html` (solo el pie y un script), páginas nuevas
-  `privacidad.html` y `consentimiento.html`, `comun/interruptores.js`, `estilos/legal.css`, `ingles/ingles.css` y
+  `privacidad.html` y `consentimiento.html`, `comun/interruptores.js`, `estilos/legal.css`, `clases/ingles/ingles.css` y
   `juegos/app/juegos.css` (estilo del pie); servidor Deno (`server/interruptores.ts`, `server/main.ts`,
   `server/http_cache.ts`). Postgres: una fila opcional en `stald_docs` (no hay migración). Sin cambios en Auth,
   Realtime, Notion ni en el repo de datos.

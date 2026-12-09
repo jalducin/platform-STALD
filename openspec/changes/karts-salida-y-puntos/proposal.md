@@ -58,7 +58,7 @@ _Ninguna._
 
 - Superficies: `juegos.html` (carga `juegos/reloj-sala.js`, sube `?v=`), `juegos/app/salas.js`, `juegos/app/arcade.js`,
   `juegos/arcade.js`, `juegos/karts-copa.js`, `juegos/karts.html`, `juegos/plataformas.html` (`?v=` de `arcade.js`);
-  servidor Deno (`server/carreras.ts`, `server/salas.ts`, `server/juegos.ts`); pruebas Deno y E2E.
+  servidor Deno (`server/juegos/carreras.ts`, `server/juegos/salas.ts`, `server/juegos/juegos.ts`); pruebas Deno y E2E.
 - Contrato HTTP: `GET /juegos/sala/<código>` agrega `reloj` (número); `{ carrera }` acepta `avance` cuando `ms` es
   `null`; `POST /juegos/partida` de una carrera suelta en sala guarda los puntos del servidor y puede responder 409
   `carrera_en_curso`. Las páginas consumidoras cambian en el mismo PR.

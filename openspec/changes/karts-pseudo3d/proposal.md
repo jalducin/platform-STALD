@@ -52,7 +52,7 @@ cenital es la raíz de que «no funcione bien» en celular:
 - **Superficies:** `juegos/karts.html` (render, entrada y menú) y `juegos.html` (CSS del marco de Arcade en
   horizontal y desplazamiento al abrir). No toca `juegos/arcade.js`, el servidor, `index.html`, `ingles.html`,
   `secundaria.html`, Postgres `stald_*`, Supabase ni Notion.
-- **Pruebas:** `tests/e2e/e2e-karts.js` (vista 3D, botones con toques reales, cámara que gira, ACELERAR, teclado,
+- **Pruebas:** `tests/e2e/juegos/e2e-karts.js` (vista 3D, botones con toques reales, cámara que gira, ACELERAR, teclado,
   vuelta completa con piloto de prueba, tutorial, 320 px, horizontal dentro de Juegos).
 - **Datos:** nueva preferencia `localStorage.karts_acelerar` en el navegador. **Matriz de acceso:** sin cambios.
 - **Dependencia con `karts-controles-diseno`** (activo, ya en `main`): este cambio modifica sus requisitos de

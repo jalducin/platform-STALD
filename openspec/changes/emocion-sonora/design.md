@@ -9,7 +9,7 @@
   `localStorage.arcade_sonido` (`'0'` = silencio), así que **el silencio ya viaja entre el hub y los iframes por el
   almacenamiento compartido del mismo origen**. Dragon Run tiene su propio 🔊 sin guardar (`muted`).
 - Las E2E abren los juegos de Arcade sueltos con `?prueba=1` (ganchos `window.__futbolito`, `__golf`, `__karts`…).
-- `tests/e2e/e2e-peticiones.js` solo cuenta peticiones al API (un estático más no suma).
+- `tests/e2e/plataforma/e2e-peticiones.js` solo cuenta peticiones al API (un estático más no suma).
 
 ## Goals / Non-Goals
 

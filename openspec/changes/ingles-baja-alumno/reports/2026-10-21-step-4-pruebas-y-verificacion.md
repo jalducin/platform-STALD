@@ -5,7 +5,7 @@
 - Agente: Claude (Opus 5.5) + subagente `verificador-pruebas` (suite completa)
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/baja_ingles_test.ts` (primero en rojo: 4 fallas; después en verde)
+- `npx -y deno test -A server/clases/baja_ingles_test.ts` (primero en rojo: 4 fallas; después en verde)
 - `npx -y deno test -A server/` (subagente `verificador-pruebas`)
 - `npx -y deno check server/main.ts` · `npx -y deno lint server/`
 - `cd tests/calidad && npm ci && npm run calidad` (solo informa)
@@ -24,9 +24,9 @@
 
 ## Hallazgos de la revisión `revisor-solo-lectura` (atendidos)
 - Conteo de grupos sin la lista de alumnos: `GET /ingles/grupos` ahora omite de `miembros` a quien está de baja.
-- Grupo al reactivar: prueba nueva en `server/grupos_test.ts` (PostgREST falso, sin tablas reales): la inscripción
+- Grupo al reactivar: prueba nueva en `server/clases/grupos_test.ts` (PostgREST falso, sin tablas reales): la inscripción
   queda vigente, `grupoDe` sigue en su grupo y al reactivar vuelve a `miembros` del mismo grupo.
-- Secundaria sin cambio: `server/baja_ingles_test.ts` llama `/secundaria/actividades` con la alumna de baja (200).
+- Secundaria sin cambio: `server/clases/baja_ingles_test.ts` llama `/secundaria/actividades` con la alumna de baja (200).
 - E2E: `restaurar()` reactiva a Laura al final y ante cualquier error (la fase `ingles` comparte datos).
 - Caché de 30 s del registro por proceso: anotado en Risks de `design.md`.
 

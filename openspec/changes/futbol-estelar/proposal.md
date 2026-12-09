@@ -37,7 +37,7 @@ para el sprint 27.
   - **multijugador local en PC:** de 2 a 4 personas con controles físicos y/o teclado (dos juegos de teclas),
     cooperativo contra la IA o 1 vs 1 (y 2 vs 2); torneo de sillón de 4 a 8 equipos con personas y la IA; en el
     celular, 1 persona;
-  - **universo ficticio** generado por un script determinista (`herramientas/generar-futbol.ts` →
+  - **universo ficticio** generado por un script determinista (`herramientas/juegos/generar-futbol.ts` →
     `juegos/datos/futbol.json`): Liga Volcán (Primera), Liga del Pacífico (Segunda) y Liga Norte (Tercera) con 8 clubes
     cada una, escudos dibujados en canvas, colores, estadios y jugadores y jugadoras con nombres inventados;
     personalización del club propio (escudo, uniforme y estadio);
@@ -45,7 +45,7 @@ para el sprint 27.
     descensos, dinero para fichar y desbloquear cartas, ojeador que descubre jugadores, progresión por temporada y
     Copa Continental al quedar entre los 4 primeros de Primera; partidos configurables de 2 a 6 minutos.
 - **Servidor:** `CATALOGO.futbol` («Fútbol Estelar 2010», `arcade`, tope 1000) y avance `/juegos/progreso/futbol` con
-  forma exacta en `server/progreso.ts` (estadísticas, clasificatoria semanal, táctica y carrera).
+  forma exacta en `server/juegos/progreso.ts` (estadísticas, clasificatoria semanal, táctica y carrera).
 - **Futbolito se retira:** sale del menú de Arcade y del menú de salas de 👥 Partidas; sus archivos, su motor, su
   entrada en `CATALOGO` y el soporte del servidor se quedan para no romper enlaces, historial ni salas en curso.
 - **Audio:** «Emoción sonora» (`juegos/emocion.js`, sprint 24b, ya en `main`): `gol()`, `silbato()` al empezar y al
@@ -66,15 +66,15 @@ para el sprint 27.
 ## Impact
 
 - **Superficies:** `juegos.html` (versiones `?v=`), `juegos/futbol.html`, `juegos/futbol-motor.js`,
-  `juegos/futbol-liga.js`, `juegos/datos/futbol.json`, `herramientas/generar-futbol.ts`, `juegos/app/menu.js`
+  `juegos/futbol-liga.js`, `juegos/datos/futbol.json`, `herramientas/juegos/generar-futbol.ts`, `juegos/app/menu.js`
   (tarjeta nueva y Futbolito retirado), `juegos/app/salas.js` (Futbolito fuera del menú de salas),
-  `server/juegos.ts` (catálogo) y `server/progreso.ts` (avance). No toca `index.html`, `ingles.html`,
-  `secundaria.html`, `server/salas.ts`, Notion, Postgres `stald_*`, Supabase ni `.env`.
+  `server/juegos/juegos.ts` (catálogo) y `server/juegos/progreso.ts` (avance). No toca `index.html`, `ingles.html`,
+  `secundaria.html`, `server/juegos/salas.ts`, Notion, Postgres `stald_*`, Supabase ni `.env`.
 - **Datos:** `juegos/progreso/futbol/<id-jugador>.json` en el repo de datos (como los demás juegos con avance), solo
   del propio jugador; puntos en `/juegos/partida` como los demás de Arcade. El nombre del club propio lo escribe la
   persona: se guarda solo en su avance y se escapa al pintarlo. **Matriz de acceso:** cada jugador lee y escribe solo
   su avance (id de la sesión); el ranking muestra los puntos como hoy; nadie más ve el club propio.
-- **Pruebas:** `server/futbol_motor_test.ts`, `server/futbol_liga_test.ts`, `server/futbol_test.ts` (catálogo, avance
-  y datos), `tests/e2e/e2e-futbol.js` (nuevo, en `correr.sh`) y ajustes en `e2e-juegos.js` y `e2e-futbolito.js`.
+- **Pruebas:** `server/juegos/futbol_motor_test.ts`, `server/juegos/futbol_liga_test.ts`, `server/juegos/futbol_test.ts` (catálogo, avance
+  y datos), `tests/e2e/juegos/e2e-futbol.js` (nuevo, en `correr.sh`) y ajustes en `e2e-juegos.js` y `e2e-futbolito.js`.
 - **Acciones externas** (usuario, tras el merge): probar en un celular real en horizontal y vertical y con un control
   físico en PC; decidir el arranque del sprint 27.

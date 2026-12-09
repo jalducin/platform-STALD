@@ -1,7 +1,7 @@
 // Juego en vivo entre navegadores (openspec: juegos-en-vivo). Mensajes de navegador a navegador por el canal secreto
 // de la sala (evento de broadcast `vivo`, distinto del `estado` que publica el servidor), sin pasar por el servidor.
 // Script clásico sin DOM obligatorio: lo cargan juegos.html, karts.html, futbol.html y las pruebas de Deno
-// (server/en_vivo_test.ts).
+// (server/juegos/en_vivo_test.ts).
 //
 // PASO 0: funciona sin cambios en Supabase, latencia medida 163 ms de ida y vuelta (mediana; ≈ 80 ms de un sentido),
 // con la llave publicable en un canal público (`private: false`), 2026-10-12. No hace falta política ni ajuste.

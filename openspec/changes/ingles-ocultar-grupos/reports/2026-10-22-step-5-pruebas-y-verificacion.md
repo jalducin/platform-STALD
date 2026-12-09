@@ -5,7 +5,7 @@
 - Agente: Claude Code (Opus 5.5) con el subagente `verificador-pruebas`
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/ocultar_grupos_test.ts` (TDD: en rojo antes de implementar, 1 pasó · 4 fallaron; luego 5 pasaron)
+- `npx -y deno test -A server/clases/ocultar_grupos_test.ts` (TDD: en rojo antes de implementar, 1 pasó · 4 fallaron; luego 5 pasaron)
 - `npx -y deno test -A server/` (suite completa)
 - `npx -y deno check server/main.ts`
 - `npx -y deno lint server/ tests/e2e/lib/postgrest-falso.ts`
@@ -15,7 +15,7 @@
 - Migración en *Portafolio*: `supabase db query --linked --workdir <carpeta enlazada a Portafolio> -f supabase/migrations/002_stald_grupos_oculto_admin.sql` (2 corridas)
 
 ## Resultados de pruebas
-- Dirigidas (`server/ocultar_grupos_test.ts`): 5 pasaron, 0 fallaron, 0 omitidas
+- Dirigidas (`server/clases/ocultar_grupos_test.ts`): 5 pasaron, 0 fallaron, 0 omitidas
   - solo admin (403 alumna, 401 sin sesión); 400 `grupo_inexistente` / `oculto_invalido` / `json_invalido`;
     `sinCambio`; `ocultoAdmin` en `GET`; editar el grupo conserva la bandera; resumen sin el grupo oculto y con él
     con `ocultos=1` o `grupo=<oculto>`; alumna del grupo oculto: `/ingles/data`, `/perfil`, `/ingles/actividades`
@@ -33,7 +33,7 @@
 - Tras el segundo merge de `main` (PR #232, rediseño RPG de Inglés): suite 1054 pasaron, 0 fallaron; E2E `alta-alumnos`,
   `baja-ingles`, `profe-grupo`, `presentar`, `rpg-ingles` (31), `grupos`, `ocultar-grupos` (29) e `ingles-pro` (32):
   8 PASS. `ingles-pro` esperaba 11 secciones en el menú del profe; `rpg-fase2-ingles` agregó «🛡️ Nicks» (12) sin
-  correrla (solo corre con `--pg`); se ajustó la cuenta en `tests/e2e/e2e-ingles-pro.js`.
+  correrla (solo corre con `--pg`); se ajustó la cuenta en `tests/e2e/clases/e2e-ingles-pro.js`.
 
 ## Verificación de estado
 - Antes: `stald_test_docs` y `stald_test_grupos` (PostgREST falso) vacías: `[]`

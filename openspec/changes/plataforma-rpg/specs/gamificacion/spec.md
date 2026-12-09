@@ -5,7 +5,7 @@ El sistema SHALL calcular la XP de cada clase como su mejor porcentaje (0 a 100)
 mini examen 🎯 contando doble, y el nivel como floor(XP / 300) + 1, tal como lo implementa la Fase 1 en
 `comun/gamificacion.js` (conciliado el 2026-10-21): cada acierto de una sección 🎯 cuenta otra vez, es decir
 round(100 × (correctas + correctas🎯) / total), y el bono de 20 a tiempo **no** se duplica. Los 10 casos fijos de
-`server/gamificacion_regresion_test.ts` fijan estas reglas (XP, nivel y racha). Las fases 2 a
+`server/clases/gamificacion_regresion_test.ts` fijan estas reglas (XP, nivel y racha). Las fases 2 a
 4 SHALL NOT cambiar estas reglas; solo SHALL sumar XP de misiones principales al mismo total. La XP SHALL NOT ser
 negativa ni restarse como castigo (clases vencidas o errores); solo SHALL cambiar hacia abajo si el profe corrige una
 calificación.

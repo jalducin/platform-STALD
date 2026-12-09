@@ -6,10 +6,10 @@
 
 - [x] 1.1 Validador `--misiones <ámbito>`: misión válida, rúbrica ≠ 100, fechas fuera del mundo o fuera de orden, sin
   aviso de privacidad, paso con `tipoEntrega` `imagen` o `audio` = error; `mundos.json` encimado = error y, en
-  Secundaria, nombres y fechas distintos a `comun/gamificacion.js` = error (`server/misiones_validar_test.ts`)
+  Secundaria, nombres y fechas distintos a `comun/gamificacion.js` = error (`server/clases/misiones_validar_test.ts`)
 - [x] 1.2 Entrega solo texto: 200, 400 `entrega_invalida` (vacía o > 4 000), 400 `tipo_no_permitido` (archivo, multipart
   o `tipo` ≠ texto), 409 `ya_evaluado`, 404 ajena o mundo futuro, 403 baja e invitado, 401, 503 al fallar Postgres
-  (`server/misiones_test.ts`)
+  (`server/clases/misiones_test.ts`)
 - [x] 1.3 Bandeja `/profe/entregas`: orden, evaluar (XP = rúbrica × 3 + 60 a tiempo), 409 `incompleta`, 400
   `rubrica_invalida`, corrección por privacidad borra el texto, borrar contenido conserva la evaluación, 403 a alumnos
 - [x] 1.4 `POST /practica/comprobar` y teoría publicada sin respuestas
@@ -17,13 +17,13 @@
 
 ## 2. Implementación
 
-- [x] 2.1 `server/misiones_validar.ts` y `server/validar_semana.ts`: forma `--misiones <ámbito>`
-- [x] 2.2 `server/misiones.ts` y rutas en `server/main.ts`; prefijo `entregas/` en `server/db.ts`
-- [x] 2.3 Bandeja básica del admin y script `server/retencion_entregas.ts`
-- [x] 2.4 `POST /practica/comprobar` y teoría sin respuestas en `server/actividades.ts`
+- [x] 2.1 `server/clases/misiones_validar.ts` y `server/clases/validar_semana.ts`: forma `--misiones <ámbito>`
+- [x] 2.2 `server/clases/misiones.ts` y rutas en `server/main.ts`; prefijo `entregas/` en `server/db.ts`
+- [x] 2.3 Bandeja básica del admin y script `server/clases/retencion_entregas.ts`
+- [x] 2.4 `POST /practica/comprobar` y teoría sin respuestas en `server/clases/actividades.ts`
 - [x] 2.5 `comun/gamificacion.js` (aditivo)
 - [x] 2.6 Vistas «🗺️ Mapa», «🌳 Árbol», «⚔️ Misiones» (entrega con recordatorio y contador), retroalimentación y
-  «📥 Entregas» del admin (`ingles/secundaria-misiones.js`, `ingles/secundaria.css`)
+  «📥 Entregas» del admin (`clases/secundaria/secundaria-misiones.js`, `clases/secundaria/secundaria.css`)
 - [x] 2.7 `contenido/secundaria/mundos.json` en una copia del repo privado, validado con 0 errores y subido el 2026-10-22
   con el código ya en producción (las misiones piloto las sube el agente de contenido)
 - [x] 2.8 Skill `clases-secundaria` con la sección de misiones y `node ai-specs/scripts/sincronizar-espejos.mjs`

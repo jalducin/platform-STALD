@@ -4,14 +4,14 @@
 
 ## 1. Pruebas que fallan primero (TDD)
 
-- [x] 1.1 Ampliar `tests/e2e/e2e-plataformas.js`:
+- [x] 1.1 Ampliar `tests/e2e/juegos/e2e-plataformas.js`:
   - la portada muestra los 4 personajes con nombre y título, y Xalli elegido;
   - el avance viejo (guardado sin personaje) carga con Xalli y el texto habla de «Xalli»;
   - elegir a Yahui, recargar Juegos y verlo elegido y jugando;
   - con cada personaje (juego suelto): se dibuja (píxeles con su color de firma en la caja del jugador, captura de
     cerca) y se termina el 1-1 con «¡Nivel superado!»;
   - valor desconocido en `arcade_personaje` y `localStorage` bloqueado → Xalli sin errores.
-- [x] 1.2 Ampliar `tests/e2e/e2e-karts.js`:
+- [x] 1.2 Ampliar `tests/e2e/juegos/e2e-karts.js`:
   - el menú muestra «🏁 Piloto» con los 4 y Xalli elegido; tras elegir a Itzae y recargar sigue elegido;
   - en la copa tu kart es el de tu personaje y los 7 bots usan los otros 3; en sala los 2 fantasmas también;
   - con cada personaje (juego suelto): se dibuja (color de firma en la caja de tu kart, captura de cerca) y se termina

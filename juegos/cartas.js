@@ -1,5 +1,5 @@
 // Motor de cartas compartido (openspec: poker). Sin DOM: lo usan juegos.html y las pruebas de Deno
-// (server/cartas_test.ts). Las fichas son solo de juego: no tienen valor real.
+// (server/juegos/cartas_test.ts). Las fichas son solo de juego: no tienen valor real.
 (function (g) {
   'use strict';
 

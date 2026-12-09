@@ -24,7 +24,7 @@ El `headless_shell` de Playwright que pide la versión instalada (1223) no exist
   «videos sin scroll horizontal a 360 px» con la lectura de título largo.
 - Dirigidas, después: `teoria-diagramas` 66 PASS / 0 FAIL (claro y oscuro, 360 y 1280 px); `secundaria-clase` 36 PASS.
 - Unitarias: 1115 pasaron, 0 fallaron, 6 omitidas (las de `actividades_test.ts` sin `DATA_DIR`), 1m43s.
-  `server/en_vivo_test.ts` pasó a la primera. `deno check` y `deno lint` sin errores.
+  `server/juegos/en_vivo_test.ts` pasó a la primera. `deno check` y `deno lint` sin errores.
 - E2E de regresión: `presentar` 11, `presentacion-cabe` 31, `ruta-profe` 22, `profe-diseno` 11,
   `ingles-diseno-profe` 95, `ingles-alumno-diseno` 44, `navegacion-dispositivos` 311, `material` 56,
   `examen-secundaria` 10, `secundaria-clases` 27, `secundaria-dashboard` 89 y `misiones` 46 PASS; 0 FAIL.

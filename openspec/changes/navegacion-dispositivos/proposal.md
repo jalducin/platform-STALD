@@ -25,12 +25,12 @@ responden 200 y GitHub Pages los sirve con `max-age=600`.
 
 ## What Changes
 
-- **Secundaria (`ingles/secundaria.js`, `ingles/app.js`):** tocar una pestaña agrega una entrada al historial
+- **Secundaria (`clases/secundaria/secundaria.js`, `clases/ingles/app.js`):** tocar una pestaña agrega una entrada al historial
   (`pushState`); «Atrás» regresa a la pestaña anterior (`hashchange` → `irPestanaSec(…, 'nada')`). Las flechas del
   teclado siguen reemplazando la entrada (no llenan el historial). Sin hash = Inicio. «⚔️ Continuar misión», «Ver la
   retroalimentación» y «Ver misión» también agregan su entrada. El selector de alumna del profe navega
   (`location.assign`) para que cada entrada conserve su `?alumna=`.
-- **Entregas (`ingles/rpg-ingles.js`, `ingles/tablero.js`, `ingles/app.js`):** `pintarEntregasPendientes()` pinta la
+- **Entregas (`clases/ingles/rpg-ingles.js`, `clases/ingles/tablero.js`, `clases/ingles/app.js`):** `pintarEntregasPendientes()` pinta la
   bandeja si llegó cuando la sección aún mostraba el esqueleto (no toca una evaluación a medias).
 - **Objetivos de 44 px:** `.home-link` y `a.link` de Inglés, botón del alumno en el mapa de calor, `.check` y `.btn.sm`
   de Juegos, y `.btn.sm` en cualquier pantalla táctil (`pointer: coarse`).
@@ -58,13 +58,13 @@ responden 200 y GitHub Pages los sirve con `max-age=600`.
 
 ## Impact
 
-- `ingles/secundaria.js`, `ingles/secundaria-inicio.js`, `ingles/secundaria-misiones.js`, `ingles/rpg-ingles.js`,
-  `ingles/tablero.js`, `ingles/app.js`, `ingles/ingles.css`, `ingles/secundaria.css`, `estilos/stald.css`,
+- `clases/secundaria/secundaria.js`, `clases/secundaria/secundaria-inicio.js`, `clases/secundaria/secundaria-misiones.js`, `clases/ingles/rpg-ingles.js`,
+  `clases/ingles/tablero.js`, `clases/ingles/app.js`, `clases/ingles/ingles.css`, `clases/secundaria/secundaria.css`, `estilos/stald.css`,
   `juegos/app/juegos.css`, `ingles.html` y `juegos.html` (`?v=`).
-- `tests/e2e/e2e-navegacion-dispositivos.js` (nueva) y `tests/e2e/correr.sh`; `docs/pruebas.md`,
+- `tests/e2e/plataforma/e2e-navegacion-dispositivos.js` (nueva) y `tests/e2e/correr.sh`; `docs/pruebas.md`,
   `docs/frontend-standards.md`.
 - PR 1 no toca `index.html` (otro agente lo rediseñaba); PR 2 solo cambia sus enlaces a Secundaria. No toca
-  `ingles/presentacion.js`.
+  `clases/ingles/presentacion.js`.
 - Peticiones: las mismas (presupuestos de la E2E `peticiones` sin cambio).
 - Matriz de acceso: sin cambios; solo estilos y navegación del cliente.
 

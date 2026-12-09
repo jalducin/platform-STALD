@@ -30,7 +30,7 @@ personas, por turnos).
 - **`juegos/fisica.js`:** sin cambios de comportamiento (el golf reutiliza `senCos`, `atan2Dec`, `rng`, `q`,
   `acotar`, `distSeg` y `linea`). **`juegos/mesa-ui.js`:** sin cambios (se reutilizan `tactil`, `crearAcciones`,
   `crearSala` y los mensajes).
-- **Servidor** (`server/salas.ts`, `server/juegos.ts`, `server/progreso.ts`): `golf` en `JUEGOS_PARTIDA`;
+- **Servidor** (`server/juegos/salas.ts`, `server/juegos/juegos.ts`, `server/juegos/progreso.ts`): `golf` en `JUEGOS_PARTIDA`;
   `validarJugada` para `{ n, accion: "tiro", angulo, fuerza }` y `rendirse`; `partida_terminada` como en Futbolito
   y Billar; mesa `{ max: 4, min: 2, bots: "nunca" }` (igual en `juegos/mesas.js`); catálogo «Golf» en Arcade con tope
   1000; progreso `golf` con forma exacta.
@@ -50,16 +50,16 @@ personas, por turnos).
 ## Impact
 
 - **Superficies:** `juegos.html`, `juegos/golf.html`, `juegos/golf-motor.js`, `juegos/mesas.js`, servidor Deno
-  (`server/salas.ts`, `server/juegos.ts`, `server/progreso.ts`). No toca `index.html`, `ingles.html`,
+  (`server/juegos/salas.ts`, `server/juegos/juegos.ts`, `server/juegos/progreso.ts`). No toca `index.html`, `ingles.html`,
   `secundaria.html`, `juegos/fisica.js`, `juegos/mesa-ui.js`, Notion, Postgres `stald_*`, Supabase Auth ni Realtime.
 - **Datos:** repo privado de datos: `juegos/progreso/golf/<id-jugador>.json` (`{ v, datos, actualizado }`, sin
   correos) y, en sala, las jugadas como los demás juegos por turnos (`juegos/salas/<código>/<id>.json`, `jugadas[]`).
   **Matriz de acceso:** igual que los demás juegos de Arcade y de sala: cada jugador lee y escribe solo su progreso
   (el id sale de la sesión; ni el admin lee el de otra persona); en sala cada jugador escribe solo su archivo y solo
-  los jugadores de la sala (y el admin) la leen. Se verifica con `server/golf_test.ts`.
-- **Pruebas:** Deno (`server/golf_test.ts`: sala, validación de jugadas, fin de partida, mesas, catálogo y progreso;
-  `server/golf_motor_test.ts`: física, mecánicas de cada hoyo, determinismo, cada hoyo se puede terminar, puntuación
-  y línea de turnos) y E2E `tests/e2e/e2e-golf.js` (toques reales, mando, teclado, hoyo completo, tarjeta, avance
+  los jugadores de la sala (y el admin) la leen. Se verifica con `server/juegos/golf_test.ts`.
+- **Pruebas:** Deno (`server/juegos/golf_test.ts`: sala, validación de jugadas, fin de partida, mesas, catálogo y progreso;
+  `server/juegos/golf_motor_test.ts`: física, mecánicas de cada hoyo, determinismo, cada hoyo se puede terminar, puntuación
+  y línea de turnos) y E2E `tests/e2e/juegos/e2e-golf.js` (toques reales, mando, teclado, hoyo completo, tarjeta, avance
   guardado, sala de 2 personas con podio y capturas a 320, 390 y 844×390).
 - **Acciones externas** (usuario, tras el merge): publicación en GitHub Pages y Deno Deploy (merge a `main`) y
   prueba en un celular real.

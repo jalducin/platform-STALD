@@ -5,10 +5,10 @@
 - Agente: Claude Code (Opus) + subagente verificador-pruebas
 
 ## Comandos ejecutados
-- `npx -y deno test -A server/profe_test.ts server/semana_test.ts` (TDD: 2 fallaban antes del cambio)
+- `npx -y deno test -A server/clases/profe_test.ts server/clases/semana_test.ts` (TDD: 2 fallaban antes del cambio)
 - `npx -y deno test -A server/` · `npx -y deno check server/main.ts` · `npx -y deno lint server/`
 - `node tests/calidad/calidad.mjs`
-- `npx -y deno run --allow-read server/validar_semana.ts <copia-datos> <lunes> --profe` para los 8 lunes
+- `npx -y deno run --allow-read server/clases/validar_semana.ts <copia-datos> <lunes> --profe` para los 8 lunes
   2026-10-19 … 2026-12-07
 - `CHROME=… bash tests/e2e/correr.sh --datos <copia-datos> --puerto-api 8881 --puerto-web 8882 --hoy 2026-10-20 profe-grupo ruta-profe profe-diseno`
 - `bash tests/e2e/correr.sh --datos <copia-datos> --puerto-api 8891 --puerto-web 8892 <14 pruebas de la fase inglés>` (hoy por omisión 2026-10-04)
