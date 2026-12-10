@@ -4,7 +4,7 @@
 // Script clásico (sin build ni módulos ES): juegos.html lo carga en orden y todos comparten el ámbito global
 // (const/let/function de nivel superior). Ver docs/frontend-standards.md, «Estructura de juegos/app/».
 // Backend en Deno Deploy (ver docs/deno-deploy-setup.md). `?api=` para probar contra un servidor local.
-const DEFAULT_API = 'https://stald.jalducin.deno.net';
+const DEFAULT_API = 'https://xozsrcnjnugwbrrrwoeb.supabase.co/functions/v1/api-clases';
 const API_PARAM = new URLSearchParams(location.search).get('api');
 const API_BASE = (API_PARAM || DEFAULT_API).replace(/\/$/, '');
 const SESSION_KEYS = ['stald_email', 'ingles_email', 'secundaria_email'];

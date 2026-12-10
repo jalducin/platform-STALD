@@ -1,7 +1,7 @@
 // Inglés · común (openspec: ingles-pro): configuración, api(), formato y componentes compartidos.
 // Scripts clásicos (no módulos ES): comparten el ámbito global y ingles.html los carga en orden con defer.
 // Backend: Deno Deploy (sin Supabase). Para pruebas locales se puede usar ?api=http://localhost:8000
-const DEFAULT_API = 'https://stald.jalducin.deno.net';
+const DEFAULT_API = 'https://xozsrcnjnugwbrrrwoeb.supabase.co/functions/v1/api-clases';
 const API_BASE = (new URLSearchParams(location.search).get('api') || DEFAULT_API).replace(/\/$/, '');
 const DATA_URL_BASE = API_BASE + '/ingles/data';
 // ?modo=profe → ruta de estudio del profe (solo admin, openspec: ruta-profe).
