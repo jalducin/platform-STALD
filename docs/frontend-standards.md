@@ -46,7 +46,7 @@ Aplica a `index.html` (portal), `ingles.html`, `secundaria.html` y cualquier pá
     portal), nunca un error crudo;
   - se entra con correo y contraseña (`StaldAuth.entrarConContrasena`; cambio `acceso-con-contrasena`), sin
     enlaces ni códigos por correo. Con la contraseña inicial se muestra `StaldAuth.pintarCambio` (obligatorio con
-    «sensei»; «Ahora no» con «clase»). Juegos pide correo y nick a quien no es de las clases (`/juegos/registro`);
+    «sensei»; «Ahora no» con «ingles»). Juegos pide correo y nick a quien no es de las clases (`/juegos/registro`);
   - 🚪 Cerrar sesión llama a `StaldAuth.salir()`.
   - supabase-js guarda la sesión en `localStorage` (clave `stald-auth`); en pruebas locales, `stald_sesion_prueba`.
 - `localStorage` guarda además el correo de antes: `stald_email` (portal), `ingles_email` y `secundaria_email`.

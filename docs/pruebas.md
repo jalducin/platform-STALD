@@ -255,7 +255,7 @@ bash tests/e2e/correr.sh --datos <ruta> --pg
   hasta que hay un toque dentro del juego: no usa `navigator.userActivation` porque Chromium hereda al iframe la
   activación del clic en «Empezar». Las lecturas son eventos sintéticos (llegan aunque no haya permiso). Solo esa
   parte: `KARTS_SOLO=sensor`.
-- Con el verificador falso local, cualquier contraseña no vacía abre la sesión; «clase» o «sensei» cuentan como la
+- Con el verificador falso local, cualquier contraseña no vacía abre la sesión; «ingles» o «sensei» cuentan como la
   inicial y piden cambiarla (cambio `acceso-con-contrasena`).
 - Solo correos `@example.com`. El usuario admin de prueba es `admin@example.com`. Nada de datos reales.
 - Para correr una prueba suelta sin `correr.sh`, levanta tú los servidores y exporta `BASE`, `API`, `DATA` y,

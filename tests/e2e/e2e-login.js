@@ -1,5 +1,5 @@
 // E2E de inicio de sesión (openspec: plataforma-login, acceso-con-contrasena) con el verificador falso del servidor
-// local (ROWS_FIXTURE): en modo de prueba cualquier contraseña no vacía abre la sesión falsa, y «clase» o «sensei»
+// local (ROWS_FIXTURE): en modo de prueba cualquier contraseña no vacía abre la sesión falsa, y «ingles» o «sensei»
 // cuentan como la inicial (se pide cambiarla). FASE=transicion (servidor normal) o FASE=despues (servidor con
 // LOGIN_TRANSICION_HASTA en el pasado).
 require('./lib/entorno').sinSesionEnFetch(); // BASE, API, CHROME y carpeta de salida; el token lo maneja la prueba
@@ -76,10 +76,10 @@ const postApi = (ruta, body, token) => api(ruta, token, { method: 'POST', body: 
   // Rutas de contraseña (openspec: acceso-con-contrasena).
   ok('preparar: alumna con «Clase» → listo', (await postApi('/auth/preparar', { email: 'marisol@example.com', password: 'Clase' })).body.listo === true);
   ok('preparar: contraseña equivocada → 401', (await postApi('/auth/preparar', { email: 'marisol@example.com', password: 'otra' })).status === 401);
-  ok('preparar: correo que no es de clase → 401', (await postApi('/auth/preparar', { email: 'nadie@example.com', password: 'clase' })).status === 401);
+  ok('preparar: correo que no es de clase → 401', (await postApi('/auth/preparar', { email: 'nadie@example.com', password: 'ingles' })).status === 401);
   ok('preparar: el profe con «sensei» → listo', (await postApi('/auth/preparar', { email: 'admin@example.com', password: 'sensei' })).body.listo === true);
   ok('cambiar: sin sesión → 401', (await postApi('/auth/contrasena', { nueva: 'nueva2026' })).status === 401);
-  ok('cambiar: «clase» como nueva → 400', (await postApi('/auth/contrasena', { nueva: 'clase' }, 'prueba:marisol@example.com')).status === 400);
+  ok('cambiar: «ingles» como nueva → 400', (await postApi('/auth/contrasena', { nueva: 'ingles' }, 'prueba:marisol@example.com')).status === 400);
   ok('restablecer: alumna → 403', (await postApi('/auth/restablecer', { email: 'sofy@example.com' }, 'prueba:marisol@example.com')).status === 403);
 
   // ---- Portal: correo y contraseña → sesión ----
@@ -87,7 +87,7 @@ const postApi = (ruta, body, token) => api(ruta, token, { method: 'POST', body: 
   await p.goto(BASE + '/' + Q); await p.waitForSelector('#login:not([hidden])', { timeout: 30000 });
   ok('portal sin sesión: correo, contraseña y «Entrar»', await p.isVisible('#password') && (await p.textContent('#login-btn')).includes('Entrar'));
   ok('portal: sin enlace ni código', !(await p.$('#code-form')) && !(await p.textContent('#login')).includes('enlace'));
-  await p.fill('#email', 'no-es-correo'); await p.fill('#password', 'clase'); await p.click('#login-btn');
+  await p.fill('#email', 'no-es-correo'); await p.fill('#password', 'ingles'); await p.click('#login-btn');
   ok('correo inválido: aviso', (await p.textContent('#login-error')).includes('correo válido'));
   await p.fill('#email', 'marisol@example.com'); await p.fill('#password', ''); await p.click('#login-btn');
   ok('sin contraseña: aviso', (await p.textContent('#login-error')).includes('contraseña'));
@@ -191,7 +191,7 @@ const postApi = (ruta, body, token) => api(ruta, token, { method: 'POST', body: 
   ok('transición: /perfil sin token y con ?email=', peticiones.some(x => x.url.includes('/perfil?email=') && !x.auth));
   await p.click('#secure-btn'); await p.waitForSelector('#login:not([hidden])');
   ok('transición: el aviso lleva a la entrada con su correo', (await p.inputValue('#email')) === 'marisol@example.com');
-  await entrarPortal(p, 'marisol@example.com', 'clase');
+  await entrarPortal(p, 'marisol@example.com', 'ingles');
   ok('transición: activa la sesión y el aviso desaparece', await p.$eval('#secure-notice', e => e.hidden));
   await ctx.close();
   ({ ctx, p } = await contexto(b, { viejo: 'marisol@example.com' }));
