@@ -8,7 +8,7 @@
 // Falla cerrada: sin red, error o respuesta rara → todo apagado. Al terminar marca `<html data-interruptores="listo">`.
 // Script clásico, sin dependencias: `<script src="comun/interruptores.js?v=2" defer></script>`.
 (function () {
-  const DEFAULT_API = 'https://stald.jalducin.deno.net';
+  const DEFAULT_API = 'https://xozsrcnjnugwbrrrwoeb.supabase.co/functions/v1/api-clases';
   const apiParam = new URLSearchParams(location.search).get('api');
   const API = (apiParam || DEFAULT_API).replace(/\/$/, '');
   const ESPERA_CONFIG_MS = 15000; // si la página no lee /config en este tiempo, se pide /interruptores

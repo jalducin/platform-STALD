@@ -132,7 +132,7 @@
 <script src="comun/secundaria-datos.js?v=3"></script> <!-- reglas del horario de Secundaria (openspec: secundaria-dashboard) -->
 <script>
   // Backend en Deno Deploy (ver docs/deno-deploy-setup.md). `?api=` permite probar contra un servidor local.
-  const DEFAULT_API = 'https://stald.jalducin.deno.net';
+  const DEFAULT_API = 'https://xozsrcnjnugwbrrrwoeb.supabase.co/functions/v1/api-clases';
   const API_PARAM = new URLSearchParams(location.search).get('api');
   const API_BASE = (API_PARAM || DEFAULT_API).replace(/\/$/, '');
   // Sesión con Supabase Auth (comun/auth.js, openspec: plataforma-login). Las claves de correo de antes solo se usan
