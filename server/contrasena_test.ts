@@ -44,25 +44,25 @@ const post = (ruta: string, body: unknown) => new Request(`http://x${ruta}`, { m
 async function leer(res: Response) { return { status: res.status, body: await res.json() }; }
 
 Deno.test("derivar: prefijo stald· (las iniciales de 5 letras cumplen el mínimo de 6 de Supabase)", () => {
-  assertEquals(derivar("clase"), "stald·clase");
-  assertEquals([normalizarInicial(" Clase "), normalizarInicial("SENSEI"), normalizarInicial("Clase1")], ["clase", "sensei", "Clase1"]);
+  assertEquals(derivar("ingles"), "stald·ingles");
+  assertEquals([normalizarInicial(" Inglés "), normalizarInicial("SENSEI"), normalizarInicial("Ingles1")], ["ingles", "sensei", "Ingles1"]);
 });
 
-Deno.test("preparar: alumna sin cuenta + «clase» → crea la cuenta confirmada con la inicial, sin correo", async () => {
+Deno.test("preparar: alumna sin cuenta + «ingles» → crea la cuenta confirmada con la inicial, sin correo", async () => {
   limpiarIntentos();
   const a = authFalsa();
-  const r = await leer(await handlePreparar(post("/auth/preparar", { email: " Marisol@Example.com ", password: "Clase" }), deps(a), json));
+  const r = await leer(await handlePreparar(post("/auth/preparar", { email: " Marisol@Example.com ", password: "Inglés" }), deps(a), json));
   assertEquals([r.status, r.body.listo], [200, true]);
   const u = a.usuarios.get("marisol@example.com")!;
-  assertEquals([u.password, u.app_metadata.contrasena_propia], ["stald·clase", false]);
+  assertEquals([u.password, u.app_metadata.contrasena_propia], ["stald·ingles", false]);
 });
 
 Deno.test("preparar: alumna con cuenta de enlace (sin contraseña) → le pone la inicial; el profe con «sensei»", async () => {
   limpiarIntentos();
   const a = authFalsa({ "sofy@example.com": {}, [ADMIN]: {} });
-  assertEquals((await handlePreparar(post("/auth/preparar", { email: "sofy@example.com", password: "clase" }), deps(a), json)).status, 200);
-  assertEquals(a.usuarios.get("sofy@example.com")!.password, "stald·clase");
-  assertEquals((await handlePreparar(post("/auth/preparar", { email: ADMIN, password: "clase" }), deps(a), json)).status, 401, "el profe no usa «clase»");
+  assertEquals((await handlePreparar(post("/auth/preparar", { email: "sofy@example.com", password: "ingles" }), deps(a), json)).status, 200);
+  assertEquals(a.usuarios.get("sofy@example.com")!.password, "stald·ingles");
+  assertEquals((await handlePreparar(post("/auth/preparar", { email: ADMIN, password: "ingles" }), deps(a), json)).status, 401, "el profe no usa «ingles»");
   assertEquals((await handlePreparar(post("/auth/preparar", { email: ADMIN, password: "sensei" }), deps(a), json)).status, 200);
   assertEquals(a.usuarios.get(ADMIN)!.password, "stald·sensei");
 });
@@ -72,9 +72,9 @@ Deno.test("preparar: 401 con otra contraseña, con contraseña propia o si no es
   const a = authFalsa({ "sofy@example.com": { password: "stald·mia123", propia: true } });
   const casos = [
     [{ email: "marisol@example.com", password: "otra" }, 401],
-    [{ email: "sofy@example.com", password: "clase" }, 401],
-    [{ email: "osvaldo@example.com", password: "clase" }, 401],
-    [{ email: "no-es-correo", password: "clase" }, 400],
+    [{ email: "sofy@example.com", password: "ingles" }, 401],
+    [{ email: "osvaldo@example.com", password: "ingles" }, 401],
+    [{ email: "no-es-correo", password: "ingles" }, 400],
   ] as const;
   for (const [body, status] of casos) assertEquals((await handlePreparar(post("/auth/preparar", body), deps(a), json)).status, status, JSON.stringify(body));
   assertEquals(a.usuarios.get("sofy@example.com")!.password, "stald·mia123", "no se pisa la propia");
@@ -87,16 +87,16 @@ Deno.test("preparar: más de 10 intentos por correo en 10 minutos → 429", asyn
   let t = 1_000_000;
   const d = deps(a, { ahora: () => t });
   for (let i = 0; i < 10; i++) assertEquals((await handlePreparar(post("/auth/preparar", { email: "marisol@example.com", password: "mal" }), d, json)).status, 401);
-  assertEquals((await handlePreparar(post("/auth/preparar", { email: "marisol@example.com", password: "clase" }), d, json)).status, 429);
+  assertEquals((await handlePreparar(post("/auth/preparar", { email: "marisol@example.com", password: "ingles" }), d, json)).status, 429);
   t += 10 * 60_000 + 1;
-  assertEquals((await handlePreparar(post("/auth/preparar", { email: "marisol@example.com", password: "clase" }), d, json)).status, 200);
+  assertEquals((await handlePreparar(post("/auth/preparar", { email: "marisol@example.com", password: "ingles" }), d, json)).status, 200);
 });
 
 Deno.test("cambio: con sesión pone la nueva y marca contraseña propia; valida longitud e iniciales", async () => {
   limpiarIntentos();
-  const a = authFalsa({ "sofy@example.com": { password: "stald·clase", propia: false } });
+  const a = authFalsa({ "sofy@example.com": { password: "stald·ingles", propia: false } });
   const quien = { ok: true as const, email: "sofy@example.com", verificado: true };
-  for (const nueva of ["corta", "clase", "SENSEI", "x".repeat(61)]) assertEquals((await handleCambio(post("/auth/contrasena", { nueva }), quien, deps(a), json)).status, 400, nueva);
+  for (const nueva of ["corta", "Inglés", "SENSEI", "x".repeat(61)]) assertEquals((await handleCambio(post("/auth/contrasena", { nueva }), quien, deps(a), json)).status, 400, nueva);
   const r = await leer(await handleCambio(post("/auth/contrasena", { nueva: "sofi2026" }), quien, deps(a), json));
   assertEquals([r.status, r.body.ok], [200, true]);
   const u = a.usuarios.get("sofy@example.com")!;
@@ -116,7 +116,7 @@ Deno.test("restablecer: solo el profe; deja la cuenta para entrar otra vez con l
   const u = a.usuarios.get("sofy@example.com")!;
   assertEquals(u.app_metadata.contrasena_propia, false);
   assertEquals(u.password === "stald·sofi2026", false, "la anterior ya no sirve");
-  assertEquals((await handlePreparar(post("/auth/preparar", { email: "sofy@example.com", password: "clase" }), deps(a), json)).status, 200);
+  assertEquals((await handlePreparar(post("/auth/preparar", { email: "sofy@example.com", password: "ingles" }), deps(a), json)).status, 200);
   assertEquals((await handleRestablecer(post("/auth/restablecer", { email: "nadie@example.com" }), profe, deps(a), json)).status, 200, "sin cuenta: entrará con la inicial");
 });
 
@@ -157,10 +157,10 @@ Deno.test("olvidé: máximo 3 por correo cada hora; en modo de prueba no llama a
 Deno.test("preparar: una cuenta con el correo sin confirmar (enlace que nunca abrió) queda confirmada", async () => {
   limpiarIntentos();
   const a = authFalsa({ "sofy@example.com": { confirmado: false } });
-  assertEquals((await handlePreparar(post("/auth/preparar", { email: "sofy@example.com", password: "clase" }), deps(a), json)).status, 200);
+  assertEquals((await handlePreparar(post("/auth/preparar", { email: "sofy@example.com", password: "ingles" }), deps(a), json)).status, 200);
   const u = a.usuarios.get("sofy@example.com")!;
-  assertEquals([u.password, u.confirmado], ["stald·clase", true]);
+  assertEquals([u.password, u.confirmado], ["stald·ingles", true]);
   const b = authFalsa();
-  await handlePreparar(post("/auth/preparar", { email: "marisol@example.com", password: "clase" }), deps(b), json);
+  await handlePreparar(post("/auth/preparar", { email: "marisol@example.com", password: "ingles" }), deps(b), json);
   assertEquals(b.usuarios.get("marisol@example.com")!.confirmado, true, "las nuevas nacen confirmadas");
 });

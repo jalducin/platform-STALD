@@ -30,7 +30,7 @@
   var avisarConfig;
   var configLeida = new Promise(function (ok) { avisarConfig = ok; });
   var PREFIJO = 'stald·'; // la contraseña en Auth es PREFIJO + lo que se escribe (mínimo de 6 de Supabase)
-  var INICIALES = { clase: 1, sensei: 1 };
+  var INICIALES = { ingles: 1, sensei: 1 };
 
   function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function escribir(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
@@ -177,13 +177,13 @@
     return !!res && res.status === 401 && (!body || !body.error || body.error === 'inicia_sesion' || body.error === 'sesion_invalida');
   }
 
-  // Los celulares ponen mayúscula inicial: «Clase» cuenta como la contraseña inicial.
-  function normalizar(p) { var t = String(p || '').trim().toLowerCase(); return INICIALES[t] ? t : String(p || ''); }
+  // Los celulares ponen mayúscula inicial: «Inglés» o «Ingles» cuentan como la contraseña inicial.
+  function normalizar(p) { var t = String(p || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return INICIALES[t] ? t : String(p || ''); }
   var ERROR_CREDENCIALES = 'Correo o contraseña incorrectos. Si la olvidaste, pídele a tu profe que la restablezca.';
 
   // Entrada con contraseña (openspec: acceso-con-contrasena). Si Supabase la rechaza, pide al servidor preparar la
   // cuenta (solo acepta la contraseña inicial de quien aún no tiene una propia) y lo intenta otra vez.
-  // Devuelve { email, inicial }; inicial es 'clase', 'sensei' o null, para pedir el cambio.
+  // Devuelve { email, inicial }; inicial es 'ingles', 'sensei' o null, para pedir el cambio.
   function entrarConContrasena(correo, pwd) {
     correo = String(correo || '').trim().toLowerCase();
     var p = normalizar(pwd);

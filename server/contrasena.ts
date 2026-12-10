@@ -1,19 +1,19 @@
 // Entrada con correo y contraseña (openspec: acceso-con-contrasena). El correo gratuito de Supabase se agotaba con los
 // enlaces, así que las clases entran con contraseña y nada depende del correo:
 // - POST /auth/preparar { email, password } (sin sesión): si es la contraseña inicial de esa persona («sensei» el
-//   profe, «clase» alumnos y alumnas) y aún no tiene una propia, crea o ajusta su cuenta de Auth; la página reintenta.
+//   profe, «ingles» alumnos y alumnas) y aún no tiene una propia, crea o ajusta su cuenta de Auth; la página reintenta.
 // - POST /auth/contrasena { nueva } (con sesión): cambia la contraseña y la marca como propia.
 // - POST /auth/restablecer { email } (solo el profe): la deja otra vez con la inicial.
 // - POST /auth/olvide { email } (sin sesión): «¿Olvidaste tu contraseña?» manda un enlace de acceso por correo, solo a
 //   las clases y al profe (el correo de Supabase es escaso: máximo 3 por correo cada hora).
-// En Auth se guarda `derivar(contraseña)`: el prefijo hace que «clase» cumpla el mínimo de 6 de Supabase.
+// En Auth se guarda `derivar(contraseña)`: el prefijo hace que las iniciales cumplan el mínimo de 6 de Supabase.
 import { normalizeEmail } from "./rows.ts";
 import type { Quien } from "./auth.ts";
 
 type Json = (b: unknown, s?: number) => Response;
 
 export const PREFIJO = "stald·";
-export const INICIAL_ALUMNOS = "clase";
+export const INICIAL_ALUMNOS = "ingles";
 export const INICIAL_PROFE = "sensei";
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_INTENTOS = 10;
@@ -31,9 +31,9 @@ export interface DepsContrasena {
 }
 
 export const derivar = (p: string) => PREFIJO + p;
-// Los celulares ponen mayúscula inicial: «Clase» o « sensei » cuentan como la inicial.
+// Los celulares ponen mayúscula inicial o acento: «Inglés» o « sensei » cuentan como la inicial.
 export function normalizarInicial(p: string): string {
-  const t = p.trim().toLowerCase();
+  const t = p.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   return t === INICIAL_ALUMNOS || t === INICIAL_PROFE ? t : p;
 }
 
@@ -120,7 +120,7 @@ export async function handleCambio(req: Request, quien: Quien, deps: DepsContras
   const b = await cuerpo<{ nueva?: unknown }>(req);
   if (!b) return json({ error: "json_invalido" }, 400);
   const nueva = typeof b.nueva === "string" ? b.nueva : "";
-  const baja = nueva.trim().toLowerCase();
+  const baja = normalizarInicial(nueva);
   if (nueva.length < 6 || nueva.length > 60 || baja === INICIAL_ALUMNOS || baja === INICIAL_PROFE) return json({ error: "contrasena_invalida" }, 400);
   if (deps.prueba) return json({ ok: true });
   if (!deps.supabaseUrl || !deps.serviceKey) return json({ error: "auth_no_disponible" }, 503);
