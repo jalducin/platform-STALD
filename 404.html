@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>STALD se mudó</title>
+<script>
+  // Toda ruta vieja /platform-STALD/<ruta> → la misma <ruta> en el sitio nuevo, con ? y #.
+  var ruta = location.pathname.replace(/^\/platform-STALD\/?/, "");
+  location.replace("https://jalducin-clases.valentin-alducin88.workers.dev/" + ruta + location.search + location.hash);
+</script>
+</head>
+<body><p>STALD se mudó a <a href="https://jalducin-clases.valentin-alducin88.workers.dev/">https://jalducin-clases.valentin-alducin88.workers.dev/</a>.</p></body>
+</html>
